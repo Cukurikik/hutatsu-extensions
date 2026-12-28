@@ -8,9 +8,9 @@ const manifest = JSON.parse(fs.readFileSync(new URL('../index.json', import.meta
 test('manifest sinkron dengan getInfo tiap provider', () => {
   assert.ok(manifest.length >= 3);
   for (const entry of manifest) {
-    const p = loadProvider(new URL('../providers/' + entry.file, import.meta.url).pathname);
+    const p = loadProvider(new URL('../' + entry.file, import.meta.url).pathname);
     const info = p.getInfo();
-    assert.equal(entry.id, entry.file.replace(/\.js$/, ''));
+    assert.equal(entry.id, entry.file.split('/').pop().replace(/\.js$/, ''));
     assert.equal(info.version, entry.version, entry.id);
     assert.equal(info.type, entry.type, entry.id);
     for (const fn of ['getInfo', 'popular', 'search', 'getDetail', 'getVideoSources']) {
