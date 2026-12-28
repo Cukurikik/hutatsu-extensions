@@ -57,3 +57,12 @@ skrip `docs/probe/scan-dom.sh`, `scan-embed.sh`, `scan-det3.sh`, `scan-det4.sh`)
 - **donghuazone**: data-embed="ID_YOUTUBE" adalah placeholder; id asli disuntik embed.js
   (.ignielYTlazy), tidak ada iframe statis di HTML.
 - **animeindo.cloud**: 403 Cloudflare, provider belum dibuat (bukan stub).
+
+## Gelombang 3: probe 4 URL tambahan
+
+| URL | Status | Temuan | Keputusan |
+| --- | --- | --- | --- |
+| `https://indoxxidlix.global/` | 200 (336 KB) | Family `muvipro` (`idmuvi-core`, `schema.org/Movie`). Search `?s=avatar` → 200. | Sudah ada di `MIRRORS` `providers/muvipro.js`. |
+| `https://filmlayarkaca21.xyz/` | 200 (176 KB) | Family `muvipro` (`idmuvi-core`, `schema.org/Movie`). Search `?s=avatar` → 200; halaman detail memuat `<IFRAME SRC="https://minochinos.com/embed/lmr003rl0cl4">` statis. | Ditambahkan ke `MIRRORS` `providers/muvipro.js` (v1.0.3). |
+| `https://rebahinlk21.lol/` | 200 (49 KB) | Landing/portal WordPress (`/wp-json/`, LiteSpeed + Cloudflare), 42 kartu `rbp-poster` di `/` tanpa `<form>` search; arsip di `/indo/` (200, 94 KB). | Belum dibuat provider (perlu strategi scraping arsip/player). |
+| `https://www.cubmu.com/` | 200 (58 KB) | Next.js SPA (`__NEXT_DATA__`, `pageProps` kosong), backend `api.cubmu.com/gw1-cdnmgrv1-.../cdn-manager/resolve?include_geo=1`. | Layanan resmi berlangganan/DRM, tidak cocok untuk scraping biasa. |

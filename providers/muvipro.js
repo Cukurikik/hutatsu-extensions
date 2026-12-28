@@ -14,9 +14,9 @@
 
 var SOURCE_ID = 'muvipro';
 var TYPE = 'movie';
-var VERSION = '1.0.2';
+var VERSION = '1.0.3';
 
-var MIRRORS = ["https://lk21layarkaca21film.live", "https://indoxxidlix.global", "https://idlix.casa", "https://klikxxi.stream", "https://klikxxi.app", "https://lk21layarkacafilm.net", "https://indoxxidlix.tech", "https://animeplay.org"];
+var MIRRORS = ["https://filmlayarkaca21.xyz", "https://lk21layarkaca21film.live", "https://indoxxidlix.global", "https://idlix.casa", "https://klikxxi.stream", "https://klikxxi.app", "https://lk21layarkacafilm.net", "https://indoxxidlix.tech", "https://animeplay.org"];
 var BASE = MIRRORS[0];
 
 var SKIP = ['/quality/', '/country/', '/year/', '/director/', '/cast/', '/abjad/', '/movies/', '/category/', '/tag/', '/genre', '/author/', '/wp-content/', '/wp-json/',
