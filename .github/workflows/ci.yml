@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    name: Validate Manifest & Contract
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate index.json syntax and file existence
+        run: |
+          node -e "
+          const fs = require('fs');
+          const data = JSON.parse(fs.readFileSync('index.json', 'utf8'));
+          if (!Array.isArray(data) || data.length === 0) {
+            throw new Error('index.json must be a non-empty array');
+          }
+          for (const item of data) {
+            if (!item.id || !item.name || !item.version || !item.file) {
+              throw new Error('Missing required field in index.json entry: ' + JSON.stringify(item));
+            }
+            if (!fs.existsSync(item.file)) {
+              throw new Error('Provider file does not exist: ' + item.file);
+            }
+          }
+          console.log('Validated', data.length, 'entries in index.json');
+          "
+
+      - name: Run contract tests
+        run: node --test js_harness/contract.test.mjs
