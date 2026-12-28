@@ -1,28 +1,59 @@
-# Catatan Probe Sumber
+# Hutatsu Extensions — Bukti Probe
 
-Probe live dari VM pusat, 28 Desember 2026 pagi JST, sebelum provider ditulis.
+Probe dari VM pusat, sebelum provider ditulis (lihat `docs/probe/raw/`,
+skrip `docs/probe/scan-dom.sh`, `scan-embed.sh`, `scan-det3.sh`, `scan-det4.sh`).
 
-## archive — Internet Archive (Prelinger Archives)
-- `GET archive.org/advancedsearch.php?q=collection:prelinger AND mediatype:movies`
-  → `numFound: 10605`, contoh `AboutBan1935` "About Bananas",
-  `Doctorin1946`, `HealthYo1953`.
-- `GET archive.org/metadata/AboutBan1935` → daftar `files` nyata
-  (avi/mp4/dll + ukuran). Stream: `archive.org/download/<id>/<file>.mp4`.
-- Koleksi `feature_films` sengaja tidak dipakai: hasil teratasnya unggahan
-  film bajakan, bukan domain publik bersih.
+## Provider yang sudah PASS (bukti smoke live)
 
-## radio-browser — Radio Browser
-- `GET de1.api.radio-browser.info/json/stations/search?name=lofi&hidebroken=true`
-  (User-Agent app) → stasiun nyata, mis. `[laut.fm] lofi`,
-  `url_resolved https://stream.laut.fm/lofi`, MP3 128 kbps,
-  `lastcheckok: 1`, cek terakhir 2026-12-27.
+| Provider | Sumber | Search | Episodes | Sources |
+| --- | --- | --- | --- | --- |
+| animestream | 11 mirror (anichin.co dst.) | `?s=` | 173 | ok.ru/videoembed |
+| toroflix | anichin.co.uk + v1.anichin.space | `?s=` | 43 | `?trembed=` |
+| tailwind | anichin.help | `/search?q=` | 173 | 12 (dailymotion, ok.ru, odysee…) |
+| muvipro | 8 mirror (lk21, klikxxi, idlix, animeplay) | `?s=` | 8 | see below |
+| kebioskop | bioskopkeren.top | `?s=` | 1 | `data-embed` putarin.biz |
+| donghuazone | donghuazone.com (Blogger) | `/search?q=` | 1 | `data-embed` |
+| drakor | drakorid.to | `/cari.html?q=` | 22 | youtube.com/embed |
 
-## jikan — Jikan API v4
-- `GET api.jikan.moe/v4/top/anime` dari VM pusat: timeout / HTTP 000
-  (dua percobaan). Provider ditulis mengikuti kontrak API v4 dari panduan,
-  **belum terverifikasi live** — verifikasi ulang dari jaringan lain
-  sebelum dinyatakan PASS.
+## Catatan per family
 
-## AniList GraphQL
-- `POST graphql.anilist.co` dari VM pusat: "Your request was blocked."
-  Tidak dipakai.
+- **animestream** — `anichin.my` balas 403 (rate-limit) saat probe, jadi mirror dipakai
+  bergiliran. Halaman movie tidak punya daftar episode → satu episode implisit.
+- **toroflix** — `/anime/page/2/` balas 404, paging memakai `?paged=`. Item "Mao" pada
+  `?s=one piece` adalah hasil asli situs.
+- **tailwind** — kartu `a.card-netflix` + `h3`; episode `-episode-N` dengan `data-n`.
+- **muvipro** — player idmuvi: `div#muvipro_player_content_id[data-id=64408]` berisi
+  `#p1`/`#p2` berkelas `tab-content-ajax` **kosong**; REST `wp-json/wp/v2/episode/64408`
+  (200) hanya memuat tautan, tanpa URL embed; host `sarang-film21.net` tidak terjangkau
+  (`000 ERR`). Embed diisi AJAX → sumber video masih butuh extractor host idmuvi.
+- **donghuazone** — `data-embed="ID_YOUTUBE"` adalah **placeholder**; id YouTube asli
+  disuntik `embed.js` (`.ignielYTlazy`). Tidak ada iframe statis di HTML.
+- **drakor** — episode berupa `<button data-episode="N" data-ep-label="Episode N">`
+  (tanpa href); `?ep=2` terbukti 200 dengan iframe sama, jadi URL memakai `?ep=N`.
+  Cover asli `assets.d-cdn.me`; `api.drakor.la` (iklan) dibuang.
+- **animeindo.cloud** — `403 "Just a moment…"` (Cloudflare) → provider belum dibuat,
+  bukan stub. Perlu strategi probe lain (endpoint API/mirror).
+
+## Aturan yang dipakai
+
+- Probe dulu, buktikan data nyata, baru tulis provider.
+- Satu family satu provider, banyak mirror; `version` di `getInfo()` = `index.json`.
+- Sumber yang gagal probe dicatat apa adanya, jangan diisi stub palsu.
+
+## Gelombang 2: provider film + drama
+
+| Provider | Sumber | Bukti selector | Sumber video |
+| --- | --- | --- | --- |
+| kebioskop 1.0.1 | bioskopkeren.top | article.bk-kartu + a.bk-kartu-tautan title | data-embed putarin.biz (terbukti 1) |
+| muvipro 1.0.2 | 8 mirror (lk21, klikxxi, idlix, animeplay) | article.item-infinite + schema.org/Movie | player idmuvi AJAX (data-id) |
+| drakor 1.0.5 | drakorid.to | article.movie-list-card + /cari.html?q= | iframe youtube (terbukti 1) |
+| donghuazone 1.0.5 | donghuazone.com (Blogger) | article.post-outer-container + a.gbox itemprop=url | data-embed (placeholder ID_YOUTUBE ditangani) |
+
+### Yang kutandai apa adanya
+
+- **muvipro**: player idmuvi diisi AJAX. Bukti: div#muvipro_player_content_id[data-id]
+  berisi #p1/#p2 kelas tab-content-ajax kosong; REST wp-json/wp/v2/episode/64408 (200)
+  tidak memuat URL embed; host sarang-film21.net 000 ERR. Extractor idmuvi.js didaftarkan.
+- **donghuazone**: data-embed="ID_YOUTUBE" adalah placeholder; id asli disuntik embed.js
+  (.ignielYTlazy), tidak ada iframe statis di HTML.
+- **animeindo.cloud**: 403 Cloudflare, provider belum dibuat (bukan stub).

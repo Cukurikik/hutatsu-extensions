@@ -1,0 +1,5 @@
+ai_lol     200   14604B   https://anime-indo.lol/search.php?q=renegade | Renegade - Animeindo
+ac_cari    200   27792B   https://www.animechina.ws/cari/?q=renegade | Hasil pencarian &#34;renegade&#34; | AnimeChina
+dz_cari    200   854723B  https://www.donghuazone.com/?q=renegade | Donghua Zone &#8211; Watch Donghua Anime in 4K with English 
+dn_cari    200   231412B  https://donghuanation.com/?q=renegade | DonghuaNation - Watch Donghua &amp; Chinese Anime Online Fre
+nai_cari   200   346691B  https://www.nontonanimeid.my.id/?q=renegade | Nonton Anime ID  - Nonton Anime & Donghua Online

@@ -1,0 +1,24 @@
+== mv_kita.html
+href=" + val['url'] + " class=\"thumb\"
+href="#"
+href="#" class="cd-top"
+href="#pt-login" style="color:#888;"
+href="#pt-register"
+== mv_biosk.html
+href="/" target="_blank"
+href="https://bioskopkeren.top/"
+href="https://bioskopkeren.top/abjad/"
+href="https://bioskopkeren.top/abjad/a/"
+href="https://bioskopkeren.top/abjad/angka/"
+== kk_otaku.html
+href="#kk-content"
+href="/" target="_blank"
+href="https://otakudesu.monster/"
+href="https://otakudesu.monster/" title="OTAKUDESU"
+href="https://otakudesu.monster/anime-list/"
+== dr_drakor.html
+href="#"
+href="#" class="headerButton header-sidebar-toggle" id="headerSideba
+href="/" target="_blank"
+href="https://api.drakor.la/v1/ads/r/13"            class="ad-banner-link"            target="_blank
+href="https://drakorid.to"

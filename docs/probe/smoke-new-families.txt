@@ -1,0 +1,28 @@
+
+===== muvipro =====
+getInfo: {"name":"Muvipro Film","lang":"id","baseUrl":"https://klikxxi.stream","mirrors":["https://klikxxi.stream","https://klikxxi.app","https://lk21layarkaca21film.live","https://lk21layarkacafilm.net","https://indoxxidlix.global","https://indoxxidlix.tech","https://idlix.casa","https://animeplay.org"],"logo":"https://klikxxi.stream/favicon.ico","type":"movie","version":"1.0.0"}
+search("renegade", 1): 1 item
+ - {"title":"HD","url":"https://klikxxi.media/quality/hd/","cover":""}
+coba item: {"title":"HD","episodes":1}
+item uji: {"id":"https://klikxxi.media/quality/hd","title":"HD","url":"https://klikxxi.media/quality/hd/"}
+getDetail: {"id":"https://klikxxi.media/quality/hd","title":"Koleksi Film HD Sub Indo - KLIKXXI","cover":"","description":"Cek Sekarang Koleksi Film HD Sub Indo di KLIKXXI. Nikmati pengalaman nonton makin nyaman dan seru, film terbaru, viral, dan favorit dengan k","genres":["FILM MOVIE","SERIESKU","ANIMEKU","Anime","Donghua","All Animation","ACTION","Adventure"],"episodes":1}
+getEpisodes: 1 item
+ - {"number":1,"title":"Koleksi Film HD Sub Indo - KLIKXXI","url":"https://klikxxi.media/quality/hd/"}
+getVideoSources(https://klikxxi.media/quality/hd/): 0 source
+
+===== drakor =====
+getInfo: {"name":"Drakor ID","lang":"id","baseUrl":"https://drakorid.to","logo":"https://drakorid.to/favicon.ico","type":"drama","version":"1.0.0"}
+search("renegade", 1): 6 item
+ - {"title":"Tantara (2026)","url":"https://drakorid.to/nonton/tantara-2026/","cover":"https://convert.d-cdn.me/convert/aHR0cHM6Ly9hc3NldHMuZC1jZG4ubWUvaW1nLzIwMjYvMTIvdGFudGFyYW5ldGZsaXgtcDItMTc5NjYxMDI4OC5qcGc-/72x72/1.jpg"}
+ - {"title":"Good Partner S2 (2026)","url":"https://drakorid.to/nonton/good-partner-s2-2026/","cover":"https://convert.d-cdn.me/convert/aHR0cHM6Ly9hc3NldHMuZC1jZG4ubWUvaW1nLzIwMjYvMTEvNTUtenZieW5qNGYuanBn/72x72/1.jpg"}
+ - {"title":"Gift (2026)","url":"https://drakorid.to/nonton/gift-2026/","cover":"https://convert.d-cdn.me/convert/aHR0cHM6Ly9hc3NldHMuZC1jZG4ubWUvaW1nLzIwMjYvMTEvZ2lmdGtkLXAtMTc5NjA1MzIwNy5qcGc-/72x72/1.jpg"}
+ - {"title":"Family Matters S2 (2026)","url":"https://drakorid.to/nonton/family-matters-s2-2026/","cover":"https://convert.d-cdn.me/convert/aHR0cHM6Ly9hc3NldHMuZC1jZG4ubWUvaW1nLzIwMjYvMTIvcGVud2swNGYtMTc5NzQzNDUxMC5qcGc-/72x72/1.jpg"}
+ - {"title":"Nine to Six (2026)","url":"https://drakorid.to/nonton/nine-to-six-2026/","cover":"https://convert.d-cdn.me/convert/aHR0cHM6Ly9hc3NldHMuZC1jZG4ubWUvaW1nLzIwMjYvMTEvMzA0LW5ycmo3bjNmLmpwZw--/72x72/1.jpg"}
+ - {"title":"Iklan","url":"https://api.drakor.la/v1/ads/r/11","cover":"https://cdn-drakor-ai.b-cdn.net/t/drakor-ai/ba/e9/bae984f7acefdc094b7ef65be818772306b002bd767340b801ce1646289f38b8.png"}
+coba item: {"title":"Tantara (2026)","episodes":1}
+item uji: {"id":"https://drakorid.to/nonton/tantara-2026","title":"Tantara (2026)","url":"https://drakorid.to/nonton/tantara-2026/"}
+getDetail: {"id":"https://drakorid.to/nonton/tantara-2026","title":"Drama Korea Tantara (2026) Sub Indo - Drakor.id","cover":"https://drakorid.to/assets/img/other/loader.gif","description":"Link Nonton Drama Korea Tantara Full Episode Subtitle Indonesia, Drama Korea Tantara Berkisah tentang kisah cinta yang mengharukan antara du","genres":["Kategori"],"episodes":1}
+getEpisodes: 1 item
+ - {"number":1,"title":"Drama Korea Tantara (2026) Sub Indo - Drakor.id","url":"https://drakorid.to/nonton/tantara-2026/"}
+getVideoSources(https://drakorid.to/nonton/tantara-2026/): 1 source
+ - {"url":"https://www.youtube.com/embed/jotnnMcKTBU","container":"mp4","quality":"auto"}

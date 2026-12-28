@@ -1,0 +1,5 @@
+
+===== kotakanime =====
+getInfo: {"name":"OtakuDesu","lang":"id","baseUrl":"https://otakudesu.monster","logo":"https://otakudesu.monster/favicon.ico","type":"anime","version":"1.0.0"}
+search("renegade", 1): 0 item
+KOSONG: search tidak mengembalikan item

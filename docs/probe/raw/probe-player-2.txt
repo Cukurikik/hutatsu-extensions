@@ -1,0 +1,19 @@
+
+===== kb_det 200 56441B
+data-embed="https://putarin.biz/e/hAMGcTGa7s"
+
+===== dz_det 200 822452B
+data-embed="ID_YOUTUBE"
+embed.js
+
+===== mv_eps 200 94143B
+data-id="64408"
+data-src="https://lk21layarkaca21film.live/wp-content/uploads/2026/02/Suroso88-banner.webp"
+data-src="https://lk21layarkaca21film.live/wp-content/uploads/2026/04/Banner-HKD.webp"
+data-src="https://lk21layarkaca21film.live/wp-content/uploads/2026/04/Banner-MCD.webp"
+data-src="https://lk21layarkaca21film.live/wp-content/uploads/2026/04/Senin-56.png"
+data-src="https://lk21layarkaca21film.live/wp-includes/js/jquery/jquery.min.js"
+
+===== dr_det2 200 173927B
+<iframe width='100%' scrolling="no" frameborder="0" marginheight="0px" marginwidth="0px" src='https://www.youtube.com/embed/pBKCq3m-f8s' allowfullscreen
+/embed/

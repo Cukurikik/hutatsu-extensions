@@ -1,0 +1,66 @@
+
+===== kotakanime =====
+getInfo: {"name":"OtakuDesu","lang":"id","baseUrl":"https://otakudesu.monster","logo":"https://otakudesu.monster/favicon.ico","type":"anime","version":"1.0.1"}
+search("renegade", 1): 10 item
+ - {"title":"16Bit Sensation Another Layer","url":"https://otakudesu.monster/anime/16bit-sensation-another-layer/","cover":"https://static.anipop.xyz/poster/anime/16bit-sensation-another-layer.jpg?h=300"}
+ - {"title":"18If","url":"https://otakudesu.monster/anime/18if/","cover":"https://static.anipop.xyz/poster/anime/18if.jpg?h=300"}
+ - {"title":"2 5 Jigen No Ririsa","url":"https://otakudesu.monster/anime/2-5-jigen-no-ririsa/","cover":"https://static.anipop.xyz/poster/anime/2-5-jigen-no-ririsa.jpg?h=300"}
+ - {"title":"3 Gatsu No Lion","url":"https://otakudesu.monster/anime/3-gatsu-no-lion/","cover":"https://static.anipop.xyz/poster/anime/3-gatsu-no-lion.jpg?h=300"}
+ - {"title":"3 Gatsu No Lion 2Nd Season","url":"https://otakudesu.monster/anime/3-gatsu-no-lion-2nd-season/","cover":"https://static.anipop.xyz/poster/anime/3-gatsu-no-lion-2nd-season.jpg?h=300"}
+ - {"title":"3D Kanojo Real Girl","url":"https://otakudesu.monster/anime/3d-kanojo-real-girl/","cover":"https://static.anipop.xyz/poster/anime/3d-kanojo-real-girl.jpg?h=300"}
+ - {"title":"3D Kanojo Real Girl 2Nd Season","url":"https://otakudesu.monster/anime/3d-kanojo-real-girl-2nd-season/","cover":"https://static.anipop.xyz/poster/anime/3d-kanojo-real-girl-2nd-season.jpg?h=300"}
+ - {"title":"A Rank Party Wo Ridatsu Shita Ore Wa Moto Oshiego Tachi To Meikyuu Shinbu Wo Mezasu","url":"https://otakudesu.monster/anime/a-rank-party-wo-ridatsu-shita-ore-wa-moto-oshiego-tachi-to-meikyuu-shinbu-wo-mezasu/","cover":"https://static.anipop.xyz/poster/anime/a-rank-party-wo-ridatsu-shita-ore-wa-moto-oshiego-tachi-to-meikyuu-shinbu-wo-mezasu.jpg?h=300"}
+coba item: {"title":"16Bit Sensation Another Layer","episodes":13}
+item uji: {"id":"https://otakudesu.monster/anime/16bit-sensation-another-layer","title":"16Bit Sensation Another Layer","url":"https://otakudesu.monster/anime/16bit-sensation-another-layer/"}
+getDetail: {"id":"https://otakudesu.monster/anime/16bit-sensation-another-layer","title":"Otaku Desu – Nonton Anime Sub Indo Terbaru Gratis","cover":"https://static.anipop.xyz/poster/anime/16bit-sensation-another-layer.jpg","description":"Nonton Anime 16bit Sensation: Another Layer Sub Indo di OTAKUDESU. Streaming dan download episode terbaru, tercepat dan terlengkap, dan berk","genres":["Action","Adult Cast","Adventure","Animation","Anthropomorphic","Avant Garde","Award Winning","Boys Love"],"episodes":13}
+getEpisodes: 13 item
+ - {"number":"1","title":"Tonton Episode 1","url":"https://otakudesu.monster/nonton/16bit-sensation-another-layer-episode-1/"}
+ - {"number":"13","title":"Eps 13 16Bit Sensation Another Layer Episode 13 14 Nov 2026","url":"https://otakudesu.monster/nonton/16bit-sensation-another-layer-episode-13/"}
+ - {"number":"12","title":"Eps 12 16Bit Sensation Another Layer Episode 12 14 Nov 2026","url":"https://otakudesu.monster/nonton/16bit-sensation-another-layer-episode-12/"}
+ - {"number":"11","title":"Eps 11 16Bit Sensation Another Layer Episode 11 14 Nov 2026","url":"https://otakudesu.monster/nonton/16bit-sensation-another-layer-episode-11/"}
+ - {"number":"10","title":"Eps 10 16Bit Sensation Another Layer Episode 10 14 Nov 2026","url":"https://otakudesu.monster/nonton/16bit-sensation-another-layer-episode-10/"}
+ - {"number":"9","title":"Eps 9 16Bit Sensation Another Layer Episode 9 14 Nov 2026","url":"https://otakudesu.monster/nonton/16bit-sensation-another-layer-episode-9/"}
+getVideoSources(https://otakudesu.monster/nonton/16bit-sensation-another-layer-episode-1/): 1 source
+ - {"url":"https://putarin.biz/e/Zp4Rz5tmGb","container":"mp4","quality":"auto"}
+
+===== animeindo =====
+getInfo: {"name":"AnimeIndo","lang":"id","baseUrl":"https://anime-indo.lol","logo":"https://anime-indo.lol/favicon.png","type":"anime","version":"1.0.1"}
+search("renegade", 1): 0 item
+KOSONG: search tidak mengembalikan item
+
+===== animechina =====
+getInfo: {"name":"AnimeChina","lang":"id","baseUrl":"https://www.animechina.ws","logo":"https://www.animechina.ws/favicon.ico","type":"anime","version":"1.0.0"}
+search("renegade", 1): 22 item
+ - {"title":"Kill la Kill","url":"https://www.animechina.wsanime/kill-la-kill-bedeh-subtitle-indonesia-batch/","cover":"https://www.animebatch.id/assets/anime-data/images/posters/b0f1c95159b8b1997b48eb3d.png"}
+ - {"title":"Kaze ga Tsuyoku Fuiteiru","url":"https://www.animechina.wsanime/kaze-ga-tsuyoku-fuiteiru-subtitle-indonesia-batch/","cover":"https://www.animebatch.id/assets/anime-data/images/posters/af2e316150b2a44687b3c264.jpg"}
+ - {"title":"Kantai Collection: KanColle","url":"https://www.animechina.wsanime/kantai-collection-bd-subtitle-indonesia-batch/","cover":"https://www.animebatch.id/assets/anime-data/images/posters/02f5c838d59c29138be14ca6.jpg"}
+ - {"title":"Heion Sedai no Idaten-tachi","url":"https://www.animechina.wsanime/heion-sedai-no-idaten-tachi-sub-indo/","cover":"https://www.animebatch.id/assets/anime-data/images/posters/737357e072df6f42ab91c188.jpg"}
+ - {"title":"Kamisama ni Natta Hi","url":"https://www.animechina.wsanime/kamisama-ni-natta-hi-sub-indo/","cover":"https://www.animebatch.id/assets/anime-data/images/posters/998e06def67b1d7181712202.png"}
+ - {"title":"Katanagatari","url":"https://www.animechina.wsanime/katanagatari-bd-subtitle-indonesia-batch/","cover":"https://www.animebatch.id/assets/anime-data/images/posters/199062fd5551271724948cd7.png"}
+ - {"title":"Kamisama no Memochou","url":"https://www.animechina.wsanime/kamisama-no-memochou-bd-subtitle-indonesia-batch/","cover":"https://www.animebatch.id/assets/anime-data/images/posters/adc821b860770ca0f249c590.jpg"}
+ - {"title":"Heroine Tarumono!: Kiraware Heroine to Naisho no Oshigoto","url":"https://www.animechina.wsanime/heroine-tarumono-kiraware-heroine-to-naisho-no-oshigoto-sub-indo/","cover":"https://www.animebatch.id/assets/anime-data/images/posters/947b13c58404abfd8e2ca724.jpg"}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+[TypeError: fetch failed] {
+  [cause]: SocketError: other side closed
+      at TLSSocket.onHttpSocketEnd (node:internal/deps/undici/undici:7878:26)
+      at TLSSocket.emit (node:events:526:24)
+      at endReadableNT (node:internal/streams/readable:1783:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'UND_ERR_SOCKET',
+    socket: {
+      localAddress: 'fd8b:4f84:7d32:99::2',
+      localPort: 34342,
+      remoteAddress: 'fd8b:4f84:7d32:99::1',
+      remotePort: 3128,
+      remoteFamily: 'IPv6',
+      timeout: undefined,
+      bytesWritten: 338,
+      bytesRead: 0
+    }
+  }
+}
+
+Node.js v24.22.1

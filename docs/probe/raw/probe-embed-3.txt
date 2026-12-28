@@ -1,0 +1,9 @@
+===== pl_lk21.html
+data-id="64408"
+a</div></div><div class="gmr-server-wrap clearfix muvipro_player_content" id="muvipro_player_content_id" data-id="64408"><div class="clearfix player-wrap"><div id="p1" class="tab-content-ajax"></div><div id="p2" class="tab-content-ajax"></div><
+===== pl_biosk.html
+data-embed="https://putarin.biz/e/hAMGcTGa7s"
+===== pl_dz.html
+data-embed="ID_YOUTUBE"
+%;margin:0 auto;left:0;right:0}.bixbox.streaming .tvideo{padding:58% 0 0;position:relative}.besar .bixbox.streaming .tvideo{padding:50% 0 0}.bixbox.streaming .tvideo iframe{position:absolute;top:0}.bixbox.trailer{overflow:haidden;displa
+adding:58% 0 0;position:relative}.bixbox.trailer .tvideo iframe{position:absolute;top:0}@media only screen and (max-width:695px){.bigcontent{padding:10px}.bigcontent .thumbook{margin:0 auto;margin-top:-80px;position:relative;top:auto;le

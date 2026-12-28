@@ -1,0 +1,5 @@
+f_my_s         403ERR B        article= https://anichin.my/?s=renegade
+f_my_series_s  403ERR 5202B    article=0 https://anichin.my/series/?s=renegade
+f_help_q       200  45175B   article=0 https://anichin.help/search?q=renegade
+f_uk_s         200  193945B  article=1 https://anichin.co.uk/?s=renegade
+f_my_ep        403ERR 5319B    article=0 https://anichin.my/renegade-immortal-episode-173-subtitle-indonesia/

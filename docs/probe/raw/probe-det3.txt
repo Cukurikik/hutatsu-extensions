@@ -1,0 +1,17 @@
+ep1_iframe=youtube.com/embed/jotnnMcKTBU
+200 https://drakorid.to/nonton/tantara-2026/?ep=2 -> youtube.com/embed/jotnnMcKTBU
+200 https://drakorid.to/nonton/tantara-2026-episode-2/ -> 
+200 https://drakorid.to/nonton/tantara-2026-episode-2/ -> 
+404 https://drakorid.to/episode/tantara-2026-2/ -> 
+== donghuazone: petunjuk id youtube ==
+#191919;border:#2b2936}.dark .dl-box2 ul li{border-bottom:1px solid #312f40}/* Youtube Preview */  .ignielYTlazy{background-color:#000;position:relative;padding-top:56.25%;overflow:hidden;cursor:pointer}.ignielYTlazy img{width:100%;top:-16.84%;left:0;opacity:.7}.ignielYTlazy .button{width:68px;height:48px;backg
+er-style:solid;border-width:10px 0 10px 20px;border-color:transparent transparent transparent #fff}.ignielYTlazy img,.ignielYTlazy .button{cursor:pointer}.ignielYTlazy img,.ignielYTlazy iframe,.ignielYTlazy .button,.ignielYTlazy .button:before{position:absolute}.ignielYTlazy .button,.ignielYTlazy .button:before
+== LK21 admin-ajax player ==
+action=get_player -> 
+muvipro_player_content => 
+action=player -> 
+get_player_data => 
+action=muvipro_get_player -> 
+muvipro_get_player => 
+gmr_player => 
+player_content => 0

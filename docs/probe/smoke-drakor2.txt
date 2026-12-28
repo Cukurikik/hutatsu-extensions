@@ -1,0 +1,21 @@
+
+===== drakor =====
+getInfo: {"name":"Drakor ID","lang":"id","baseUrl":"https://drakorid.to","logo":"https://drakorid.to/favicon.ico","type":"drama","version":"1.0.4"}
+search("renegade", 1): 5 item
+ - {"title":"Tantara (2026)","url":"https://drakorid.to/nonton/tantara-2026/","cover":"https://convert.d-cdn.me/convert/aHR0cHM6Ly9hc3NldHMuZC1jZG4ubWUvaW1nLzIwMjYvMTIvdGFudGFyYW5ldGZsaXgtcDItMTc5NjYxMDI4OC5qcGc-/72x72/1.jpg"}
+ - {"title":"Good Partner S2 (2026)","url":"https://drakorid.to/nonton/good-partner-s2-2026/","cover":"https://convert.d-cdn.me/convert/aHR0cHM6Ly9hc3NldHMuZC1jZG4ubWUvaW1nLzIwMjYvMTEvNTUtenZieW5qNGYuanBn/72x72/1.jpg"}
+ - {"title":"Gift (2026)","url":"https://drakorid.to/nonton/gift-2026/","cover":"https://convert.d-cdn.me/convert/aHR0cHM6Ly9hc3NldHMuZC1jZG4ubWUvaW1nLzIwMjYvMTEvZ2lmdGtkLXAtMTc5NjA1MzIwNy5qcGc-/72x72/1.jpg"}
+ - {"title":"Family Matters S2 (2026)","url":"https://drakorid.to/nonton/family-matters-s2-2026/","cover":"https://convert.d-cdn.me/convert/aHR0cHM6Ly9hc3NldHMuZC1jZG4ubWUvaW1nLzIwMjYvMTIvcGVud2swNGYtMTc5NzQzNDUxMC5qcGc-/72x72/1.jpg"}
+ - {"title":"Nine to Six (2026)","url":"https://drakorid.to/nonton/nine-to-six-2026/","cover":"https://convert.d-cdn.me/convert/aHR0cHM6Ly9hc3NldHMuZC1jZG4ubWUvaW1nLzIwMjYvMTEvMzA0LW5ycmo3bjNmLmpwZw--/72x72/1.jpg"}
+coba item: {"title":"Tantara (2026)","episodes":22}
+item uji: {"id":"https://drakorid.to/nonton/tantara-2026","title":"Tantara (2026)","url":"https://drakorid.to/nonton/tantara-2026/"}
+getDetail: {"id":"https://drakorid.to/nonton/tantara-2026","title":"Drama Korea Tantara (2026) Sub Indo - Drakor.id","cover":"","description":"Link Nonton Drama Korea Tantara Full Episode Subtitle Indonesia, Drama Korea Tantara Berkisah tentang kisah cinta yang mengharukan antara du","genres":["Kategori"],"episodes":22}
+getEpisodes: 22 item
+ - {"number":"1","title":"Episode 1","url":"https://drakorid.to/nonton/tantara-2026/#ep-1"}
+ - {"number":"2","title":"Episode 2","url":"https://drakorid.to/nonton/tantara-2026/#ep-2"}
+ - {"number":"3","title":"Episode 3","url":"https://drakorid.to/nonton/tantara-2026/#ep-3"}
+ - {"number":"4","title":"Episode 4","url":"https://drakorid.to/nonton/tantara-2026/#ep-4"}
+ - {"number":"5","title":"Episode 5","url":"https://drakorid.to/nonton/tantara-2026/#ep-5"}
+ - {"number":"6","title":"Episode 6","url":"https://drakorid.to/nonton/tantara-2026/#ep-6"}
+getVideoSources(https://drakorid.to/nonton/tantara-2026/#ep-1): 1 source
+ - {"url":"https://www.youtube.com/embed/jotnnMcKTBU","container":"mp4","quality":"auto"}

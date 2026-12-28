@@ -1,0 +1,62 @@
+
+===== muvipro =====
+getInfo: {"name":"Muvipro Film","lang":"id","baseUrl":"https://lk21layarkaca21film.live","mirrors":["https://lk21layarkaca21film.live","https://indoxxidlix.global","https://idlix.casa","https://klikxxi.stream","https://klikxxi.app","https://lk21layarkacafilm.net","https://indoxxidlix.tech","https://animeplay.org"],"logo":"https://lk21layarkaca21film.live/favicon.ico","type":"movie","version":"1.0.1"}
+search("renegade", 1): 2 item
+ - {"title":"Renegade Nell (2024)","url":"https://lk21layarkaca21film.live/tv/renegade-nell-2024/","cover":"https://lk21layarkaca21film.live/wp-content/uploads/2024/04/t5EvzK6KJnSrm5rDo59hOvSgpyv-152x228.jpg"}
+ - {"title":"Golden Kamuy Live Action (2024)","url":"https://lk21layarkaca21film.live/adventure/golden-kamuy-2024/","cover":"https://lk21layarkaca21film.live/wp-content/uploads/2024/05/rfP2N2EwPCfdAcwm6m4eDj5wqNv-152x228.jpg"}
+coba item: {"title":"Renegade Nell (2024)","episodes":8}
+item uji: {"id":"https://lk21layarkaca21film.live/tv/renegade-nell-2024","title":"Renegade Nell (2024)","url":"https://lk21layarkaca21film.live/tv/renegade-nell-2024/"}
+getDetail: {"id":"https://lk21layarkaca21film.live/tv/renegade-nell-2024","title":"Nonton Renegade Nell (2024) - LK21 Layarkaca21","cover":"https://lk21layarkaca21film.live/wp-content/uploads/2024/04/t5EvzK6KJnSrm5rDo59hOvSgpyv.jpg","description":"Nonton Renegade Nell (2024) Subtitle Indonesia Secara Full di Situs LK21 Layarkaca21 Terlengkap dan Gratis Selamanya.","genres":["FILM SEMI","Semi Indonesia","Semi Jepang","Semi Filipina","Semi Korea","Kelas Bintang","Vivamax Sub Indo","Action"],"episodes":8}
+getEpisodes: 8 item
+ - {"number":"1","title":"Renegade Nell Season 1 Episode 1","url":"https://lk21layarkaca21film.live/eps/renegade-nell-season-1-episode-1/"}
+ - {"number":"2","title":"Renegade Nell Season 1 Episode 2","url":"https://lk21layarkaca21film.live/eps/renegade-nell-season-1-episode-2/"}
+ - {"number":"3","title":"Renegade Nell Season 1 Episode 3","url":"https://lk21layarkaca21film.live/eps/renegade-nell-season-1-episode-3/"}
+ - {"number":"4","title":"Renegade Nell Season 1 Episode 4","url":"https://lk21layarkaca21film.live/eps/renegade-nell-season-1-episode-4/"}
+ - {"number":"5","title":"Renegade Nell Season 1 Episode 5","url":"https://lk21layarkaca21film.live/eps/renegade-nell-season-1-episode-5/"}
+ - {"number":"6","title":"Renegade Nell Season 1 Episode 6","url":"https://lk21layarkaca21film.live/eps/renegade-nell-season-1-episode-6/"}
+getVideoSources(https://lk21layarkaca21film.live/eps/renegade-nell-season-1-episode-1/): 0 source
+
+===== drakor =====
+getInfo: {"name":"Drakor ID","lang":"id","baseUrl":"https://drakorid.to","logo":"https://drakorid.to/favicon.ico","type":"drama","version":"1.0.2"}
+search("renegade", 1): 5 item
+ - {"title":"Tantara (2026)","url":"https://drakorid.to/nonton/tantara-2026/","cover":"https://convert.d-cdn.me/convert/aHR0cHM6Ly9hc3NldHMuZC1jZG4ubWUvaW1nLzIwMjYvMTIvdGFudGFyYW5ldGZsaXgtcDItMTc5NjYxMDI4OC5qcGc-/72x72/1.jpg"}
+ - {"title":"Good Partner S2 (2026)","url":"https://drakorid.to/nonton/good-partner-s2-2026/","cover":"https://convert.d-cdn.me/convert/aHR0cHM6Ly9hc3NldHMuZC1jZG4ubWUvaW1nLzIwMjYvMTEvNTUtenZieW5qNGYuanBn/72x72/1.jpg"}
+ - {"title":"Gift (2026)","url":"https://drakorid.to/nonton/gift-2026/","cover":"https://convert.d-cdn.me/convert/aHR0cHM6Ly9hc3NldHMuZC1jZG4ubWUvaW1nLzIwMjYvMTEvZ2lmdGtkLXAtMTc5NjA1MzIwNy5qcGc-/72x72/1.jpg"}
+ - {"title":"Family Matters S2 (2026)","url":"https://drakorid.to/nonton/family-matters-s2-2026/","cover":"https://convert.d-cdn.me/convert/aHR0cHM6Ly9hc3NldHMuZC1jZG4ubWUvaW1nLzIwMjYvMTIvcGVud2swNGYtMTc5NzQzNDUxMC5qcGc-/72x72/1.jpg"}
+ - {"title":"Nine to Six (2026)","url":"https://drakorid.to/nonton/nine-to-six-2026/","cover":"https://convert.d-cdn.me/convert/aHR0cHM6Ly9hc3NldHMuZC1jZG4ubWUvaW1nLzIwMjYvMTEvMzA0LW5ycmo3bjNmLmpwZw--/72x72/1.jpg"}
+coba item: {"title":"Tantara (2026)","episodes":1}
+item uji: {"id":"https://drakorid.to/nonton/tantara-2026","title":"Tantara (2026)","url":"https://drakorid.to/nonton/tantara-2026/"}
+getDetail: {"id":"https://drakorid.to/nonton/tantara-2026","title":"Drama Korea Tantara (2026) Sub Indo - Drakor.id","cover":"https://drakorid.to/assets/img/other/loader.gif","description":"Link Nonton Drama Korea Tantara Full Episode Subtitle Indonesia, Drama Korea Tantara Berkisah tentang kisah cinta yang mengharukan antara du","genres":["Kategori"],"episodes":1}
+getEpisodes: 1 item
+ - {"number":1,"title":"Drama Korea Tantara (2026) Sub Indo - Drakor.id","url":"https://drakorid.to/nonton/tantara-2026/"}
+getVideoSources(https://drakorid.to/nonton/tantara-2026/): 1 source
+ - {"url":"https://www.youtube.com/embed/jotnnMcKTBU","container":"mp4","quality":"auto"}
+
+===== kebioskop =====
+getInfo: {"name":"BioskopKeren","lang":"id","baseUrl":"https://bioskopkeren.top","logo":"https://bioskopkeren.top/favicon.ico","type":"movie","version":"1.0.1"}
+search("renegade", 1): 5 item
+ - {"title":"Renegade Nell (2024)","url":"https://bioskopkeren.top/renegade-nell/","cover":"https://static.anipop.xyz/poster/series/2AoizMYNI.jpg"}
+ - {"title":"Renegades (2022)","url":"https://bioskopkeren.top/renegades-2/","cover":"https://static.anipop.xyz/poster/movie/YiLYJcvwY.jpg"}
+ - {"title":"Renegades (2017)","url":"https://bioskopkeren.top/renegades/","cover":"https://static.anipop.xyz/poster/movie/14Nd3Gfxu.jpg"}
+ - {"title":"Time Renegades (Siganitalja) (2016)","url":"https://bioskopkeren.top/time-renegades-siganitalja/","cover":"https://static.anipop.xyz/poster/movie/BKZYSLUJP.jpg"}
+ - {"title":"Larry Gaye: Renegade Male Flight Attendant (2015)","url":"https://bioskopkeren.top/larry-gaye-renegade-male-flight-attendant/","cover":"https://static.anipop.xyz/poster/movie/Lie0GahhZ.jpg"}
+coba item: {"title":"Renegade Nell (2024)","episodes":1}
+item uji: {"id":"https://bioskopkeren.top/renegade-nell","title":"Renegade Nell (2024)","url":"https://bioskopkeren.top/renegade-nell/"}
+getDetail: {"id":"https://bioskopkeren.top/renegade-nell","title":"Nonton Serial Renegade Nell (2024) Sub Indo Kualitas HD - BioskopKeren","cover":"https://static.anipop.xyz/poster/series/2AoizMYNI.jpg","description":"Cerita Renegade Nell selengkapnya, dari episode awal. Nonton serial Renegade Nell (2024), series aksi & petualangan, sci-fi & fantasy, produ","genres":["Aksi","Animasi","Cerita Fiksi","Cerita Seru","Dokumenter","Drama","Fantasi","Kejahatan"],"episodes":1}
+getEpisodes: 1 item
+ - {"number":1,"title":"Nonton Serial Renegade Nell (2024) Sub Indo Kualitas HD - BioskopKeren","url":"https://bioskopkeren.top/renegade-nell/"}
+getVideoSources(https://bioskopkeren.top/renegade-nell/): 1 source
+ - {"url":"https://putarin.biz/e/hAMGcTGa7s","container":"mp4","quality":"auto"}
+
+===== donghuazone =====
+getInfo: {"name":"Donghua Zone","lang":"id","baseUrl":"https://www.donghuazone.com","logo":"https://www.donghuazone.com/favicon.ico","type":"anime","version":"1.0.1"}
+search("renegade", 1): 2 item
+ - {"title":"Renegade immortal (Xian Ni) Movie: Battle Of Gods","url":"https://www.donghuazone.com/2025/05/renegade-immortal-xian-ni-movie-battle.html","cover":""}
+ - {"title":"Xian Ni (Renegade Immortal)","url":"https://www.donghuazone.com/2025/05/xian-ni-renegade-immortal.html","cover":""}
+coba item: {"title":"Renegade immortal (Xian Ni) Movie: Battle Of Gods","episodes":1}
+item uji: {"id":"https://www.donghuazone.com/2025/05/renegade-immortal-xian-ni-movie-battle.html","title":"Renegade immortal (Xian Ni) Movie: Battle Of Gods","url":"https://www.donghuazone.com/2025/05/renegade-immortal-xian-ni-movie-battle.html"}
+getDetail: {"id":"https://www.donghuazone.com/2025/05/renegade-immortal-xian-ni-movie-battle.html","title":"Renegade immortal (Xian Ni) Movie: Battle Of Gods","cover":"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj9Q7qmKO1teAWnbYLLmgg5WupqWSKLVZINnr_t0iDbtNng2U3831ftTLODYOYhB5t3aXTEDgC8P5GtHYDyKYmUS-kVd3Mk-IIZbQD_fY-z2npSLaz68cdibQhHUAH31M4-xrJLLvk002iNLaLuOXD2PzTaQeYWoNIVgeumOqty7_ZgRrENiEhUsXrOIqs/s1378-rw/006OiAO6gy1i1rti7takdj30rs13u7fy~2.jpg","description":"","genres":[],"episodes":1}
+getEpisodes: 1 item
+ - {"number":1,"title":"Renegade immortal (Xian Ni) Movie: Battle Of Gods","url":"https://www.donghuazone.com/2025/05/renegade-immortal-xian-ni-movie-battle.html"}
+getVideoSources(https://www.donghuazone.com/2025/05/renegade-immortal-xian-ni-movie-battle.html): 1 source
+ - {"url":"https://www.donghuazone.com/ID_YOUTUBE","container":"mp4","quality":"auto"}

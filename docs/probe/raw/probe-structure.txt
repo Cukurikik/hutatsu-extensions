@@ -1,0 +1,260 @@
+== anichin_co.html
+wp-content/plugins/optimization-detective
+wp-content/themes/animestream
+<form action="https://anichin.co/" id="form" method="get" itemprop="potentialAction" itemscope itemtype="http://schema.org/SearchAction"
+      1 href="/cdn-cgi/
+== anichin_co_uk.html
+wp-content/plugins/cookieadmin
+wp-content/plugins/wp-rocket
+<form  method="get" action="https://anichin.co.uk/"
+<form role="search" method="get" action="https://anichin.co.uk/" class="wp-block-search__button-outside wp-block-search__text-button wp-block-search" 
+      1 href="/terms-and-conditions/
+      1 href="/privacy-policy/
+      1 href="/dmca/
+      1 href="/disclaimer/
+      1 href="/contact-us/
+== anichin_help.html
+<form action="https://anichin.help/search" method="GET" class="flex-1 max-w-md ml-auto"
+      3 href="/icons/
+== anichin_my.html
+wp-content/themes/animestream
+<form action="https://anichin.my/" id="form" method="get" itemprop="potentialAction" itemscope itemtype="http://schema.org/SearchAction"
+<form action="https://anichin.my/series" class="filters " method="GET"
+      1 href="/cdn-cgi/
+== anime_indo_lol.html
+<form action="/search.php" style="display:block;"
+     14 href="/anime/
+      1 href="/yozakura-san-chi-no-daisakusen-2nd-season-part-2-episode-12/
+      1 href="/tokyo-revengers-santen-sensou-hen-episode-13/
+      1 href="/toaru-anbu-no-item-episode-11/
+      1 href="/shuiro-no-kamen-episode-12/
+== animechina_ws.html
+<form class="csearch" action="/cari/" method="get" role="search"
+<form class="search-form big" action="/cari/" method="get" role="search"
+    146 href="/anime/
+     43 href="/drama/
+     40 href="/komik/
+      7 href="/premium/
+      4 href="/bookmark/
+== animeindo_cloud.html
+== animekhor_org.html
+wp-content/plugins/litespeed-cache
+wp-content/themes/animestream
+<form action="https://animekhor.org/" id="form" method="get" itemprop="potentialAction" itemscope itemtype="http://schema.org/SearchAction"
+== animeplay_org.html
+wp-content/plugins/idmuvi-core
+wp-content/plugins/post-views-counter
+<form method="get" id="search-topsearchform-container" class="gmr-searchform searchform topsearchform" action="https://animeplay.org/"
+<form method="get" role="search" action="https://animeplay.org/"
+== animesub_web_id.html
+     14 href="/discover/
+== animexin_dev.html
+wp-content/plugins/onesignal-free-web-push-notifications
+wp-content/themes/animestream
+<form action="https://animexin.dev/" id="form" method="get" itemprop="potentialAction" itemscope itemtype="http://schema.org/SearchAction"
+== anoboy_be.html
+wp-content/plugins/anoboy-classic-home
+wp-content/themes/animestream
+<form id="abch-search" class="abch-search" action="https://anoboy.be/" method="get" hidden
+<form method="post" action="https://anoboy.be/wp-admin/admin-post.php"
+== bioskopkeren_top.html
+wp-content/themes/kebioskop
+<form class="bk-cari" role="search" method="get" action="https://bioskopkeren.top/"
+== d_anichin_co_uk.html
+wp-content/plugins/cookieadmin
+wp-content/plugins/wp-rocket
+<form  method="get" action="https://anichin.co.uk/"
+<form action="https://anichin.co.uk/wp-comments-post.php" method="post" id="commentform" class="comment-form"
+      1 href="/terms-and-conditions/
+      1 href="/series/
+      1 href="/privacy-policy/
+      1 href="/dmca/
+      1 href="/disclaimer/
+== d_animekhor_org.html
+wp-content/plugins/litespeed-cache
+wp-content/plugins/wpdiscuz
+<form action="https://animekhor.org/" id="form" method="get" itemprop="potentialAction" itemscope itemtype="http://schema.org/SearchAction"
+<form action="https://animekhor.org/wp-admin/admin-ajax.php?action=wpdAddSubscription"
+== d_animexin.html
+wp-content/plugins/google-site-kit
+wp-content/plugins/onesignal-free-web-push-notifications
+<form action="https://animexin.dev/" id="form" method="get" itemprop="potentialAction" itemscope itemtype="http://schema.org/SearchAction"
+<form action="https://animexin.dev/wp-admin/admin-ajax.php?action=wpdAddSubscription"
+== d_animexin_dev.html
+wp-content/plugins/google-site-kit
+wp-content/plugins/onesignal-free-web-push-notifications
+<form action="https://animexin.dev/" id="form" method="get" itemprop="potentialAction" itemscope itemtype="http://schema.org/SearchAction"
+<form action="https://animexin.dev/wp-admin/admin-ajax.php?action=wpdAddSubscription"
+== d_anoboy_be.html
+wp-content/themes/animestream
+<form id="abch-search" class="abch-search" action="https://anoboy.be/" method="get" hidden
+<form method="post" action="https://anoboy.be/wp-admin/admin-post.php"
+== d_drakorid_to.html
+<form id="formCariDesktop" method="get" action="https://drakorid.to/cari.html"
+<form id="formCari" method="get" action="https://drakorid.to/cari.html" class="search-form"
+== d_indoxxidlix_tech.html
+wp-content/plugins/idmuvi-core
+wp-content/plugins/litespeed-cache
+<form method="get" id="search-topsearchform-container" class="gmr-searchform searchform topsearchform" action="https://indoxxidlix.global/"
+<form method="get" role="search" action="https://indoxxidlix.global/"
+== d_misterdonghua_com.html
+wp-content/plugins/w3-total-cache
+wp-content/themes/animestream
+<form action="https://misterdonghua.com/" id="form" method="get" itemprop="potentialAction" itemscope itemtype="http://schema.org/SearchAction"
+<form action="https://misterdonghua.com/wp-comments-post.php" method="post" id="commentform" class="comment-form"
+      1 href="/anime/
+== d_otakudesu_monster.html
+wp-content/themes/kotakanime
+<form class="kk-search" role="search" method="get" action="https://otakudesu.monster/"
+<form class="kk-msearch" id="kk-msearch" role="search" method="get" action="https://otakudesu.monster/"
+== d_samehadaku_li.html
+wp-content/themes/Theme
+<form action="https://samehadaku.li/" id="form" method="get" itemprop="potentialAction" itemscope itemtype="http://schema.org/SearchAction"
+<form action="https://samehadaku.li/wp-comments-post.php" method="post" id="commentform" class="comment-form"
+      1 href="/anime/
+== donghuanation_com.html
+     59 href="/watch/
+     35 href="/anime/
+      8 href="/dist/
+      1 href="/user/
+      1 href="/uploads/
+== donghuaria_com.html
+wp-content/plugins/autoptimize
+wp-content/plugins/onesignal-free-web-push-notifications
+<form action="https://donghuaria.com/" id="form" method="get" itemprop="potentialAction" itemscope itemtype="http://schema.org/SearchAction"
+== drakorid_to.html
+<form id="formCariDesktop" method="get" action="https://drakorid.to/cari.html"
+<form id="formCari" method="get" action="https://drakorid.to/cari.html" class="search-form"
+== idlix_casa.html
+<form class="idp-search" action="https://idlix.casa/" method="get"
+== indoxxidlix_tech.html
+wp-content/plugins/idmuvi-core
+wp-content/plugins/litespeed-cache
+<form method="get" id="search-topsearchform-container" class="gmr-searchform searchform topsearchform" action="https://indoxxidlix.global/"
+<form method="get" role="search" action="https://indoxxidlix.global/"
+== kitanonton2_living.html
+wp-content/plugins/menu-icons
+wp-content/plugins/wp-postratings
+<form method="get" id="searchform" action="https://kitanonton2.living"
+     16 href="/release-year/
+     12 href="/country/
+      2 href="/genre/
+      1 href="/series/
+      1 href="/quality/
+== klikxxi_app.html
+wp-content/plugins/idmuvi-core-1-1-7
+wp-content/plugins/rocket-lazy-load
+<form method="get" id="search-topsearchform-container" class="gmr-searchform searchform topsearchform" action="//klikxxi.app/"
+== klikxxi_cc.html
+wp-content/plugins/chaty
+wp-content/plugins/home-screen-film-install
+<form method="get" id="search-topsearchform-container" class="gmr-searchform searchform topsearchform" action="https://klikxxi.stream/"
+<form method="get" role="search" action="https://klikxxi.stream/"
+     29 href="/category/
+      2 href="/lk21/
+      2 href="/layarkaca21/
+      1 href="/rebahin/
+      1 href="/quality/
+== lk21layarkacafilm_net_tv.html
+wp-content/plugins/idmuvi-core
+wp-content/plugins/litespeed-cache
+<form method="get" id="search-topsearchform-container" class="gmr-searchform searchform topsearchform" action="https://lk21layarkaca21film.live/"
+<form method="get" role="search" action="https://lk21layarkaca21film.live/"
+== lmanime_com.html
+wp-content/plugins/autoptimize
+wp-content/plugins/onesignal-free-web-push-notifications
+<form action="https://lmanime.com/" id="form" method="get" itemprop="potentialAction" itemscope itemtype="http://schema.org/SearchAction"
+== misterdonghua_com.html
+wp-content/plugins/w3-total-cache
+wp-content/themes/animestream
+<form action="https://misterdonghua.com/" id="form" method="get" itemprop="potentialAction" itemscope itemtype="http://schema.org/SearchAction"
+== myanimeku_com.html
+<form action="web/search" id="form" method="post"
+<form action="web/search" id="form-mobile" method="post"
+== nontondonghua_com.html
+wp-content/themes/animestream
+<form action="https://nontondonghua.com/" id="form" method="get" itemprop="potentialAction" itemscope itemtype="http://schema.org/SearchAction"
+<form action="https://nontondonghua.com/anime" class="filters " method="GET"
+== otakudesu_me_uk.html
+wp-content/themes/animestream
+<form action="https://otakudesu.me.uk/" id="form" method="get" itemprop="potentialAction" itemscope itemtype="http://schema.org/SearchAction"
+<form action="https://otakudesu.me.uk/anime" class="filters " method="GET"
+== otakudesu_monster.html
+wp-content/themes/kotakanime
+<form class="kk-search" role="search" method="get" action="https://otakudesu.monster/"
+<form class="kk-msearch" id="kk-msearch" role="search" method="get" action="https://otakudesu.monster/"
+== s_animechina_cari.html
+<form class="csearch" action="/cari/" method="get" role="search"
+<form class="search-form big" action="/cari/" method="get" role="search"
+     17 href="/anime/
+      9 href="/drama/
+      6 href="/komik/
+      5 href="/cari/
+      3 href="/static/
+== s_animeindo_lol_q.html
+<form action="/search.php" style="display:block;"
+     14 href="/anime/
+      1 href="/yozakura-san-chi-no-daisakusen-2nd-season-part-2-episode-12/
+      1 href="/tokyo-revengers-santen-sensou-hen-episode-13/
+      1 href="/toaru-anbu-no-item-episode-11/
+      1 href="/shuiro-no-kamen-episode-12/
+== s_animeindo_lol_search.html
+<form action="/search.php" style="display:block;"
+     14 href="/anime/
+      1 href="/yozakura-san-chi-no-daisakusen-2nd-season-part-2-episode-12/
+      1 href="/tokyo-revengers-santen-sensou-hen-episode-13/
+      1 href="/toaru-anbu-no-item-episode-11/
+      1 href="/shuiro-no-kamen-episode-12/
+== s_animeplay_s.html
+wp-content/plugins/idmuvi-core
+wp-content/plugins/post-views-counter
+<form method="get" id="search-topsearchform-container" class="gmr-searchform searchform topsearchform" action="https://animeplay.org/"
+<form method="get" role="search" action="https://animeplay.org/"
+== s_animexin_dev_anime_s.html
+wp-content/plugins/onesignal-free-web-push-notifications
+wp-content/themes/animestream
+<form action="https://animexin.dev/" id="form" method="get" itemprop="potentialAction" itemscope itemtype="http://schema.org/SearchAction"
+== s_animexin_dev_s.html
+wp-content/plugins/onesignal-free-web-push-notifications
+wp-content/themes/animestream
+<form action="https://animexin.dev/" id="form" method="get" itemprop="potentialAction" itemscope itemtype="http://schema.org/SearchAction"
+== s_anoboy_wpmanga.html
+wp-content/themes/animestream
+<form id="abch-search" class="abch-search" action="https://anoboy.be/" method="get" hidden
+<form method="post" action="https://anoboy.be/wp-admin/admin-post.php"
+== s_bioskopkeren_film.html
+wp-content/themes/kebioskop
+<form class="bk-cari" role="search" method="get" action="https://bioskopkeren.top/"
+== s_donghuanation_s.html
+     59 href="/watch/
+     35 href="/anime/
+      8 href="/dist/
+      1 href="/user/
+      1 href="/uploads/
+== s_drakorid_cari.html
+<form id="formCariDesktop" method="get" action="https://drakorid.to/cari.html"
+<form id="formCari" method="get" action="https://drakorid.to/cari.html" class="search-form"
+== s_idlix_s.html
+wp-content/plugins/idmuvi-core
+wp-content/themes/muvipro
+<form method="get" id="search-topsearchform-container" class="gmr-searchform searchform topsearchform" action="https://idlix.casa/"
+<form role="search" method="get"
+      1 href="/jav/
+      1 href="/indo/
+      1 href="/barat/
+== s_kitanonton2_s.html
+wp-content/plugins/menu-icons
+wp-content/plugins/wp-postratings
+<form method="get" id="searchform" action="https://kitanonton2.living"
+     16 href="/release-year/
+     12 href="/country/
+      1 href="/page/
+      1 href="/genre/
+== s_misterdonghua_s.html
+wp-content/plugins/w3-total-cache
+wp-content/themes/animestream
+<form action="https://misterdonghua.com/" id="form" method="get" itemprop="potentialAction" itemscope itemtype="http://schema.org/SearchAction"
+== s_otakudesu_meuk_s.html
+wp-content/themes/animestream
+<form action="https://otakudesu.me.uk/" id="form" method="get" itemprop="potentialAction" itemscope itemtype="http://schema.org/SearchAction"
+<form action="https://otakudesu.me.uk/anime" class="filters " method="GET"

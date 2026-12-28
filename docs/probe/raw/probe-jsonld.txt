@@ -1,0 +1,24 @@
+===== pl_biosk.html
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TVSeries","name":"Renegade Nell","url":"https://bioskopkeren.top/renegade-nell/","image":"https://static.anipop.xyz/poster/series/2AoizMYNI.jpg","inLanguage":"id","description":"Nonton serial Renegade Nell (2024), series aksi & petualangan, sci-fi & fantasy, produksi United Kingdom, durasi 37 menit. Streaming subtitle Indonesia kualit…","datePublished":"2
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Renegade Nell (2024) Subtitle Indonesia","description":"Nonton serial Renegade Nell (2024), series aksi & petualangan, sci-fi & fantasy, produksi United Kingdom, durasi 37 menit. Streaming subtitle Indonesia kualit…","thumbnailUrl":"https://static.anipop.xyz/poster/series/2AoizMYNI.jpg","uploadDate":"2026-08-28T10:09:08+07:00","embedU
+-- VideoObject fields --
+"duration":"PT37M"
+"embedUrl":"https://putarin.biz/e/hAMGcTGa7s"
+"name":"2024"
+"name":"Alice Kremelberg"
+"name":"Beranda"
+"name":"Bo Bragason"
+-- JSON-LD drakor/oembed --
+wp-json/wp/v2/posts/59535
+===== pl_dz.html
+-- VideoObject fields --
+-- JSON-LD drakor/oembed --
+===== pl_lk21.html
+<script type="application/ld+json" class="rank-math-schema-pro">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://lk21layarkaca21film.live/eps/renegade-nell-season-1-episode-1/#breadcrumb","itemListElement":[{"@type":"ListItem","position":"1","item":{"@id":"https://lk21layarkaca21film.live","name":"Home"}},{"@type":"ListItem","position":"2","item":{"@id":"https://lk21layarkaca21film.live/eps/","na
+-- VideoObject fields --
+"name":"Episodes"
+"name":"Home"
+"name":"Renegade Nell Season 1 Episode 1"
+-- JSON-LD drakor/oembed --
+wp-json/oembed/1.0/embed
+wp-json/wp/v2/episode/64408

@@ -1,0 +1,36 @@
+===== kk_otaku.html
+<a class="kk-skip" href="#kk-content">
+<a class="kk-brand" href="https://otakudesu.monster/" title="OTAKUDESU">
+<a class="kk-brand" href="https://otakudesu.monster/">
+<a class="kk-chip" href="https://otakudesu.monster/genre/action/">
+<a class="kk-chip" href="https://otakudesu.monster/genre/adult-cast/">
+     46 class="kk-chip"
+      3 class="kk-brand-name"
+      3 class="kk-brand-mark"
+      3 class="kk-brand"
+      2 class="kk-chipwrap"
+      1 class="kk-skip"
+href="https://fonts.googleapis.com"
+href="https://fonts.gstatic.com"
+href="https://gmpg.org/xfn/11"
+href="https://otakudesu.monster/"
+href="https://otakudesu.monster/anime-list/"
+href="https://otakudesu.monster/comments/feed/"
+===== ac_list.html
+<a class="card-link" href="/anime/prima-doll-sub-indo/" title="Prima Doll">
+<a class="card-link" href="/anime/wu-dong-qian-kun-season-7-sub-indo/" title="Wu Dong Qian Kun 7th Season">
+<a class="card-link" href="/anime/shadowverse-subtitle-indonesia/" title="Shadowverse">
+<a class="card-link" href="/anime/rail-romanesque-sub-indo/" title="Rail Romanesque">
+<a class="card-link" href="/anime/yu-gi-oh-sevens-subtitle-indonesia/" title="Yu☆Gi☆Oh!: Sevens">
+     24 class="poster"
+     24 class="card-title"
+     24 class="card-meta"
+     24 class="card-link"
+     24 class="card ccard k-anime"
+      1 class="modal-card wide filter-card"
+href="/anime/"
+href="/anime/abjad/a/"
+href="/anime/baru/"
+href="/anime/batch/"
+href="/anime/cardfight-vanguard-gaiden-if-subtitle-indonesia/"
+href="/anime/donghua-baru/"

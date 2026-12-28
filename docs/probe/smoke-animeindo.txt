@@ -1,0 +1,5 @@
+
+===== animeindo =====
+getInfo: {"name":"AnimeIndo","lang":"id","baseUrl":"https://anime-indo.lol","logo":"https://anime-indo.lol/favicon.png","type":"anime","version":"1.0.4"}
+search("renegade", 1): 0 item
+KOSONG: search tidak mengembalikan item

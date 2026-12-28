@@ -1,0 +1,105 @@
+== anichin_co.html
+<input id="s" itemprop="query-input" class="search-live" type="text" placeholder="Cari..." name="s"/>
+== anichin_co_uk.html
+<input id="Tf-Search" type="text" placeholder="Search movies" name="s">
+<input class="wp-block-search__input" id="wp-block-search__input-1" placeholder="" value="" type="search" name="s" required />
+<input aria-labelledby="cookieadmin-functional-heading" id="cookieadmin-functional" type="checkbox">
+<input aria-labelledby="cookieadmin-analytics-heading" id="cookieadmin-analytics" type="checkbox">
+== anichin_help.html
+== anichin_my.html
+<input id="s" itemprop="query-input" class="search-live" type="text" placeholder="Cari..." name="s"/>
+<input type="checkbox" id="genre-action" name="genre[]" value="action">
+<input type="checkbox" id="genre-adult-cast" name="genre[]" value="adult-cast">
+<input type="checkbox" id="genre-adventure" name="genre[]" value="adventure">
+== anime_indo_lol.html
+<input type="text" name="q" autocomplete="off">
+<input type="submit" value="Search">
+== animechina_ws.html
+<input type="search" name="q" placeholder="Judul donghua, anime, drama, atau komik…" autocomplete="off" aria-label="Kata kunci" data-suggest maxlength="100">
+== animeindo_cloud.html
+== animekhor_org.html
+<input id="s" itemprop="query-input" class="search-live" type="text" placeholder="Search..." name="s"/>
+== animeplay_org.html
+<input type="text" name="s" id="gmrsearch" autocomplete="off" placeholder="Cari Film" />
+<input type="hidden" name="post_type[]" value="post">
+<input type="hidden" name="post_type[]" value="tv">
+<input type="text" name="s" value="" placeholder="Masukkan Film"/>
+== animesub_web_id.html
+== animexin_dev.html
+<input id="s" itemprop="query-input" class="search-live" type="text" placeholder="Search..." name="s"/>
+== anoboy_be.html
+<input id="abch-query" name="s" type="search" placeholder="Cari anime…" required>
+<input type="hidden" name="action" value="abch_contact">
+<input type="hidden" name="kind" value="report">
+<input type="hidden" id="_wpnonce" name="_wpnonce" value="f8e7658cbc" />
+== bioskopkeren_top.html
+== donghuanation_com.html
+<input type="text" id="gtLangSearch" placeholder="Search language..." autocomplete="off">
+== donghuaria_com.html
+<input id="s" itemprop="query-input" class="search-live" type="text" placeholder="Search..." name="s"/>
+== drakorid_to.html
+<input type="text" name="q" placeholder="Cari drama favorit..." autocomplete="off">
+<input type="text" name="q" class="form-control" placeholder="Search...">
+== idlix_casa.html
+<input type="hidden" name="masuk" value="1">
+<input type="search" name="s" placeholder="Cari film, serial, atau animasi..." aria-label="Cari film, serial, atau animasi">
+== indoxxidlix_tech.html
+<input type="text" name="s" id="gmrsearch" autocomplete="off" placeholder="Search Movie" />
+<input type="hidden" name="post_type[]" value="post">
+<input type="hidden" name="post_type[]" value="tv">
+<input type="text" name="s" value="" placeholder="Enter Movie"/>
+== kitanonton2_living.html
+<input class="form-control search-input" type="text" placeholder="Search.." name="s" id="s" value="" autocomplete="off">
+== klikxxi_app.html
+<input type="text" name="s" id="gmrsearch" autocomplete="off" placeholder="Search Movie" />
+<input type="hidden" name="post_type[]" value="post">
+<input type="hidden" name="post_type[]" value="tv">
+== klikxxi_cc.html
+<input type="text" name="s" id="gmrsearch" autocomplete="off" placeholder="Cari Film" />
+<input type="hidden" name="post_type[]" value="post">
+<input type="hidden" name="post_type[]" value="tv">
+<input type="text" name="s" value="" placeholder="Masukkan Film"/>
+== lk21layarkacafilm_net_tv.html
+<input type="text" name="s" id="gmrsearch" autocomplete="off" placeholder="Search Movie" />
+<input type="hidden" name="post_type[]" value="post">
+<input type="hidden" name="post_type[]" value="tv">
+<input type="text" name="s" value="" placeholder="Enter Movie"/>
+== lmanime_com.html
+<input id="s" itemprop="query-input" class="search-live" type="text" placeholder="Search..." name="s"/>
+== misterdonghua_com.html
+<input id="s" itemprop="query-input" class="search-live" type="text" placeholder="Search..." name="s"/>
+<input type="checkbox" aria-labelledby="switchtext">
+== myanimeku_com.html
+<input id="s" itemprop="query-input" class="search-live" type="text" placeholder="Cari Anime" name="keyword" autocomplete="off"/>
+<input type="checkbox" aria-labelledby="switchtext"/>
+<input id="s-mobile" itemprop="query-input" class="search-live" type="text" placeholder="Cari Anime" name="keyword" autocomplete="off"/>
+<input type="checkbox" id="${id}" name="${namePrefix}[]" value="${val}" />
+== nontondonghua_com.html
+<input id="s" itemprop="query-input" class="search-live" type="text" placeholder="Search..." name="s"/>
+<input type="checkbox" id="genre-action" name="genre[]" value="action">
+<input type="checkbox" id="genre-adventure" name="genre[]" value="adventure">
+<input type="checkbox" id="genre-comedy" name="genre[]" value="comedy">
+== otakudesu_me_uk.html
+<input id="s" itemprop="query-input" class="search-live" type="text" placeholder="Search..." name="s"/>
+<input type="checkbox" id="genre-action" name="genre[]" value="action">
+<input type="checkbox" id="genre-adventure" name="genre[]" value="adventure">
+<input type="checkbox" id="genre-avant-garde" name="genre[]" value="avant-garde">
+== otakudesu_monster.html
+<input type="search" name="s" placeholder="Cari anime…" value="" autocomplete="off" aria-label="Cari anime">
+<input type="search" name="s" placeholder="Cari anime…" value="" autocomplete="off" aria-label="Cari anime">
+== samehadaku_li.html
+<input id="s" itemprop="query-input" class="search-live" type="text" placeholder="Search..." name="s"/>
+<input type="checkbox" aria-labelledby="switchtext">
+<input type="checkbox" id="genre-action" name="genre[]" value="action">
+<input type="checkbox" id="genre-adult-cast" name="genre[]" value="adult-cast">
+== v1_anichin_space.html
+== www_donghuazone_com.html
+<input/>
+<input class='liveSearch' id='q' name='q' placeholder='Search...' type='text'/>
+<input name='post_type' type='hidden' value='_top'/>
+<input id='dark' name='toggle-flip' onclick='darkMode()' type='checkbox'/>
+== www_nontonanimeid_my_id.html
+<input name='q' placeholder='Search anime title...' type='text'/>
+<input type="hidden" name="label" value="' + esc(P.label) + '"/>
+<input class="dkp-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Posisi video">
+<input type="checkbox" class="dkp-autonext" aria-label="Auto next">

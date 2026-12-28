@@ -1,0 +1,6 @@
+mvx_media  200   126421B  art=61 https://klikxxi.media/?s=renegade
+asub_disc  200   65082B   art=0 https://animesub.web.id/discover?q=renegade
+dn_api     200   79438B   art=0 https://donghuanation.com/search?q=renegade
+href="/uploads/series/library/339e53072db2430a4b920e15c8a2955b.png"
+href="/watch/renegade-immortal-episode-173"
+nai_api    200   322710B  art=12 https://www.nontonanimeid.my.id/search?q=renegade

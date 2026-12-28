@@ -1,0 +1,52 @@
+
+===== drakor =====
+getInfo: {"name":"Drakor ID","lang":"id","baseUrl":"https://drakorid.to","logo":"https://drakorid.to/favicon.ico","type":"drama","version":"1.0.4"}
+search("renegade", 1): 5 item
+ - {"title":"Tantara (2026)","url":"https://drakorid.to/nonton/tantara-2026/","cover":"https://convert.d-cdn.me/convert/aHR0cHM6Ly9hc3NldHMuZC1jZG4ubWUvaW1nLzIwMjYvMTIvdGFudGFyYW5ldGZsaXgtcDItMTc5NjYxMDI4OC5qcGc-/72x72/1.jpg"}
+ - {"title":"Good Partner S2 (2026)","url":"https://drakorid.to/nonton/good-partner-s2-2026/","cover":"https://convert.d-cdn.me/convert/aHR0cHM6Ly9hc3NldHMuZC1jZG4ubWUvaW1nLzIwMjYvMTEvNTUtenZieW5qNGYuanBn/72x72/1.jpg"}
+ - {"title":"Gift (2026)","url":"https://drakorid.to/nonton/gift-2026/","cover":"https://convert.d-cdn.me/convert/aHR0cHM6Ly9hc3NldHMuZC1jZG4ubWUvaW1nLzIwMjYvMTEvZ2lmdGtkLXAtMTc5NjA1MzIwNy5qcGc-/72x72/1.jpg"}
+ - {"title":"Family Matters S2 (2026)","url":"https://drakorid.to/nonton/family-matters-s2-2026/","cover":"https://convert.d-cdn.me/convert/aHR0cHM6Ly9hc3NldHMuZC1jZG4ubWUvaW1nLzIwMjYvMTIvcGVud2swNGYtMTc5NzQzNDUxMC5qcGc-/72x72/1.jpg"}
+ - {"title":"Nine to Six (2026)","url":"https://drakorid.to/nonton/nine-to-six-2026/","cover":"https://convert.d-cdn.me/convert/aHR0cHM6Ly9hc3NldHMuZC1jZG4ubWUvaW1nLzIwMjYvMTEvMzA0LW5ycmo3bjNmLmpwZw--/72x72/1.jpg"}
+coba item: {"title":"Tantara (2026)","episodes":22}
+item uji: {"id":"https://drakorid.to/nonton/tantara-2026","title":"Tantara (2026)","url":"https://drakorid.to/nonton/tantara-2026/"}
+getDetail: {"id":"https://drakorid.to/nonton/tantara-2026","title":"Drama Korea Tantara (2026) Sub Indo - Drakor.id","cover":"https://cdn.segment.com/analytics.js/v1/","description":"Link Nonton Drama Korea Tantara Full Episode Subtitle Indonesia, Drama Korea Tantara Berkisah tentang kisah cinta yang mengharukan antara du","genres":["Kategori"],"episodes":22}
+getEpisodes: 22 item
+ - {"number":"1","title":"Episode 1","url":"https://drakorid.to/nonton/tantara-2026/#ep-1"}
+ - {"number":"2","title":"Episode 2","url":"https://drakorid.to/nonton/tantara-2026/#ep-2"}
+ - {"number":"3","title":"Episode 3","url":"https://drakorid.to/nonton/tantara-2026/#ep-3"}
+ - {"number":"4","title":"Episode 4","url":"https://drakorid.to/nonton/tantara-2026/#ep-4"}
+ - {"number":"5","title":"Episode 5","url":"https://drakorid.to/nonton/tantara-2026/#ep-5"}
+ - {"number":"6","title":"Episode 6","url":"https://drakorid.to/nonton/tantara-2026/#ep-6"}
+getVideoSources(https://drakorid.to/nonton/tantara-2026/#ep-1): 1 source
+ - {"url":"https://www.youtube.com/embed/jotnnMcKTBU","container":"mp4","quality":"auto"}
+
+===== muvipro =====
+getInfo: {"name":"Muvipro Film","lang":"id","baseUrl":"https://lk21layarkaca21film.live","mirrors":["https://lk21layarkaca21film.live","https://indoxxidlix.global","https://idlix.casa","https://klikxxi.stream","https://klikxxi.app","https://lk21layarkacafilm.net","https://indoxxidlix.tech","https://animeplay.org"],"logo":"https://lk21layarkaca21film.live/favicon.ico","type":"movie","version":"1.0.2"}
+search("renegade", 1): 2 item
+ - {"title":"Renegade Nell (2024)","url":"https://lk21layarkaca21film.live/tv/renegade-nell-2024/","cover":"https://lk21layarkaca21film.live/wp-content/uploads/2024/04/t5EvzK6KJnSrm5rDo59hOvSgpyv-152x228.jpg"}
+ - {"title":"Golden Kamuy Live Action (2024)","url":"https://lk21layarkaca21film.live/adventure/golden-kamuy-2024/","cover":"https://lk21layarkaca21film.live/wp-content/uploads/2024/05/rfP2N2EwPCfdAcwm6m4eDj5wqNv-152x228.jpg"}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+[TypeError: fetch failed] {
+  [cause]: SocketError: other side closed
+      at TLSSocket.onHttpSocketEnd (node:internal/deps/undici/undici:7878:26)
+      at TLSSocket.emit (node:events:526:24)
+      at endReadableNT (node:internal/streams/readable:1783:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'UND_ERR_SOCKET',
+    socket: {
+      localAddress: 'fd8b:4f84:7d32:99::2',
+      localPort: 42002,
+      remoteAddress: 'fd8b:4f84:7d32:99::1',
+      remotePort: 3128,
+      remoteFamily: 'IPv6',
+      timeout: undefined,
+      bytesWritten: 411,
+      bytesRead: 18786
+    }
+  }
+}
+
+Node.js v24.22.1

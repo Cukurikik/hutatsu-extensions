@@ -1,0 +1,643 @@
+===== anichin_co.html
+classes :      62 fas      55 wp-post-image      55 ts-post-image      41 far 
+itemprop: itemprop="headline" itemprop="image" itemprop="name" itemprop="potentialAction" itemprop="target" itemprop="url" 
+host-seg:     102 anichin.co/genres      68 anichin.co/donghua      28 anichin.co/az-lists 
+contoh_kartu:
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork"><div class="bsx"><a href="https://anichin.co/renegade-immortal-episode-173-subtitle-indonesia/" itemprop="url" title="Renegade Immortal Episode 173 Subtitle Indonesia" class="tip" 
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork"><div class="bsx"><a href="https://anichin.co/absolute-resonance-episode-03-subtitle-indonesia/" itemprop="url" title="Absolute Resonance Episode 03 Subtitle Indonesia" class="tip" 
+player:
+  <iframe src="https://www5.cbox.ws/box/?boxid=956005&boxtag=QAqxSD" width="100%" height="650" allowtransparency="yes" allow="aut
+link_episode:
+  https://anichin.co/100-000-years-of-refining-qi-episode-406-subtitle-indonesia/
+  https://anichin.co/a-good-day-to-ascend-episode-26-subtitle-indonesia/
+  https://anichin.co/a-record-of-a-mortals-journey-to-immortality-episode-206-subtitle-indonesia/
+===== anichin_co_uk.html
+classes :     131 dot-sh      75 Title      72 TPostMv      72 TPost 
+itemprop: 
+host-seg:     169 anichin.co.uk/cast_tv     132 anichin.co.uk/series     111 anichin.co.uk/category 
+contoh_kartu:
+  <article class="TPost A">        <header class="Container">            <div class="TPMvCn">                <a href="https://anichin.co.uk/series/futsutsuka-na-akujo-dewa-gozaimasu-ga-suuguu-chouso-torikae-
+  <article class="TPost A">        <header class="Container">            <div class="TPMvCn">                <a href="https://anichin.co.uk/series/in-search-of-gods/"><div class="Title">In Search of Gods</di
+player:
+link_episode:
+  #episodes
+  https://anichin.co.uk/?ep=2#episodes
+  https://anichin.co.uk/?ep=3#episodes
+===== anichin_help.html
+classes :     414 flex     289 items-center     286 absolute     202 text-xs 
+itemprop: 
+host-seg:      63 anichin.help/genre      12 anichin.help/status       6 anichin.help 
+contoh_kartu:
+player:
+link_episode:
+  https://anichin.help/100000-years-of-refining-qi-episode-406
+  https://anichin.help/a-good-day-to-ascend-episode-26
+  https://anichin.help/a-record-of-mortals-journey-to-immortality-episode-206
+===== anichin_my.html
+classes :      60 wp-post-image      60 ts-post-image      46 far      45 typez 
+itemprop: itemprop="headline" itemprop="image" itemprop="name" itemprop="potentialAction" itemprop="target" itemprop="url" 
+host-seg:      57 anichin.my/genres      39 anichin.my/series      28 anichin.my/az-lists 
+contoh_kartu:
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork"><div class="bsx"><a href="https://anichin.my/renegade-immortal-episode-173-subtitle-indonesia/" itemprop="url" title="Renegade Immortal Episode 173 Subtitle Indonesia" class="tip" 
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork"><div class="bsx"><a href="https://anichin.my/tales-of-herding-gods-episode-115-subtitle-indonesia/" itemprop="url" title="Tales of Herding Gods Episode 115 Subtitle Indonesia" clas
+player:
+link_episode:
+  https://anichin.my/100-000-years-of-refining-qi-episode-406-subtitle-indonesia/
+  https://anichin.my/a-good-day-to-ascend-episode-26-subtitle-indonesia/
+  https://anichin.my/a-record-of-a-mortals-journey-to-immortality-episode-206-subtitle-indonesia/
+===== anime_indo_lol.html
+classes :      16 list-anime      16 lazy      16 eps       7 zvithumb 
+itemprop: 
+host-seg:       1 anime-indo.lol/ 
+contoh_kartu:
+player:
+link_episode:
+  /ao-no-hako-season-2-episode-12/
+  /black-clover-2nd-season-episode-13/
+  /demons-crest-episode-9/
+===== animechina_ws.html
+classes :     287 i     103 i-star     102 poster     102 dot 
+itemprop: 
+host-seg:       2 www.facebook.com/profile.php?id=61596866145831       1 www.animebatch.id/assets       1 www.animebatch.id 
+contoh_kartu:
+  <article class="card ccard k-anime is-dh">  <a class="card-link" href="/anime/quanzhi-gaoshou-specials-sub-indo/" title="Quanzhi Gaoshou Specials">    <div class="poster">      <img src="https://www.animebatch.id/assets/an
+  <article class="card ccard k-anime is-dh">  <a class="card-link" href="/anime/cike-wu-liuqi-season-4-sub-indo/" title="Wu Liuqi: Anying Suming">    <div class="poster">      <img src="https://www.animebatch.id/assets/anime
+player:
+link_episode:
+  /anime/cike-wu-liuqi-episode-1-10-end-subtitle-indonesia/
+  /anime/meng-qi-shi-shen-batch-episode-1-12-subtitle-indonesia/
+  /anime/mo-dao-zu-shi-season-2-episode-4-subtitle-indonesia/
+===== animeindo_cloud.html
+classes :       1 main-wrapper       1 main-content       1 h2 
+itemprop: 
+host-seg: 
+contoh_kartu:
+player:
+link_episode:
+===== animekhor_org.html
+classes :      73 wp-post-image      73 ts-post-image      40 fas      39 far 
+itemprop: itemprop="headline" itemprop="image" itemprop="name" itemprop="potentialAction" itemprop="target" itemprop="url" 
+host-seg:     128 animekhor.org/genres      52 animekhor.org/anime      29 animekhor.org/a-z-lists 
+contoh_kartu:
+  <article class="bs styleegg" itemscope="itemscope" itemtype="http://schema.org/CreativeWork"><div class="bsx"><a href="https://animekhor.org/renegade-immortal-episode-173-subtitles-english-indonesian/" itemprop="url" title="Renegade Immortal Episode 173 Subtitles [ENGLISH 
+  <article class="bs styleegg" itemscope="itemscope" itemtype="http://schema.org/CreativeWork"><div class="bsx"><a href="https://animekhor.org/tales-of-herding-gods-episode-115-subtitles-english-indonesian/" itemprop="url" title="Tales of Herding Gods Episode 115 Subtitles [
+player:
+  <iframe data-aa='2401847' src='//acceptable.a-ads.com/2401847' style='border:0px; padding:0; width:100%; height:100%; overflow:
+link_episode:
+  https://animekhor.org/a-good-day-to-ascend-episode-26-subtitles-english-indonesian/
+  https://animekhor.org/against-the-sky-supreme-episode-578-subtitles-english-indonesian/
+  https://animekhor.org/beyond-times-gaze-season-2-episode-28-subtitles-english-indonesian/
+===== animeplay_org.html
+classes :      49 clearfix      44 button      34 screen-reader-text      33 text-center 
+itemprop: itemprop="dateCreated" itemprop="director" itemprop="headline" itemprop="image" itemprop="name" itemprop="text" itemprop="url" 
+host-seg:      24 animeplay.org/eps      20 animeplay.org/category      13 animeplay.org/tv 
+contoh_kartu:
+  <article id="post-203" class="post-203 page type-page status-publish has-post-thumbnail hentry" itemscope="itemscope" itemtype="https://schema.org/CreativeWork">	<div class="gmr-box-content gmr-single">		<header class="entry-header">			<h1 class="entry-title page-title" itemprop="headline">ANIMEPLAY &#8211; Nonton Anime &#038; Video Anime 
+player:
+  data-src="https://animeplay.org/wp-content/uploads/2026/08/8aP916aOB8gvRPrL8aY9enflu3e-152x228.jpg"
+  data-src="https://animeplay.org/wp-content/uploads/2026/08/9I9cM38gecZcwJ0C6r0cwfvtPJP-152x228.jpg"
+  data-src="https://animeplay.org/wp-content/uploads/2026/08/appBVX9NZFCUb8gnp49Tlqel5OM-152x228.jpg"
+link_episode:
+  https://animeplay.org/blue-lock-episode-nagi-2024-subtitle-indonesia/
+  https://animeplay.org/eps/the-classroom-of-a-black-cat-and-a-witch-season-1-episode-1/
+  https://animeplay.org/eps/the-classroom-of-a-black-cat-and-a-witch-season-1-episode-10/
+===== animesub_web_id.html
+classes :      71 skeleton-shimmer      48 skeleton-text      32       16 skeleton-card 
+itemprop: 
+host-seg:       2 img.animesub.web.id       1 video.animesub.web.id       1 firestore.googleapis.com 
+contoh_kartu:
+player:
+link_episode:
+===== animexin_dev.html
+classes :      75 wp-post-image      73 ts-post-image      70 series      42 far 
+itemprop: itemprop="dateModified" itemprop="datePublished" itemprop="headline" itemprop="image" itemprop="name" itemprop="potentialAction" itemprop="target" itemprop="text" itemprop="url" 
+host-seg:     140 animexin.dev/genres      29 animexin.dev/az-lists-2      15 animexin.dev/anime 
+contoh_kartu:
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork">	<div class="bsx">		<a href="https://animexin.dev/renegade-immortal-episode-173-indonesia-english-sub/" itemprop="url" title="Renegade Immortal Episode 173 Indonesia, English Sub" 
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork">	<div class="bsx">		<a href="https://animexin.dev/tales-of-herding-gods-episode-115-indonesia-english-sub/" itemprop="url" title="Tales of Herding Gods Episode 115 Indonesia, Engli
+player:
+link_episode:
+  https://animexin.dev/100-000-years-of-refining-qi-episode-406-indonesia-english-sub/
+  https://animexin.dev/a-good-day-to-ascend-episode-26-indonesia-english-sub/
+  https://animexin.dev/a-record-of-mortals-journey-to-immortality-episode-206-indonesia-english-sub/
+===== anoboy_be.html
+classes :      30 skip-lazy      28 abch-card      28 abch-art      15 abch-time 
+itemprop: 
+host-seg:      29 anoboy.be/anime       6 anoboy.be/page       4 anoboy.be/wp-content 
+contoh_kartu:
+player:
+  data-src="https://anoboy.be/wp-content/litespeed/js/5453e4381c04e6e98199e4f3db3d1fe9.js?ver=c9023"
+  data-src="https://anoboy.be/wp-content/themes/animestream/assets/js/jquery.min.js"
+link_episode:
+  https://anoboy.be/ao-no-hako-season-2-episode-12-subtitle-indonesia/
+  https://anoboy.be/black-clover-2nd-season-episode-13-subtitle-indonesia/
+  https://anoboy.be/diamond-no-ace-act-ii-second-season-part-2-episode-12-subtitle-indonesia/
+===== bioskopkeren_top.html
+classes :      60 bk-kartu-tautan      60 bk-kartu-judul      60 bk-kartu-gambar      60 bk-kartu 
+itemprop: 
+host-seg:      34 bioskopkeren.top/genre      28 bioskopkeren.top/abjad       6 bioskopkeren.top/wp-content 
+contoh_kartu:
+  <article class="bk-kartu">        <a class="bk-kartu-tautan" href="https://bioskopkeren.top/ghost-soldier/" title="Ghost Soldier (2026)">            <span class="bk-kartu-gambar">                           
+  <article class="bk-kartu">        <a class="bk-kartu-tautan" href="https://bioskopkeren.top/chelot/" title="Chelot (2026)">            <span class="bk-kartu-gambar">                                <img src=
+player:
+link_episode:
+===== d_anichin_co_uk.html
+classes :      20 Title      16 TPost      16 Qlty      16 Objf 
+itemprop: 
+host-seg:      27 anichin.co.uk/letter      16 anichin.co.uk/series      13 anichin.co.uk/category 
+contoh_kartu:
+  <article class="TPost A">				    <header class="Container">				        <div class="TPMvCn">				        			<h1 class="Title">Futsutsuka na Akujo dewa Gozaimasu ga: Suuguu Chouso Torikae Den</h1>			<p class=
+player:
+link_episode:
+  https://anichin.co.uk/episode/futsutsuka-na-akujo-dewa-gozaimasu-ga-suuguu-chouso-torikae-den-episode-10-subtitle-indonesia/
+  https://anichin.co.uk/episode/futsutsuka-na-akujo-dewa-gozaimasu-ga-suuguu-chouso-torikae-den-episode-11-subtitle-indonesia/
+  https://anichin.co.uk/episode/futsutsuka-na-akujo-dewa-gozaimasu-ga-suuguu-chouso-torikae-den-episode-12-subtitle-indonesia/
+===== d_animekhor_org.html
+classes :      30 series      24 epl-title      24 epl-num      24 epl-date 
+itemprop: itemprop="dateModified" itemprop="datePublished" itemprop="description" itemprop="headline" itemprop="image" itemprop="item" itemprop="itemListElement" itemprop="name" itemprop="position" itemprop="potentialAction" itemprop="target" itemprop="url" 
+host-seg:      72 animekhor.org/genres      38 animekhor.org/anime      29 animekhor.org/a-z-lists 
+contoh_kartu:
+  <article id="post-55718" class="post-55718 hentry" itemscope="itemscope" itemtype="http://schema.org/CreativeWorkSeries"><div class="ts-breadcrumb bixbox"><div itemscope="" itemtype="http://schema.org/BreadcrumbList"><span itemprop="itemListElement" itemscope="" itemtype="http://schema.org/ListItem">
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork"><div class="bsx"><a href="https://animekhor.org/anime/the-sword-of-dawn-changye-kaituozhe/" itemprop="url" title="The Sword Of Dawn [Changye Kaituozhe]" class="tip" rel="12101"><di
+player:
+link_episode:
+  https://animekhor.org/great-journey-of-teenagers-season-4-episode-1-subtitles-english-indonesian/
+  https://animekhor.org/great-journey-of-teenagers-season-4-episode-10-subtitles-english-indonesian/
+  https://animekhor.org/great-journey-of-teenagers-season-4-episode-11-subtitles-english-indonesian/
+===== d_animexin.html
+classes :     578 Sub     576 status     573 epl-title     573 epl-sub 
+itemprop: itemprop="aggregateRating" itemprop="bestRating" itemprop="dateModified" itemprop="datePublished" itemprop="description" itemprop="headline" itemprop="image" itemprop="item" itemprop="itemListElement" itemprop="name" itemprop="position" itemprop="potentialAction" itemprop="ratingCount" itemprop="ratingValue" itemprop="target" itemprop="url" itemprop="worstRating" 
+host-seg:     142 animexin.dev/genres      29 animexin.dev/az-lists-2      14 animexin.dev/anime 
+contoh_kartu:
+  <article id="post-6178" class="post-6178 hentry" itemscope="itemscope" itemtype="http://schema.org/CreativeWorkSeries">		<div class="ts-breadcrumb bixbox">		<div itemscope="" itemtype="http://schema.org/BreadcrumbList">			<span itemprop="itemListElement" itemscope="" itemtype="http://schema.org/Lis
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork">	<div class="bsx">		<a href="https://animexin.dev/the-kings-avatar/" itemprop="url" title="The King’s Avatar" class="tip" rel="3118">		<div class="limit">			<div class="status Comp
+player:
+link_episode:
+  https://animexin.dev/against-the-sky-supreme-episode-100-subtitle/
+  https://animexin.dev/against-the-sky-supreme-episode-101-subtitle/
+  https://animexin.dev/against-the-sky-supreme-episode-102-subtitle/
+===== d_animexin_dev.html
+classes :     669 Sub     668 status     664 epl-title     664 epl-sub 
+itemprop: itemprop="aggregateRating" itemprop="bestRating" itemprop="dateModified" itemprop="datePublished" itemprop="description" itemprop="headline" itemprop="image" itemprop="item" itemprop="itemListElement" itemprop="name" itemprop="position" itemprop="potentialAction" itemprop="ratingCount" itemprop="ratingValue" itemprop="target" itemprop="url" itemprop="worstRating" 
+host-seg:     142 animexin.dev/genres      29 animexin.dev/az-lists-2      14 animexin.dev/anime 
+contoh_kartu:
+  <article id="post-2072" class="post-2072 hentry" itemscope="itemscope" itemtype="http://schema.org/CreativeWorkSeries">		<div class="ts-breadcrumb bixbox">		<div itemscope="" itemtype="http://schema.org/BreadcrumbList">			<span itemprop="itemListElement" itemscope="" itemtype="http://schema.org/Lis
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork">	<div class="bsx">		<a href="https://animexin.dev/martial-cultivation-biography-season-2/" itemprop="url" title="A Record Of Mortal&#8217;s Journey To Immortality Season 2" class="
+player:
+link_episode:
+  https://animexin.dev/supreme-god-emperor-episode-1-subbed/
+  https://animexin.dev/supreme-god-emperor-episode-10-subbed/
+  https://animexin.dev/supreme-god-emperor-episode-100-subtitle/
+===== d_anoboy_be.html
+classes :      51 skip-lazy      50 abch-time      50 abch-episode      50 abch-card 
+itemprop: 
+host-seg:       6 anoboy.be/anime       4 anoboy.be/wp-json       4 anoboy.be/wp-content 
+contoh_kartu:
+player:
+  data-src="https://anoboy.be/wp-content/litespeed/js/b0e6cee851bc33ac3dea49fc30fd0b39.js?ver=c9023"
+  data-src="https://anoboy.be/wp-content/themes/animestream/assets/js/jquery.min.js"
+link_episode:
+  https://anoboy.be/anime/one-piece/?episode_page=2
+  https://anoboy.be/dragon-ball-super-beerus-episode-12-subtitle-indonesia/
+  https://anoboy.be/hotel-inhumans-2nd-season-episode-13-subtitle-indonesia/
+===== d_drakorid_to.html
+classes :      78 lucide-icon      78 lucide      22 lucide-check      22 episode-pick-num-txt 
+itemprop: 
+host-seg:       7 drakorid.to/assets       6 drakorid.to/nonton       6 drakorid.to 
+contoh_kartu:
+player:
+  <iframe width='100%' scrolling="no" frameborder="0" marginheight="0px" marginwidth="0px" src='https://www.youtube.com/embed/jot
+link_episode:
+===== d_indoxxidlix_tech.html
+classes :      54 menu-item      31 text-center      31 screen-reader-text      30 button 
+itemprop: itemprop="actors" itemprop="aggregateRating" itemprop="author" itemprop="bestRating" itemprop="contentLocation" itemprop="dateCreated" itemprop="datePublished" itemprop="description" itemprop="director" itemprop="headline" itemprop="image" itemprop="item" itemprop="itemListElement" itemprop="name" itemprop="position" itemprop="ratingCount" itemprop="ratingValue" itemprop="url" itemprop="worstRating" 
+host-seg:     107 indoxxidlix.global/category      44 indoxxidlix.global/country      25 indoxxidlix.global/trending 
+contoh_kartu:
+  <article id="post-82521" class="hentry single-thumb has-post-thumbnail" itemscope="itemscope" itemtype="https://schema.org/Movie"><div class="gmr-box-content gmr-single"><div class="social-share-single"><ul class="gmr-socialicon-share"><li class="facebook"><a href="#" class="share-facebook" onclick="popUp=win
+  <article class="item col-md-20" itemscope="itemscope" itemtype="http://schema.org/Movie"><div class="gmr-box-content gmr-box-archive text-center"><div class="content-thumbnail text-center"><a href="https://indoxxidlix.global/drama/unreachable-2025/" itemprop="url" titl
+player:
+  data-src="https://indoxxidlix.global/wp-content/uploads/2025/10/indoxxi-x-idlix-1.png"
+  data-src="https://indoxxidlix.global/wp-content/uploads/2026/02/Suroso88-banner.webp"
+  data-src="https://indoxxidlix.global/wp-content/uploads/2026/06/Senin-17.gif"
+link_episode:
+  https://kagefiles.com/q2OMnQSB2mJhZ7u/watch
+  https://www.youtube.com/watch?v=3_D2NC9s6lM
+  https://www.youtube.com/watch?v=4jgYZvdY0-Q
+===== d_misterdonghua_com.html
+classes :      40 series      30 lazy      26 wp-post-image      26 ts-post-image 
+itemprop: itemprop="aggregateRating" itemprop="bestRating" itemprop="dateModified" itemprop="datePublished" itemprop="description" itemprop="headline" itemprop="image" itemprop="item" itemprop="itemListElement" itemprop="name" itemprop="position" itemprop="potentialAction" itemprop="ratingCount" itemprop="ratingValue" itemprop="target" itemprop="url" itemprop="worstRating" 
+host-seg:     129 misterdonghua.com/genres      48 misterdonghua.com/anime       6 misterdonghua.com/wp-content 
+contoh_kartu:
+  <article id="post-46284" class="post-46284 hentry" itemscope="itemscope" itemtype="http://schema.org/CreativeWorkSeries">		<div class="ts-breadcrumb bixbox">		<div itemscope="" itemtype="http://schema.org/BreadcrumbList">			<span itemprop="itemListElement" itemscope="" itemtype="http://schema.org/Lis
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork">	<div class="bsx">		<a href="https://misterdonghua.com/anime/ever-night-jiang-ye/" itemprop="url" title="Ever Night [Jiang Ye] (2026)" class="tip" rel="46510">		<div class="limit">
+player:
+  data-src="//sstatic1.histats.com/0.gif?4913617&101"
+  data-src="https://misterdonghua.com/wp-content/uploads/2024/09/Mister-Donghua-1-2.png"
+  data-src="https://misterdonghua.com/wp-content/uploads/2025/08/i-am-yingtai-2025-356x500-1.webp"
+link_episode:
+  https://misterdonghua.com/lingwu-continent-episode-245-mister-donghua/
+  https://misterdonghua.com/martial-master-episode-721-mister-donghua/
+  https://misterdonghua.com/renegade-immortal-xian-ni-episode-173-mister-donghua/
+===== d_otakudesu_monster.html
+classes :      46 kk-chip      11 dashicons       9 lchx       9 eps 
+itemprop: 
+host-seg:      79 otakudesu.monster/genre      10 otakudesu.monster/nonton       7 otakudesu.monster/ 
+contoh_kartu:
+  <article class="as-detail">    <div class="as-card-thumbnail">      <img src="https://static.anipop.xyz/poster/anime/steel-ball-run-jojo-no-kimyou-na-bouken.jpg?h=300" alt="Steel Ball Run Jojo No Kimyou Na B
+player:
+link_episode:
+  https://otakudesu.monster/nonton/steel-ball-run-jojo-no-kimyou-na-bouken-episode-1/
+  https://otakudesu.monster/nonton/steel-ball-run-jojo-no-kimyou-na-bouken-episode-2/
+  https://otakudesu.monster/nonton/steel-ball-run-jojo-no-kimyou-na-bouken-episode-3/
+===== d_samehadaku_li.html
+classes :      50 series      31 wp-post-image      31 ts-post-image      25 size-medium 
+itemprop: itemprop="aggregateRating" itemprop="bestRating" itemprop="dateModified" itemprop="datePublished" itemprop="description" itemprop="headline" itemprop="image" itemprop="name" itemprop="potentialAction" itemprop="ratingCount" itemprop="ratingValue" itemprop="target" itemprop="url" itemprop="worstRating" 
+host-seg:      95 samehadaku.li/genres      57 samehadaku.li/anime      29 samehadaku.li/az-list 
+contoh_kartu:
+  <article id="post-1489" class="post-1489 hentry" itemscope="itemscope" itemtype="http://schema.org/CreativeWorkSeries">					<div class="bixbox animefull">								<div class="bigcontent nobigcv">			<div class="thumbook">			<div class="thumb" itemprop="image" itemscope itemtype="https://schema.org/Im
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork">	<div class="bsx">		<a href="https://samehadaku.li/anime/saikyou-no-shokugyou-wa-yuusha-demo-kenja-demo-naku-kanteishi-kari-rashii-desu-yo/" itemprop="url" title="Saikyou no Shokug
+player:
+link_episode:
+  https://samehadaku.li/tensei-shitara-dainana-ouji-datta-node-kimama-ni-majutsu-wo-kiwamemasu-episode-1-subtitle-indonesia/
+  https://samehadaku.li/tensei-shitara-dainana-ouji-datta-node-kimama-ni-majutsu-wo-kiwamemasu-episode-10-subtitle-indonesia/
+  https://samehadaku.li/tensei-shitara-dainana-ouji-datta-node-kimama-ni-majutsu-wo-kiwamemasu-episode-11-subtitle-indonesia/
+===== donghuanation_com.html
+classes :      38       35 card-badge      33 dn-img      32 card-title 
+itemprop: 
+host-seg:       2 t.me/Donghua49       1 donghuanation.com/ 
+contoh_kartu:
+  <article      class="dn-spotlight__slide dn-spotlight__slide--active"      role="group"      aria-roledescription="slide"      aria-label="1 of 5: Absolute Resonance"      aria-hidden="false"      data-focal-position="68% 44%"      data-accent-preset="default"      style="--dn-spotlight-focal-x:68%;--dn-spotlight-focal-y:44%"          >            <picture class="dn-spotlight__picture">                <source          media="(max-width: 767px)"          srcset="/cache/images/responsive/6949504450d3c5dcefee942afd2
+  <article      class="dn-spotlight__slide"      role="group"      aria-roledescription="slide"      aria-label="2 of 5: Against the Gods Season 2"      aria-hidden="true"      data-focal-position="68% 44%"      data-accent-preset="default"      style="--dn-spotlight-focal-x:68%;--dn-spotlight-focal-y:44%"      hidden    >            <picture class="dn-spotlight__picture">                <source          media="(max-width: 767px)"          srcset="/cache/images/responsive/62687b9988a8bf2dc076ba8c414
+player:
+  <source
+  <source
+  <source
+link_episode:
+  /continue-watching
+  /watch/a-good-day-to-ascend-episode-26
+  /watch/a-record-of-mortal-s-journey-to-immortality-season-7-episode-206
+===== donghuaria_com.html
+classes :      90 wp-post-image      90 ts-post-image      60 size-post-thumbnail      60 attachment-post-thumbnail 
+itemprop: itemprop="headline" itemprop="image" itemprop="name" itemprop="potentialAction" itemprop="target" itemprop="url" 
+host-seg:       3 donghuaria.com/wp-content       2 donghuaria.com/word-of-honor       2 donghuaria.com/the-ravages-of-time 
+contoh_kartu:
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork"><div class="bsx"> <a href="https://donghuaria.com/raised-by-demons-panda-li-episode-17/" itemprop="url" title="Raised by Demons: Panda Li Episode 17" class="tip" rel="19549"><div c
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork"><div class="bsx"> <a href="https://donghuaria.com/absolute-resonance-episode-01/" itemprop="url" title="Absolute Resonance Episode 01" class="tip" rel="20200"><div class="limit"><d
+player:
+  data-src="https://donghuaria.com/wp-content/uploads/2022/08/0-2-768x1024.jpeg"
+  data-src="https://donghuaria.com/wp-content/uploads/2022/08/005Wqtddly1h17v53knocj30u015ync1.jpg"
+  data-src="https://donghuaria.com/wp-content/uploads/2022/08/007RKdXIly1gkl0cva76wj30u01hcqe7.jpg"
+link_episode:
+  https://donghuaria.com/a-good-day-to-ascend-episode-14/
+  https://donghuaria.com/a-mortals-journey-to-immortality-episode-17/
+  https://donghuaria.com/a-mortals-journey-to-immortality-season-03-episode-52-124/
+===== drakorid_to.html
+classes :      42 lucide-icon      42 lucide      20 skeleton-box      20 animate-shimmer 
+itemprop: 
+host-seg:       6 drakorid.to/assets       6 drakorid.to       5 drakorid.to/nonton 
+contoh_kartu:
+player:
+link_episode:
+===== idlix_casa.html
+classes :      96 idp-year      96 idp-rating      96 idp-card__title      96 idp-card__shade 
+itemprop: 
+host-seg:       5 idlix.casa/?masuk=1       2 idlix.casa/       1 www.youtube.com/ 
+contoh_kartu:
+  <article class="idp-card">            <div class="idp-card__image">                <img src="https://image.tmdb.org/t/p/w342/57qzMgvZ2xwkHuTfxHoOlCeNGQ1.jpg" alt="Poster Avengers: Hari Kiamat" loading="lazy
+  <article class="idp-card">            <div class="idp-card__image">                <img src="https://image.tmdb.org/t/p/w342/hGdHYUgj0gr5qYRBxjKgfp69OOn.jpg" alt="Poster Dune: Bagian Tiga" loading="lazy" de
+player:
+link_episode:
+===== indoxxidlix_tech.html
+classes :     163 screen-reader-text     154 button     142 clearfix     104 text-center 
+itemprop: itemprop="contentLocation" itemprop="dateCreated" itemprop="director" itemprop="headline" itemprop="image" itemprop="name" itemprop="url" 
+host-seg:     102 indoxxidlix.global/trending      95 indoxxidlix.global/category      94 indoxxidlix.global/quality 
+contoh_kartu:
+  <article id="post-107605" class="item-infinite col-md-20 item has-post-thumbnail" itemscope="itemscope" itemtype="https://schema.org/Movie"><div class="gmr-box-content gmr-box-archive text-center"><div class="content-thumbnail text-center"><a href="https://indoxxidlix.global/drama/unreachable-2025/" itemprop="url" titl
+  <article id="post-107604" class="item-infinite col-md-20 item has-post-thumbnail" itemscope="itemscope" itemtype="https://schema.org/Movie"><div class="gmr-box-content gmr-box-archive text-center"><div class="content-thumbnail text-center"><a href="https://indoxxidlix.global/trending/warak-2026/" itemprop="url" title="
+player:
+  data-src="https://indoxxidlix.global/wp-content/uploads/2023/10/ragdfgafge-152x228.jpg"
+  data-src="https://indoxxidlix.global/wp-content/uploads/2025/10/indoxxi-x-idlix-1.png"
+  data-src="https://indoxxidlix.global/wp-content/uploads/2026/02/Suroso88-banner.webp"
+link_episode:
+  https://www.youtube.com/watch?v=0ScXgq3k4lY
+  https://www.youtube.com/watch?v=0p0h_YCinMs
+  https://www.youtube.com/watch?v=26tPNhkrRKQ
+===== kitanonton2_living.html
+classes :      57 menu-item      36 fa      35 menu-item-type-custom      35 menu-item-object-custom 
+itemprop: 
+host-seg:      18 kitanonton2.living/genre      14 kitanonton2.living/wp-content       3 www.google.hr/url?q=http: 
+contoh_kartu:
+player:
+  <iframe id="iframe-trailer" width="100%" height="380" src="" frameborder="0" allowfullscreen=""
+link_episode:
+===== klikxxi_app.html
+classes :     216 wp-post-image     216 size-medium     216 attachment-medium     164 clearfix 
+itemprop: itemprop="dateCreated" itemprop="director" itemprop="headline" itemprop="image" itemprop="name" itemprop="url" 
+host-seg:     217 klikxxi.app/tv      64 klikxxi.app/director      36 klikxxi.app/quality 
+contoh_kartu:
+player:
+link_episode:
+  https://www.youtube.com/watch?v=-0N0QHJl_Aw
+  https://www.youtube.com/watch?v=2UUB54kGsKM
+  https://www.youtube.com/watch?v=3JWEGVpNIiQ
+===== klikxxi_cc.html
+classes :     222 button     209 clearfix     189 screen-reader-text     128 text-center 
+itemprop: itemprop="contentLocation" itemprop="dateCreated" itemprop="director" itemprop="headline" itemprop="image" itemprop="name" itemprop="url" 
+host-seg:     166 klikxxi.stream/tv     110 klikxxi.stream/category      77 klikxxi.stream/director 
+contoh_kartu:
+  <article id="post-151637" class="item-infinite col-md-20 item has-post-thumbnail" itemscope="itemscope" itemtype="https://schema.org/Movie">	<div class="gmr-box-content gmr-box-archive text-center">		<div class="content-thumbnail text-center"><a href="https://klikxxi.stream/tv/disney-twisted-wonderland-the-animation-ep
+  <article id="post-151639" class="item-infinite col-md-20 item has-post-thumbnail" itemscope="itemscope" itemtype="https://schema.org/Movie">	<div class="gmr-box-content gmr-box-archive text-center">		<div class="content-thumbnail text-center"><a href="https://klikxxi.stream/tv/shadows-of-the-ten-ninja-season-1-2026/" i
+player:
+link_episode:
+  https://klikxxi.stream/tv/disney-twisted-wonderland-the-animation-episode-of-savanaclaw-season-1-2026/
+  https://www.youtube.com/watch?v=-W05k1HigBE
+  https://www.youtube.com/watch?v=1oxJ8tU_AUo
+===== lk21layarkacafilm_net_tv.html
+classes :      54 menu-item      32 text-center      29 screen-reader-text      29 button 
+itemprop: itemprop="contentLocation" itemprop="dateCreated" itemprop="director" itemprop="headline" itemprop="image" itemprop="name" itemprop="url" 
+host-seg:      67 lk21layarkaca21film.live/category      53 lk21layarkaca21film.live/tv      33 lk21layarkaca21film.live/country 
+contoh_kartu:
+  <article id="post-106385" class="item-infinite col-md-20 item has-post-thumbnail" itemscope="itemscope" itemtype="https://schema.org/Movie"><div class="gmr-box-content gmr-box-archive text-center"><div class="content-thumbnail text-center"><a href="https://lk21layarkaca21film.live/tv/100-days-of-deception-2026/" itempr
+  <article id="post-106384" class="item-infinite col-md-20 item has-post-thumbnail" itemscope="itemscope" itemtype="https://schema.org/Movie"><div class="gmr-box-content gmr-box-archive text-center"><div class="content-thumbnail text-center"><a href="https://lk21layarkaca21film.live/tv/visionquest-2026/" itemprop="url" t
+player:
+  data-src="https://lk21layarkaca21film.live/wp-content/uploads/2026/02/Suroso88-banner.webp"
+  data-src="https://lk21layarkaca21film.live/wp-content/uploads/2026/04/Banner-HKD.webp"
+  data-src="https://lk21layarkaca21film.live/wp-content/uploads/2026/04/Banner-MCD.webp"
+link_episode:
+  https://www.youtube.com/watch?v=4Idq9bH6zl8
+  https://www.youtube.com/watch?v=4IrOYO37r7g
+  https://www.youtube.com/watch?v=9FCw5f0yoTU
+===== lmanime_com.html
+classes :      90 wp-post-image      90 ts-post-image      60 size-post-thumbnail      60 attachment-post-thumbnail 
+itemprop: itemprop="headline" itemprop="image" itemprop="name" itemprop="potentialAction" itemprop="target" itemprop="url" 
+host-seg:       3 lmanime.com/wp-content       2 lmanime.com/word-of-honor       2 lmanime.com/the-ravages-of-time 
+contoh_kartu:
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork"><div class="bsx"> <a href="https://lmanime.com/raised-by-demons-panda-li-episode-17/" itemprop="url" title="Raised by Demons: Panda Li Episode 17" class="tip" rel="19549"><div clas
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork"><div class="bsx"> <a href="https://lmanime.com/absolute-resonance-episode-01/" itemprop="url" title="Absolute Resonance Episode 01" class="tip" rel="20200"><div class="limit"><div 
+player:
+  data-src="https://lmanime.com/wp-content/uploads/2022/08/0-2-768x1024.jpeg"
+  data-src="https://lmanime.com/wp-content/uploads/2022/08/005Wqtddly1h17v53knocj30u015ync1.jpg"
+  data-src="https://lmanime.com/wp-content/uploads/2022/08/007RKdXIly1gkl0cva76wj30u01hcqe7.jpg"
+link_episode:
+  https://lmanime.com/a-good-day-to-ascend-episode-14/
+  https://lmanime.com/a-mortals-journey-to-immortality-episode-17/
+  https://lmanime.com/a-mortals-journey-to-immortality-season-03-episode-52-124/
+===== misterdonghua_com.html
+classes :     119 lazy      80 wp-post-image      80 ts-post-image      61 tip 
+itemprop: itemprop="headline" itemprop="image" itemprop="name" itemprop="potentialAction" itemprop="target" itemprop="url" 
+host-seg:     124 misterdonghua.com/genres      79 misterdonghua.com/anime       6 misterdonghua.com/wp-content 
+contoh_kartu:
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork">	<div class="bsx">		<a href="https://misterdonghua.com/renegade-immortal-xian-ni-episode-173-mister-donghua/" itemprop="url" title="Renegade Immortal [Xian Ni] Episode 173 English 
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork">	<div class="bsx">		<a href="https://misterdonghua.com/lingwu-continent-episode-245-mister-donghua/" itemprop="url" title="Lingwu Continent Episode 245 English Sub" class="tip" rel
+player:
+  data-src="//sstatic1.histats.com/0.gif?4913617&101"
+  data-src="https://misterdonghua.com/wp-content/uploads/2022/01/my-journey-in-an-alternate-world.jpg"
+  data-src="https://misterdonghua.com/wp-content/uploads/2023/03/big-brother-season-2.webp"
+link_episode:
+  https://misterdonghua.com/a-good-day-to-ascend-episode-26-mister-donghua/
+  https://misterdonghua.com/a-moment-but-forever-nian-wu-shuang-episode-14-mister-donghua/
+  https://misterdonghua.com/a-record-of-mortals-journey-to-immortality-season-5-episode-30-206-mister-donghua/
+===== myanimeku_com.html
+classes :     116 fas      79 fa-circle      26 leftseries      26 imgseries 
+itemprop: itemprop="image" itemprop="name" itemprop="url" 
+host-seg:       3 myanimeku.com/img       3 myanimeku.com/anime       1 www.zetdc.co.zw/ 
+contoh_kartu:
+  <article class="bs" itemscope itemtype="http://schema.org/CreativeWork">                <div class="bsx">                  <a href="anime/kaiju-gou-s2-sub-indo" itemprop="url" class="tip" rel="3408" data-hasqtip="0">                    <div class="limi
+  <article class="bs" itemscope itemtype="http://schema.org/CreativeWork">                <div class="bsx">                  <a href="anime/jjk-s3-sub-indo" itemprop="url" class="tip" rel="3408" data-hasqtip="0">                    <div class="limit">   
+player:
+link_episode:
+  assets/css/episode-style.css
+===== nontondonghua_com.html
+classes :      72 wp-post-image      65 ts-post-image      64 far      50 tt 
+itemprop: itemprop="dateModified" itemprop="datePublished" itemprop="headline" itemprop="image" itemprop="name" itemprop="potentialAction" itemprop="target" itemprop="text" itemprop="url" 
+host-seg:      73 nontondonghua.com/genres      29 nontondonghua.com/az-lists      15 nontondonghua.com/blog 
+contoh_kartu:
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork">	<div class="bsx">		<a href="https://nontondonghua.com/renegade-immortal-episode-173-subtitle-indonesia/" itemprop="url" title="Renegade Immortal Episode 173 Subtitle Indonesia" cl
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork">	<div class="bsx">		<a href="https://nontondonghua.com/lord-of-the-ancient-god-grave-episode-512-subtitle-indonesia/" itemprop="url" title="Lord of the Ancient God Grave Episode 51
+player:
+  <source type="audio/mpeg" src="https://nontondonghua.com/wp-content/uploads/2026/05/SOUND-DONGHUA-AURA-FARMING-Main-Character.m
+  <source type="audio/mpeg" src="https://nontondonghua.com/wp-content/uploads/2026/05/SOUND-DONGHUA-AURA-FARMING-Main-Character.m
+link_episode:
+  https://nontondonghua.com/100-000-years-of-refining-qi-episode-406-subtitle-indonesia/
+  https://nontondonghua.com/a-good-day-to-ascend-episode-26-subtitle-indonesia/
+  https://nontondonghua.com/absolute-resonance-episode-3-subtitle-indonesia/
+===== otakudesu_me_uk.html
+classes :      57 wp-post-image      52 limit      52 far      51 typez 
+itemprop: itemprop="headline" itemprop="image" itemprop="name" itemprop="potentialAction" itemprop="target" itemprop="url" 
+host-seg:      51 otakudesu.me.uk/tonton      29 otakudesu.me.uk/genres      10 otakudesu.me.uk/koleksi 
+contoh_kartu:
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork">	<div class="bsx">		<a href="https://otakudesu.me.uk/tonton/from-far-away-episode-9-subtitle-indonesia/" itemprop="url" title="From Far Away Episode 9 Subtitle Indonesia" class="ti
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork">	<div class="bsx">		<a href="https://otakudesu.me.uk/tonton/reincarnated-as-a-sword-season-2-episode-9-subtitle-indonesia/" itemprop="url" title="Reincarnated as a Sword Season 2 E
+player:
+link_episode:
+  https://otakudesu.me.uk/tonton/a-certain-dark-item-episode-7-subtitle-indonesia/
+  https://otakudesu.me.uk/tonton/a-tale-of-the-secret-saint-episode-10-subtitle-indonesia/
+  https://otakudesu.me.uk/tonton/a-wild-last-boss-appeared-season-2-episode-10-subtitle-indonesia/
+===== otakudesu_monster.html
+classes :      66 kk-chip      40 kk-badge      36 kk-pill      20 kk-thumb 
+itemprop: 
+host-seg:      90 otakudesu.monster/genre      44 otakudesu.monster/anime      10 otakudesu.monster/nonton 
+contoh_kartu:
+  <article class="kk-card animeseries"><a class="kk-card-a" href="https://otakudesu.monster/nonton/gakkou-no-kaidan-episode-20/" title="Gakkou No Kaidan Episode 20"><span class="kk-thumb"><img src="https://static.anipop
+  <article class="kk-card animeseries"><a class="kk-card-a" href="https://otakudesu.monster/nonton/last-exile-ginyoku-no-fam-episode-21/" title="Last Exile Ginyoku No Fam Episode 21"><span class="kk-thumb"><img src="htt
+player:
+link_episode:
+  https://otakudesu.monster/nonton/aishen-qiaokeli-ing-ii-episode-15/
+  https://otakudesu.monster/nonton/enmusubi-no-youko-chan-season-5-episode-15/
+  https://otakudesu.monster/nonton/gakkou-no-kaidan-episode-20/
+===== s_animechina_cari.html
+classes :      30 i       7        6 i-search       5 wrap 
+itemprop: 
+host-seg:       1 www.facebook.com/profile.php?id=61596866145831       1 www.animebatch.id       1 dramaid.nimegami.id 
+contoh_kartu:
+player:
+link_episode:
+===== s_animeindo_lol_q.html
+classes :      16 list-anime      16 lazy      16 eps       7 zvithumb 
+itemprop: 
+host-seg:       1 anime-indo.lol/?q=one+piece 
+contoh_kartu:
+player:
+link_episode:
+  /ao-no-hako-season-2-episode-12/
+  /black-clover-2nd-season-episode-13/
+  /demons-crest-episode-9/
+===== s_animeindo_lol_search.html
+classes :      16 list-anime      16 lazy      16 eps       7 zvithumb 
+itemprop: 
+host-seg:       1 anime-indo.lol/ 
+contoh_kartu:
+player:
+link_episode:
+  /ao-no-hako-season-2-episode-12/
+  /black-clover-2nd-season-episode-13/
+  /demons-crest-episode-9/
+===== s_animeplay_s.html
+classes :      31 menu-item      20 tag-cloud-link      20 gmr-bgstripe      16 menu-item-type-taxonomy 
+itemprop: itemprop="contentLocation" itemprop="dateCreated" itemprop="headline" itemprop="image" itemprop="name" itemprop="url" 
+host-seg:      25 animeplay.org/category      10 animeplay.org/tag       6 animeplay.org/eps 
+contoh_kartu:
+  <article id="post-271" class="item-infinite col-md-20 item has-post-thumbnail" itemscope="itemscope" itemtype="https://schema.org/Movie">	<div class="gmr-box-content gmr-box-archive text-center">		<div class="content-thumbnail text-center"><a href="https://animeplay.org/eps/one-piece-season-22-episode-1091/" itempro
+  <article id="post-267" class="item-infinite col-md-20 item has-post-thumbnail" itemscope="itemscope" itemtype="https://schema.org/Movie">	<div class="gmr-box-content gmr-box-archive text-center">		<div class="content-thumbnail text-center"><a href="https://animeplay.org/eps/one-piece-season-22-episode-1090/" itempro
+player:
+link_episode:
+  https://animeplay.org/eps/one-piece-season-22-episode-1090/
+  https://animeplay.org/eps/one-piece-season-22-episode-1091/
+  https://www.youtube.com/watch?v=1KMcoJBMWE4
+===== s_animexin_dev_anime_s.html
+classes :      70 series      35 wp-post-image      35 ts-post-image      35 size-medium 
+itemprop: itemprop="image" itemprop="name" itemprop="potentialAction" itemprop="target" itemprop="url" 
+host-seg:     140 animexin.dev/genres      29 animexin.dev/az-lists-2      15 animexin.dev/anime 
+contoh_kartu:
+player:
+link_episode:
+===== s_animexin_dev_s.html
+classes :      70 series      35 wp-post-image      35 ts-post-image      35 size-medium 
+itemprop: itemprop="image" itemprop="name" itemprop="potentialAction" itemprop="target" itemprop="url" 
+host-seg:     140 animexin.dev/genres      29 animexin.dev/az-lists-2      14 animexin.dev/anime 
+contoh_kartu:
+player:
+link_episode:
+===== s_anoboy_wpmanga.html
+classes :       7 skip-lazy       6 abch-series       6 abch-card       6 abch-art 
+itemprop: 
+host-seg:       7 anoboy.be/anime       4 anoboy.be/wp-content       3 anoboy.be/ 
+contoh_kartu:
+player:
+  data-src="https://anoboy.be/wp-content/litespeed/js/5453e4381c04e6e98199e4f3db3d1fe9.js?ver=c9023"
+  data-src="https://anoboy.be/wp-content/themes/animestream/assets/js/jquery.min.js"
+link_episode:
+  https://anoboy.be/dragon-ball-super-beerus-episode-12-subtitle-indonesia/
+  https://anoboy.be/hotel-inhumans-2nd-season-episode-13-subtitle-indonesia/
+  https://anoboy.be/kamen-rider-my-th-episode-16-subtitle-indonesia/
+===== s_bioskopkeren_film.html
+classes :      12 bk-kartu-tautan      12 bk-kartu-judul      12 bk-kartu-gambar      12 bk-kartu 
+itemprop: 
+host-seg:      28 bioskopkeren.top/abjad      14 bioskopkeren.top/genre       6 bioskopkeren.top/wp-content 
+contoh_kartu:
+  <article class="bk-kartu">        <a class="bk-kartu-tautan" href="https://bioskopkeren.top/one-piece/" title="One Piece (2023)">            <span class="bk-kartu-gambar">                                <im
+  <article class="bk-kartu">        <a class="bk-kartu-tautan" href="https://bioskopkeren.top/one-piece-film-red/" title="One Piece Film: Red (2022)">            <span class="bk-kartu-gambar">                
+player:
+link_episode:
+  https://bioskopkeren.top/one-piece-episode-special-04-episode-luffy-oyabun/
+  https://bioskopkeren.top/one-piece-episode-special-05-episode-nami/
+  https://bioskopkeren.top/one-piece-episode-special-06-episode-luffy/
+===== s_donghuanation_s.html
+classes :      38       35 card-badge      33 dn-img      32 card-title 
+itemprop: 
+host-seg:       2 t.me/Donghua49       1 donghuanation.com/ 
+contoh_kartu:
+  <article      class="dn-spotlight__slide dn-spotlight__slide--active"      role="group"      aria-roledescription="slide"      aria-label="1 of 5: Absolute Resonance"      aria-hidden="false"      data-focal-position="68% 44%"      data-accent-preset="default"      style="--dn-spotlight-focal-x:68%;--dn-spotlight-focal-y:44%"          >            <picture class="dn-spotlight__picture">                <source          media="(max-width: 767px)"          srcset="/cache/images/responsive/6949504450d3c5dcefee942afd2
+  <article      class="dn-spotlight__slide"      role="group"      aria-roledescription="slide"      aria-label="2 of 5: Against the Gods Season 2"      aria-hidden="true"      data-focal-position="68% 44%"      data-accent-preset="default"      style="--dn-spotlight-focal-x:68%;--dn-spotlight-focal-y:44%"      hidden    >            <picture class="dn-spotlight__picture">                <source          media="(max-width: 767px)"          srcset="/cache/images/responsive/62687b9988a8bf2dc076ba8c414
+player:
+  <source
+  <source
+  <source
+link_episode:
+  /continue-watching
+  /watch/a-good-day-to-ascend-episode-26
+  /watch/a-record-of-mortal-s-journey-to-immortality-season-7-episode-206
+===== s_drakorid_cari.html
+classes :      42 lucide-icon      42 lucide      32 mb-2      30 movie-list-card__title 
+itemprop: 
+host-seg:      35 drakorid.to/nonton       6 drakorid.to/assets       6 drakorid.to 
+contoh_kartu:
+  <article class="movie-list-card">                            <a href="https://drakorid.to/nonton/-a-piece-of-your-mind-2020-/" class="movie-list-card__media">                                <img src="https://conve
+  <article class="movie-list-card">                            <a href="https://drakorid.to/nonton/one-more-happy-ending/" class="movie-list-card__media">                                <img src="https://convert.d-c
+player:
+link_episode:
+===== s_idlix_s.html
+classes :      29 menu-item      23 menu-item-type-taxonomy      20 tag-cloud-link      20 gmr-bgstripe 
+itemprop: itemprop="dateCreated" itemprop="headline" itemprop="image" itemprop="name" itemprop="url" 
+host-seg:      15 idlix.casa/eps       8 idlix.casa/country       5 idlix.casa/year 
+contoh_kartu:
+  <article id="post-328623" class="item-infinite col-md-2 item has-post-thumbnail" itemscope="itemscope" itemtype="https://schema.org/Movie">	<div class="gmr-box-content gmr-box-archive text-center">		<div class="content-thumbnail text-center"><a href="https://idlix.casa/eps/one-of-us-is-lying-season-1-episode-5/" itemp
+  <article id="post-362041" class="item-infinite col-md-2 item has-post-thumbnail" itemscope="itemscope" itemtype="https://schema.org/Movie">	<div class="gmr-box-content gmr-box-archive text-center">		<div class="content-thumbnail text-center"><a href="https://idlix.casa/plump-and-voluptuous-bombshell-brought-to-repeate
+player:
+link_episode:
+  https://idlix.casa/eps/catch-the-ghost-season-1-episode-10/
+  https://idlix.casa/eps/clickbait-season-1-episode-8/
+  https://idlix.casa/eps/dive-club-season-1-episode-12/
+===== s_kitanonton2_s.html
+classes :      57 menu-item      43 fa      38 mr5      35 menu-item-type-custom 
+itemprop: 
+host-seg:      18 kitanonton2.living/genre      14 kitanonton2.living/wp-content      13 kitanonton2.living/series 
+contoh_kartu:
+player:
+  <iframe id="iframe-trailer" width="100%" height="380" src="" frameborder="0" allowfullscreen=""
+  data-url=""
+link_episode:
+  https://kitanonton2.living/series/one-piece-episode-171-340-1999/
+  https://kitanonton2.living/series/one-piece-episode-341-510-1999/
+  https://kitanonton2.living/series/one-piece-episode-510-680-1999/
+===== s_misterdonghua_s.html
+classes :      40 series      24 lazy      20 wp-post-image      20 ts-post-image 
+itemprop: itemprop="image" itemprop="name" itemprop="potentialAction" itemprop="target" itemprop="url" 
+host-seg:     124 misterdonghua.com/genres      40 misterdonghua.com/anime       6 misterdonghua.com/wp-content 
+contoh_kartu:
+player:
+  data-src="//sstatic1.histats.com/0.gif?4913617&101"
+  data-src="https://misterdonghua.com/wp-content/uploads/2024/09/Mister-Donghua-1-2.png"
+  data-src="https://misterdonghua.com/wp-content/uploads/2025/08/swallowed-star-season-4-214x300.webp"
+link_episode:
+  https://misterdonghua.com/lingwu-continent-episode-245-mister-donghua/
+  https://misterdonghua.com/martial-master-episode-721-mister-donghua/
+  https://misterdonghua.com/renegade-immortal-xian-ni-episode-173-mister-donghua/
+===== s_otakudesu_meuk_s.html
+classes :      10 series       8 fa       7 filter       6 wp-post-image 
+itemprop: itemprop="image" itemprop="name" itemprop="potentialAction" itemprop="target" itemprop="url" 
+host-seg:      29 otakudesu.me.uk/genres      10 otakudesu.me.uk/koleksi       3 i3.wp.com/otakudesu.me.uk 
+contoh_kartu:
+player:
+link_episode:
+===== s_samehadaku_s.html
+classes :      50 series      31 wp-post-image      31 ts-post-image      25 size-medium 
+itemprop: itemprop="headline" itemprop="image" itemprop="name" itemprop="potentialAction" itemprop="target" itemprop="url" 
+host-seg:      92 samehadaku.li/genres      56 samehadaku.li/anime      29 samehadaku.li/az-list 
+contoh_kartu:
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork">	<div class="bsx">		<a href="https://samehadaku.li/anime/one-piece-heroines/" itemprop="url" title="One Piece: Heroines" class="tip" rel="16674">		<div class="limit">			<div class=
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork">	<div class="bsx">		<a href="https://samehadaku.li/anime/one-piece-live-action-season-2-2026/" itemprop="url" title="One Piece Live Action Season 2 (2026)" class="tip" rel="14319">
+player:
+link_episode:
+===== samehadaku_li.html
+classes :      72 wp-post-image      72 ts-post-image      50 series      42 far 
+itemprop: itemprop="headline" itemprop="image" itemprop="name" itemprop="potentialAction" itemprop="target" itemprop="url" 
+host-seg:     101 samehadaku.li/genres      58 samehadaku.li/anime      29 samehadaku.li/az-list 
+contoh_kartu:
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork">	<div class="bsx">		<a href="https://samehadaku.li/hotel-inhumans-2nd-season-episode-13-subtitle-indonesia/" itemprop="url" title="Hotel Inhumans 2nd Season Episode 13 Subtitle Ind
+  <article class="bs" itemscope="itemscope" itemtype="http://schema.org/CreativeWork">	<div class="bsx">		<a href="https://samehadaku.li/dragon-ball-super-beerus-episode-12-subtitle-indonesia/" itemprop="url" title="Dragon Ball Super: Beerus Episode 12 Subtitle Indo
+player:
+link_episode:
+  https://samehadaku.li/3-nen-z-gumi-ginpachi-sensei-episode-12-subtitle-indonesia/
+  https://samehadaku.li/akane-banashi-episode-12-subtitle-indonesia/
+  https://samehadaku.li/ao-ashi-season-2-episode-12-subtitle-indonesia/
+===== v1_anichin_space.html
+classes :      68 flex      65 items-center      58 text-sm      56 transition-colors 
+itemprop: 
+host-seg:       1 v1.anichin.space/       1 i3.wp.com/z1.anichin.blog 
+contoh_kartu:
+player:
+link_episode:
+  /watch/absolute-resonance-episode-03-sub-indo
+  /watch/lingwu-continent-episode-245-sub-indo
+  /watch/lord-of-the-ancient-god-grave-ep-512-sub-indo
+===== www_donghuazone_com.html
+classes :       2 fa       2 channel-box       1 whatsapp       1 telegram 
+itemprop: 
+host-seg:       1 t.me/+aAgLKjwdP_42ZGI1       1 chat.whatsapp.com/JEKGypJDXWg7mcOEwxvitm       1 9anime.me.ke/ 
+contoh_kartu:
+  <article class='post-outer-container' itemscope='itemscope' itemtype='https://schema.org/CreativeWork'><div class='thumbnail'><a class='gbox' href='https://www.donghuazone.com/2026/12/renegade-immortal-xian-ni-episode-173.html' itemprop='url'><img alt='Renegade Immortal (Xian Ni) Ep
+  <article class='post-outer-container' itemscope='itemscope' itemtype='https://schema.org/CreativeWork'><div class='thumbnail'><a class='gbox' href='https://www.donghuazone.com/2026/12/absolute-resonance-episode-03-4k-indo.html' itemprop='url'><img alt='Absolute Resonance Episode 03 
+player:
+link_episode:
+===== www_nontonanimeid_my_id.html
+classes :      13 fa-solid      13 +      13 '       5 fa-regular 
+itemprop: 
+host-seg: 
+contoh_kartu:
+  <article class='pop-card pop-skel'><div class='card-thumb'></div><div class='card-body'><h3 class='card-title'>&#160;</h3></div></article><article class='pop-card pop-skel'><div class='card-thumb'></div><div class='
+  <article class='pop-card pop-skel'><div class='card-thumb'></div><div class='card-body'><h3 class='card-title'>&#160;</h3></div></article></div><div class='pop-bar' hidden='hidden' id='popBar'><span></span></div></s
+player:
+  <video
+  <iframe src="${targetUrl}"
+link_episode:

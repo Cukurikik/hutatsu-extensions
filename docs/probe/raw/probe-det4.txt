@@ -1,0 +1,14 @@
+== donghuazone: jejak id youtube ==
+ignielYTlazy{background-color:#000;position:relative;padding-top:56.25%;overflow:hidden;cursor:pointer}.ignielYTlazy img{width:100%;top:-16.84%;left:0;opacity:.7}.ignielYTlazy .button{width:68px;height:48px;backg
+ignielYTlazy .button:before{content:"";border-style:solid;border-width:10px 0 10px 20px;border-color:transparent transparent transparent #fff}.ignielYTlazy img,.ignielYTlazy .button{cursor:pointer}.ignielYTlazy i
+ignielYTlazy iframe,.ignielYTlazy .button,.ignielYTlazy .button:before{position:absolute}.ignielYTlazy .button,.ignielYTlazy .button:before{top:50%;left:50%;transform:translate3d(-50%,-50%,0)}.ignielYTlazy iframe
+data-embed="ID_YOUTUBE"
+== muvipro: host player sarang ==
+sarang 000ERR B
+== drakor: kandidat cover non-analytics ==
+https://assets.d-cdn.me/img/2026/12/3vvr844f-1796610414.jpg
+https://assets.d-cdn.me/img/2026/12/nrdwjo3f-1796610384.jpg
+https://assets.d-cdn.me/img/2026/12/on8mad3f-1796610364.jpg
+https://assets.d-cdn.me/img/2026/12/ywp0e33f-1796610339.jpg
+https://cdn-drakor-ai.b-cdn.net/t/drakor-ai/26/96/2696e0ac360f8b723e6c442dd7dafd292b12c242e372c1706317324a0d896873.png
+https://convert.d-cdn.me/convert/aHR0cHM6Ly9hc3NldHMuZC1jZG4ubWUvaW1nLzIwMjYvMTEvNTUtenZieW5qNGYuanBn/72x72/1.jpg
