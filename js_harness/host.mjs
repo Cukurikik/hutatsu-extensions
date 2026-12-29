@@ -1,6 +1,7 @@
 // Harness Node: meniru host aplikasi Hutatsu untuk provider/extractor .js.
 // fetch(url,opts) -> Promise<{ok,status,headers,body,text,json}>,
 // extractVideo dirutekan ke extractor berdasarkan host URL.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import vm from 'node:vm';
 
@@ -81,11 +82,23 @@ function extractVideo(url, opts) {
   return Promise.resolve(ex.extract(url, opts));
 }
 
+function aesGcmDecrypt(keyHex, dataB64) {
+  const key = Buffer.from(String(keyHex || '').trim(), 'hex');
+  const raw = Buffer.from(String(dataB64 || '').trim(), 'base64');
+  const iv = raw.subarray(0, 12);
+  const tag = raw.subarray(raw.length - 16);
+  const ct = raw.subarray(12, raw.length - 16);
+  const decipher = crypto.createDecipheriv('aes-256-gcm', key, iv);
+  decipher.setAuthTag(tag);
+  return Buffer.concat([decipher.update(ct), decipher.final()]).toString('utf8');
+}
+
 function makeSandbox(fetchImpl) {
   const sandbox = {
     console,
     fetch: fetchImpl || hostFetch,
     extractVideo,
+    aesGcmDecrypt,
     htmlText: (html) => String(html).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(),
     absUrl: (base, href) => new URL(href, base).href,
     encodeURIComponent, decodeURIComponent, JSON, Math, Promise, String,

@@ -493,4 +493,18 @@ test('anoboytv: getVideoSources men-decode mirror base64 <option> ke blogger MP4
   clearExtractors();
 });
 
+test('extractor puterin: AES-256-GCM decrypt __PX + /api/pk -> HLS dari fixture puterin_embed.html', async () => {
+  clearExtractors();
+  const embedHtml = readFix('puterin_embed.html');
+  const testKey = '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
+  const ex = loadExtractor(extractorPath('puterin'), {
+    fetchImpl: createMockFetch((url) => (url.includes('/api/pk') ? testKey : embedHtml)),
+  });
+  const srcs = await ex.extract('https://puterin.biz/e/TESTCODE', {});
+  assert.ok(Array.isArray(srcs) && srcs.length === 1, 'puterin harus mengembalikan 1 HLS source');
+  assert.equal(srcs[0].container, 'hls');
+  assert.match(srcs[0].url, /^https:\/\/puterin\.biz\/api\/hls\?t=test_token_123$/);
+  clearExtractors();
+});
+
 
