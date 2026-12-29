@@ -348,3 +348,27 @@ test('animechina: popular/search dari fixture ringan', async () => {
   assertValidItems(await p.popular({}), 'animechina.popular');
   assertValidItems(await p.search('renegade', 1, {}), 'animechina.search', { allowEmpty: true });
 });
+
+test('nontonanimeid-my: popular dari fixture ringan', async () => {
+  const listHtml = readFix('nontonanimeid_my_list.html');
+  const p = loadWithFixture('nontonanimeid-my', () => listHtml);
+  const items = await p.popular({});
+  assertValidItems(items, 'nontonanimeid-my.popular');
+  assert.ok(items.length === 1, 'expected 1 item');
+});
+
+test('kitanonton: popular dari fixture ringan', async () => {
+  const listHtml = readFix('kitanonton_list.html');
+  const p = loadWithFixture('kitanonton', () => listHtml);
+  const items = await p.popular({});
+  assertValidItems(items, 'kitanonton.popular');
+  assert.ok(items.length === 1, 'expected 1 item');
+});
+
+test('donghuanation: popular dari fixture ringan', async () => {
+  const listHtml = readFix('donghuanation_list.html');
+  const p = loadWithFixture('donghuanation', () => listHtml);
+  const items = await p.popular({});
+  assertValidItems(items, 'donghuanation.popular');
+  assert.ok(items.length === 1, 'expected 1 item');
+});

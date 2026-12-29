@@ -26,7 +26,7 @@ var VERSION = '1.3.5';
 var MIRRORS = ['https://anichin.co', 'https://animexin.dev', 'https://animekhor.org',
                'https://samehadaku.li', 'https://anoboy.be', 'https://donghuaria.com',
                'https://lmanime.com', 'https://misterdonghua.com', 'https://nontondonghua.com',
-               'https://otakudesu.me.uk', 'https://anichin.my'];
+               'https://otakudesu.me.uk', 'https://anichin.my', 'https://myanimeku.com'];
 var BASE = MIRRORS[0];
 
 var SKIP = ['/category/', '/tag/', '/genre', '/author/', '/wp-content/', '/wp-json/',
