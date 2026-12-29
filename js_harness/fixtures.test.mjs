@@ -442,3 +442,17 @@ test('anoboytv: popular/search/getDetail dari fixture anoboytv_search & anoboytv
   assert.ok(Array.isArray(srcs) && srcs.length === 0, 'anoboytv getVideoSources returns [] when no extractor matches');
 });
 
+test('hayanime: popular/search/getDetail dari fixture hayanime_home & hayanime_detail', async () => {
+  const homeHtml = readFix('hayanime_home.html');
+  const detailHtml = readFix('hayanime_detail.html');
+  const p = loadWithFixture('hayanime', (url) => (url.includes('/anime/') ? detailHtml : homeHtml));
+
+  assertValidItems(await p.popular({}), 'hayanime.popular');
+  assertValidItems(await p.search('black', 1, {}), 'hayanime.search');
+  const detail = await p.getDetail('https://hayanime.com/anime/black-clover', {});
+  assertValidDetail(detail, 'hayanime');
+  assert.ok(detail.episodes.length >= 2, 'hayanime episodes >= 2');
+  const srcs = await p.getVideoSources(detail.episodes[0].url);
+  assert.ok(Array.isArray(srcs) && srcs.length === 0, 'hayanime getVideoSources returns [] honestly');
+});
+
