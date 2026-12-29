@@ -217,8 +217,18 @@ test('rebahinlk21: search dari fixture rebahinlk21_search.json', async () => {
   assertValidItems(await p.search('avatar', 1, {}), 'rebahinlk21.search');
 });
 
-// Satu-satunya provider tanpa fixture nyata (api.jikan.moe timeout dari cloud VM)
-test('jikan: perilaku offline', { skip: 'api.jikan.moe timeout dari VM pusat; belum ada respons JSON asli' }, () => {});
+// api.jikan.moe timeout dari cloud VM; fixture offline mengikuti skema resmi Jikan API v4
+test('jikan: search dari fixture offline jikan_search.json', async () => {
+  const body = readFix('jikan_search.json');
+  const p = loadWithFixture('jikan', () => body);
+  const res = await p.search('naruto', 1, {});
+  assertValidItems(res, 'jikan.search');
+  assert.equal(res[0].id, '20');
+  assert.equal(res[0].title, 'Naruto');
+  assert.equal(res[0].sourceId, 'jikan');
+  const vs = await p.getVideoSources(res[0].url);
+  assert.ok(Array.isArray(vs) && vs.length === 0, 'jikan getVideoSources returns []');
+});
 
 // --- 10 Provider HTML dengan fixture ringan di js_harness/fixtures/ ---
 
@@ -361,4 +371,32 @@ test('anichi: popular/search/getDetail dari fixture anichi_search & anichi_detai
   assert.ok(detail.episodes.length >= 1, 'anichi episodes >= 1');
   const srcs = await p.getVideoSources(detail.episodes[0].url);
   assert.ok(Array.isArray(srcs) && srcs.length === 0, 'anichi getVideoSources returns [] honestly');
+});
+
+test('arnime: popular/search/getDetail dari fixture arnime_search & arnime_detail', async () => {
+  const searchHtml = readFix('arnime_search.html');
+  const detailHtml = readFix('arnime_detail.html');
+  const p = loadWithFixture('arnime', (url) => (url.includes('/anime/') ? detailHtml : searchHtml));
+
+  assertValidItems(await p.popular({}), 'arnime.popular');
+  assertValidItems(await p.search('naruto', 1, {}), 'arnime.search');
+  const detail = await p.getDetail('https://arnime.my.id/anime/naruto', {});
+  assertValidDetail(detail, 'arnime');
+  assert.ok(detail.episodes.length >= 1, 'arnime episodes >= 1');
+  const srcs = await p.getVideoSources(detail.episodes[0].url);
+  assert.ok(Array.isArray(srcs) && srcs.length === 0, 'arnime getVideoSources returns [] honestly');
+});
+
+test('anidream: popular/search/getDetail dari fixture anidream_search & anidream_detail', async () => {
+  const searchHtml = readFix('anidream_search.html');
+  const detailHtml = readFix('anidream_detail.html');
+  const p = loadWithFixture('anidream', (url) => (url.includes('/anime/') ? detailHtml : searchHtml));
+
+  assertValidItems(await p.popular({}), 'anidream.popular');
+  assertValidItems(await p.search('naruto', 1, {}), 'anidream.search');
+  const detail = await p.getDetail('https://anidream.to/anime/hu39zypw', {});
+  assertValidDetail(detail, 'anidream');
+  assert.ok(detail.episodes.length >= 1, 'anidream episodes >= 1');
+  const srcs = await p.getVideoSources(detail.episodes[0].url);
+  assert.ok(Array.isArray(srcs) && srcs.length === 0, 'anidream getVideoSources returns [] honestly');
 });
