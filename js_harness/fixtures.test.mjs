@@ -469,3 +469,28 @@ test('hayanime: popular/search/getDetail dari fixture hayanime_home & hayanime_d
   assert.ok(Array.isArray(srcs) && srcs.length === 0, 'hayanime getVideoSources returns [] honestly');
 });
 
+test('wibustream: getVideoSources men-decode mirror base64 <option> ke blogger MP4', async () => {
+  clearExtractors();
+  const epHtml = readFix('wibustream_ep_mirror.html');
+  const bloggerHtml = readFix('blogger_embed.html');
+  loadExtractor(extractorPath('blogger'), { fetchImpl: createMockFetch(() => bloggerHtml) });
+  const p = loadWithFixture('wibustream', () => epHtml);
+  const srcs = await p.getVideoSources('https://wibustream.com/one-piece-episode-1/');
+  assert.ok(Array.isArray(srcs) && srcs.length >= 1, 'wibustream base64 mirror returns >= 1 source');
+  assert.ok(srcs.some((s) => s.url && s.url.includes('googlevideo.com')), 'wibustream mirror resolves to googlevideo MP4');
+  clearExtractors();
+});
+
+test('anoboytv: getVideoSources men-decode mirror base64 <option> ke blogger MP4', async () => {
+  clearExtractors();
+  const epHtml = readFix('anoboytv_ep_mirror.html');
+  const bloggerHtml = readFix('blogger_embed.html');
+  loadExtractor(extractorPath('blogger'), { fetchImpl: createMockFetch(() => bloggerHtml) });
+  const p = loadWithFixture('anoboytv', () => epHtml);
+  const srcs = await p.getVideoSources('https://anoboytv.id/one-piece-episode-1/');
+  assert.ok(Array.isArray(srcs) && srcs.length >= 1, 'anoboytv base64 mirror returns >= 1 source');
+  assert.ok(srcs.some((s) => s.url && s.url.includes('googlevideo.com')), 'anoboytv mirror resolves to googlevideo MP4');
+  clearExtractors();
+});
+
+
