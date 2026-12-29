@@ -12,7 +12,7 @@
 
 var SOURCE_ID = 'kebioskop';
 var TYPE = 'movie';
-var VERSION = '1.0.1';
+var VERSION = '1.0.2';
 var SITE = 'https://bioskopkeren.top';
 var UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 
@@ -35,7 +35,7 @@ function _abs(href) {
   if (/^(javascript|mailto|data|about|tel):/i.test(h)) return '';
   if (/^https?:\/\//i.test(h)) return h;
   if (h.indexOf('//') === 0) return 'https:' + h;
-  if (h.charAt(0) === '/') return SITE + h.replace(/^\/+/, '');
+  if (h.charAt(0) === '/') return SITE + '/' + h.replace(/^\/+/, '');
   return SITE + '/' + h.replace(/^\.?\//, '');
 }
 

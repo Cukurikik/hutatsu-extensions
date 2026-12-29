@@ -21,7 +21,7 @@
 
 var SOURCE_ID = 'animestream';
 var TYPE = 'anime';
-var VERSION = '1.3.1';
+var VERSION = '1.3.2';
 
 var MIRRORS = ['https://anichin.co', 'https://anichin.my', 'https://animexin.dev',
                'https://animekhor.org', 'https://samehadaku.li', 'https://anoboy.be',
@@ -62,7 +62,7 @@ function _abs(href, base) {
   if (/^https?:\/\//i.test(h)) return h;
   if (h.indexOf('//') === 0) return 'https:' + h;
   var root = _origin(base) || BASE;
-  if (h.charAt(0) === '/') return root + h.replace(/^\/+/, '');
+  if (h.charAt(0) === '/') return root + '/' + h.replace(/^\/+/, '');
   return root + '/' + h.replace(/^\.?\//, '');
 }
 

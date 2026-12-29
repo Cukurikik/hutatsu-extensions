@@ -13,7 +13,7 @@
 
 var SOURCE_ID = 'animechina';
 var TYPE = 'anime';
-var VERSION = '1.0.0';
+var VERSION = '1.0.2';
 var SITE = 'https://www.animechina.ws';
 var UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 
@@ -35,7 +35,7 @@ function _abs(href) {
   if (/^(javascript|mailto|data|about|tel):/i.test(h)) return '';
   if (/^https?:\/\//i.test(h)) return h;
   if (h.indexOf('//') === 0) return 'https:' + h;
-  if (h.charAt(0) === '/') return SITE + h.replace(/^\/+/, '');
+  if (h.charAt(0) === '/') return SITE + '/' + h.replace(/^\/+/, '');
   return SITE + '/' + h.replace(/^\.?\//, '');
 }
 
@@ -213,7 +213,7 @@ function search(query, page, opts) {
   var q = String(query || '').trim();
   if (!q) return Promise.resolve([]);
   var n = (page && page > 1) ? page : 1;
-  var url = SITE + '/anime/?s=' + encodeURIComponent(q) + (n > 1 ? '&paged=' + n : '');
+  var url = SITE + '/cari/?q=' + encodeURIComponent(q) + (n > 1 ? '&page=' + n : '');
   return _fetch(url).then(function (html) {
     return _cards(html).filter(function (it) { return !_isEpisode(it.url); });
   });
@@ -251,8 +251,15 @@ function _quality(u) {
 function _videoSources(html) {
   var headers = { 'User-Agent': UA, 'Referer': SITE + '/' };
   var out = [], seen = {};
+  function _unescUrl(u) {
+    return String(u || '')
+      .replace(/&amp;/gi, '&')
+      .replace(/&#0?38;/g, '&')
+      .replace(/&#0?39;/g, "'")
+      .replace(/&quot;/gi, '"');
+  }
   function add(src) {
-    var u = _abs(src);
+    var u = _abs(_unescUrl(src));
     if (!u || !/^https?:\/\//i.test(u)) return;
     var p = u.toLowerCase();
     if (p.indexOf('/ads/') >= 0 || p.indexOf('facebook') >= 0) return;

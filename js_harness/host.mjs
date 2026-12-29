@@ -14,6 +14,26 @@ export function loadExtractor(path) {
   return sandbox;
 }
 
+function makeResponse(url, status, statusText, headers, body) {
+  var textBody = String(body == null ? '' : body);
+  return {
+    ok: status >= 200 && status < 300,
+    status: status,
+    statusText: statusText || '',
+    headers: headers || {},
+    url: url,
+    body: textBody,
+    text: () => Promise.resolve(textBody),
+    json: () => {
+      try {
+        return Promise.resolve(JSON.parse(textBody));
+      } catch (err) {
+        return Promise.reject(new Error('Invalid JSON: ' + (err && err.message ? err.message : err)));
+      }
+    },
+  };
+}
+
 async function hostFetch(url, opts = {}) {
   const r = await fetch(url, {
     method: opts.method || 'GET',
@@ -22,11 +42,26 @@ async function hostFetch(url, opts = {}) {
     redirect: opts.followRedirects === false ? 'manual' : 'follow',
   });
   const body = await r.text();
-  return {
-    ok: r.ok, status: r.status,
-    headers: Object.fromEntries(r.headers.entries()),
-    body, text: () => Promise.resolve(body),
-    json: () => JSON.parse(body),
+  return makeResponse(
+    r.url || String(url),
+    r.status,
+    r.statusText || '',
+    Object.fromEntries(r.headers.entries()),
+    body,
+  );
+}
+
+export function createMockFetch(handler) {
+  return async function mockFetch(url, opts = {}) {
+    const res = await handler(String(url), opts);
+    if (typeof res === 'string') {
+      return makeResponse(String(url), 200, 'OK', { 'content-type': 'text/html; charset=utf-8' }, res);
+    }
+    const status = res && typeof res.status === 'number' ? res.status : 200;
+    const statusText = (res && res.statusText) || (status >= 200 && status < 300 ? 'OK' : 'Error');
+    const headers = (res && res.headers) || {};
+    const body = res && res.body != null ? res.body : '';
+    return makeResponse((res && res.url) || String(url), status, statusText, headers, body);
   };
 }
 
@@ -37,10 +72,10 @@ function extractVideo(url, opts) {
   return Promise.resolve(ex.extract(url, opts));
 }
 
-function makeSandbox() {
+function makeSandbox(fetchImpl) {
   const sandbox = {
     console,
-    fetch: hostFetch,
+    fetch: fetchImpl || hostFetch,
     extractVideo,
     htmlText: (html) => String(html).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(),
     absUrl: (base, href) => new URL(href, base).href,
@@ -51,8 +86,8 @@ function makeSandbox() {
   return vm.createContext(sandbox);
 }
 
-export function loadProvider(path) {
-  const sandbox = makeSandbox();
+export function loadProvider(path, opts = {}) {
+  const sandbox = makeSandbox(opts.fetchImpl);
   vm.runInContext(fs.readFileSync(path, 'utf8'), sandbox, { filename: path });
   return sandbox;
 }

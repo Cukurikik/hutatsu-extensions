@@ -24,17 +24,17 @@ https://raw.githubusercontent.com/Cukurikik/hutatsu-extensions/main/index.json
 | `archive` | Internet Archive | `movie` | `en` | `1.0.0` | `providers/archive.js` |
 | `radio-browser` | Radio Browser | `music` | `id` | `1.0.0` | `providers/radio-browser.js` |
 | `jikan` | Jikan (metadata) | `anime` | `en` | `1.0.0` | `providers/jikan.js` |
-| `animestream` | AnimeStream | `anime` | `id` | `1.3.1` | `providers/animestream.js` |
-| `toroflix` | Anichin (ToroFlix) | `anime` | `id` | `1.0.2` | `providers/toroflix.js` |
-| `tailwind` | Anichin (Tailwind) | `anime` | `id` | `1.0.3` | `providers/tailwind.js` |
-| `muvipro` | Muvipro Film | `movie` | `id` | `1.0.3` | `providers/muvipro.js` |
-| `drakor` | Drakor ID | `drama` | `id` | `1.0.5` | `providers/drakor.js` |
-| `kebioskop` | BioskopKeren | `movie` | `id` | `1.0.1` | `providers/kebioskop.js` |
-| `donghuazone` | Donghua Zone | `anime` | `id` | `1.0.5` | `providers/donghuazone.js` |
-| `kotakanime` | OtakuDesu | `anime` | `id` | `1.0.1` | `providers/kotakanime.js` |
-| `animeindo` | AnimeIndo | `anime` | `id` | `1.0.4` | `providers/animeindo.js` |
-| `animechina` | AnimeChina | `anime` | `id` | `1.0.0` | `providers/animechina.js` |
-| `rebahinlk21` | Rebahin LK21 | `movie` | `id` | `1.0.0` | `providers/rebahinlk21.js` |
+| `animestream` | AnimeStream | `anime` | `id` | `1.3.2` | `providers/animestream.js` |
+| `toroflix` | Anichin (ToroFlix) | `anime` | `id` | `1.0.3` | `providers/toroflix.js` |
+| `tailwind` | Anichin (Tailwind) | `anime` | `id` | `1.0.4` | `providers/tailwind.js` |
+| `muvipro` | Muvipro Film | `movie` | `id` | `1.0.4` | `providers/muvipro.js` |
+| `drakor` | Drakor ID | `drama` | `id` | `1.0.6` | `providers/drakor.js` |
+| `kebioskop` | BioskopKeren | `movie` | `id` | `1.0.2` | `providers/kebioskop.js` |
+| `donghuazone` | Donghua Zone | `anime` | `id` | `1.0.6` | `providers/donghuazone.js` |
+| `kotakanime` | OtakuDesu | `anime` | `id` | `1.0.2` | `providers/kotakanime.js` |
+| `animeindo` | AnimeIndo | `anime` | `id` | `1.0.6` | `providers/animeindo.js` |
+| `animechina` | AnimeChina | `anime` | `id` | `1.0.2` | `providers/animechina.js` |
+| `rebahinlk21` | Rebahin LK21 | `movie` | `id` | `1.0.1` | `providers/rebahinlk21.js` |
 
 Daftar lengkap dan terbaru selalu mengacu ke [`index.json`](index.json).
 
@@ -44,9 +44,10 @@ Daftar lengkap dan terbaru selalu mengacu ke [`index.json`](index.json).
 |---|---|
 | `providers/` | Provider sumber (`_template.js` untuk mulai) |
 | `extractors/` | Resolver link embed → stream (`_template.js`, `idmuvi.js`) |
-| `js_harness/` | Harness Node.js untuk pengujian (`host.mjs`, `contract.test.mjs`, `smoke.mjs`, `live.test.mjs`) |
-| `index.json` | Manifest repo — daftar provider yang bisa dipasang |
-| `docs/` | Catatan probe per sumber (`PROBE.md` + bukti di `docs/probe/`) |
+| `js_harness/` | Harness Node.js untuk pengujian (`host.mjs`, `contract.test.mjs`, `fixtures.test.mjs`, `smoke.mjs`, `live.test.mjs`) |
+| `scripts/` | Skrip validasi manifest (`check-manifest.mjs`) |
+| `index.json` | Manifest repo — daftar provider yang bisa dipasang (bare JSON array) |
+| `docs/` | Catatan probe ([`PROBE.md`](docs/PROBE.md)), audit dokumen ([`AUDIT-DOCS.md`](docs/AUDIT-DOCS.md)), catatan lisensi ([`LICENSE-NOTES.md`](docs/LICENSE-NOTES.md)), dan bukti di `docs/probe/` |
 
 ## Kontrak Provider
 
@@ -61,9 +62,12 @@ Fungsi global yang disediakan provider:
 - `getVideoSources(episodeUrl)`
 
 Helper yang disediakan oleh host:
-- `fetch(url, opts)` → `{ status, ok, body, headers, json, text }`
-- `extractVideo(embedUrl, opts)` → `[VideoSource]`
-- `htmlText(html)`, `absUrl(href, base)`, `console`
+- `fetch(url, opts)` → `{ ok, status, statusText, headers, url, body, text, json }`
+  - `body` adalah **string**.
+  - `text` adalah **fungsi** yang mengembalikan `Promise<string>` (panggil `res.text()`, jangan perlakukan `res.text` sebagai string).
+  - `json` adalah **fungsi** yang mengembalikan `Promise<any>` dan menolak dengan `'Invalid JSON: ...'` bila gagal parse.
+- `extractVideo(embedUrl, opts)` → `[VideoSource]` (di aplikasi menolak dengan `'No extractor for host: <host>'` bila tidak ada extractor yang mendaftarkan host embed tersebut)
+- `htmlText(html)`, `absUrl(base, href)`, `console`
 
 JS tidak punya akses file/jaringan langsung — semua I/O lewat bridge host.
 
@@ -85,25 +89,39 @@ Format `VideoSource`:
 - `getInfo()` → `{ id, name, version, hosts: [...] }`
 - `extract(url, opts)` → `[VideoSource]`
 
-Host merutekan `extractVideo(url)` otomatis berdasarkan host URL.
+Host merutekan `extractVideo(url)` otomatis berdasarkan host URL yang terdaftar di `getInfo().hosts`.
+
+Aplikasi mendukung file opsional **`extractors.json`** di sebelah `index.json` (bare JSON array berisi `{ id, name, version, file, hosts }` dengan `hosts` non-kosong; HTTP 404 dianggap tidak ada extractor).
+
+> **Status `extractors/idmuvi.js`:** Saat ini **belum didaftarkan** dan `extractors.json` sengaja belum dibuat karena bukti di `docs/probe/` belum memuat nama `action=` AJAX, payload request, maupun respons body dari `wp-admin/admin-ajax.php` (`pl_lk21.html` hanya memuat `var mvpp={"ajax_url":"..."}` dan div kosong `#p1/#p2.tab-content-ajax`, sementara `mv_rest.json` hanya berisi metadata tanpa URL video). `extract()` masih mengembalikan `[]`.
 
 ## Cara Menjalankan Test
 
-1. **Contract test** (memastikan `index.json` sinkron dengan `getInfo()` tiap provider & template memenuhi kontrak):
+1. **Validasi manifest** (`index.json` dan `extractors.json` opsional):
+   ```bash
+   node scripts/check-manifest.mjs
+   ```
+2. **Contract test** (memastikan `index.json` sinkron dengan `getInfo()` tiap provider & template memenuhi kontrak):
    ```bash
    node --test js_harness/contract.test.mjs
    ```
-2. **Smoke test** per provider:
+3. **Offline fixture behavior test** (menjalankan provider terhadap HTML contoh di `docs/probe/raw/` memakai mock `fetch` sesuai kontrak aplikasi):
+   ```bash
+   node --test js_harness/fixtures.test.mjs
+   ```
+4. **Smoke test** per provider (jaringan live):
    ```bash
    node js_harness/smoke.mjs muvipro
    node js_harness/smoke.mjs rebahinlk21
    ```
-3. **Semua test** (termasuk live test):
+5. **Semua test** (termasuk live test jaringan):
    ```bash
    node --test "js_harness/*.test.mjs"
    ```
 
 ## Aturan Kontribusi
+
+Lihat panduan lengkap di [`CONTRIBUTING.md`](CONTRIBUTING.md) dan catatan perubahan di [`CHANGELOG.md`](CHANGELOG.md).
 
 - Probe situs/API dulu, buktikan data nyata, baru tulis provider (jangan membuat stub palsu).
 - Satu file per sumber; `version` di `getInfo()` dan `index.json` harus selalu sinkron.
@@ -112,4 +130,4 @@ Host merutekan `extractVideo(url)` otomatis berdasarkan host URL.
 
 ## Lisensi
 
-Lihat file [`LICENSE`](LICENSE) (GPL-3.0).
+Lihat file [`LICENSE`](LICENSE) (GPL-3.0) dan catatan fakta terbuka di [`docs/LICENSE-NOTES.md`](docs/LICENSE-NOTES.md).

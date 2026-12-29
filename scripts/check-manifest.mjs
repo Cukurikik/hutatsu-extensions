@@ -68,10 +68,68 @@ for (const entry of manifest) {
   }
 }
 
+let extractorCount = 0;
+const extractorsPath = path.join(rootDir, 'extractors.json');
+if (fs.existsSync(extractorsPath)) {
+  let extManifest;
+  try {
+    extManifest = JSON.parse(fs.readFileSync(extractorsPath, 'utf8'));
+  } catch (err) {
+    errors.push(`extractors.json: invalid JSON (${err.message || err})`);
+  }
+  if (extManifest !== undefined) {
+    if (!Array.isArray(extManifest)) {
+      errors.push('extractors.json: must be a bare JSON array');
+    } else {
+      const seenExtIds = new Set();
+      for (const entry of extManifest) {
+        extractorCount += 1;
+        const label = `extractor:${entry.id || entry.file || JSON.stringify(entry)}`;
+        for (const field of ['id', 'name', 'version', 'file']) {
+          if (!entry[field] || typeof entry[field] !== 'string') {
+            errors.push(`${label}: missing or non-string field "${field}"`);
+          }
+        }
+        if (seenExtIds.has(entry.id)) {
+          errors.push(`${label}: duplicate id "${entry.id}"`);
+        }
+        seenExtIds.add(entry.id);
+        if (!Array.isArray(entry.hosts) || entry.hosts.length === 0 || entry.hosts.some((h) => typeof h !== 'string' || !h.trim())) {
+          errors.push(`${label}: "hosts" must be a non-empty array of strings`);
+        }
+        const filePath = path.join(rootDir, entry.file || '');
+        if (!entry.file || !fs.existsSync(filePath)) {
+          errors.push(`${label}: file does not exist: ${entry.file}`);
+          continue;
+        }
+        try {
+          const ex = loadProvider(filePath);
+          if (typeof ex.getInfo !== 'function' || typeof ex.extract !== 'function') {
+            errors.push(`${label}: missing getInfo() or extract() function`);
+            continue;
+          }
+          const info = ex.getInfo();
+          if (info.version !== entry.version) {
+            errors.push(`${label}: version mismatch (extractors.json="${entry.version}", getInfo()="${info.version}")`);
+          }
+          const expectedHosts = [...entry.hosts].sort().join(',');
+          const actualHosts = Array.isArray(info.hosts) ? [...info.hosts].sort().join(',') : '';
+          if (expectedHosts !== actualHosts) {
+            errors.push(`${label}: hosts mismatch (extractors.json=[${entry.hosts.join(',')}], getInfo()=[${(info.hosts || []).join(',')}])`);
+          }
+        } catch (err) {
+          errors.push(`${label}: failed to load extractor: ${err.message || err}`);
+        }
+      }
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error(`Manifest check FAILED (${errors.length} error(s)):`);
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
 
-console.log(`Manifest check OK: ${manifest.length} providers verified.`);
+const extNote = fs.existsSync(extractorsPath) ? `, ${extractorCount} extractors verified` : ' (no extractors.json)';
+console.log(`Manifest check OK: ${manifest.length} providers verified${extNote}.`);

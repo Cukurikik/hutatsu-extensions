@@ -44,3 +44,6 @@ jobs:
 
       - name: Run contract tests
         run: node --test js_harness/contract.test.mjs
+
+      - name: Run offline fixture behavior tests
+        run: node --test js_harness/fixtures.test.mjs

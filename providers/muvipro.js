@@ -14,7 +14,7 @@
 
 var SOURCE_ID = 'muvipro';
 var TYPE = 'movie';
-var VERSION = '1.0.3';
+var VERSION = '1.0.4';
 
 var MIRRORS = ["https://filmlayarkaca21.xyz", "https://lk21layarkaca21film.live", "https://indoxxidlix.global", "https://idlix.casa", "https://klikxxi.stream", "https://klikxxi.app", "https://lk21layarkacafilm.net", "https://indoxxidlix.tech", "https://animeplay.org"];
 var BASE = MIRRORS[0];
@@ -47,7 +47,7 @@ function _abs(href, base) {
   if (/^https?:\/\//i.test(h)) return h;
   if (h.indexOf('//') === 0) return 'https:' + h;
   var root = _origin(base) || BASE;
-  if (h.charAt(0) === '/') return root + h.replace(/^\/+/, '');
+  if (h.charAt(0) === '/') return root + '/' + h.replace(/^\/+/, '');
   return root + '/' + h.replace(/^\.?\//, '');
 }
 
@@ -375,14 +375,8 @@ function _videoSources(html, base) {
                container: /\.m3u8(\?|$)/i.test(u) ? 'hls' : 'mp4',
                headers: headers, kind: 'sub', audioLang: 'id', subtitles: [] });
   }
-  // Player idmuvi: <div id="muvipro_player_content_id" data-id="64408"> bersifat AJAX
-  // (bukti probe-embed-3.txt: tab-content-ajax kosong). Coba REST lalu admin-ajax.
-  var pid = _first(html, /id="muvipro_player_content_id"[^>]*data-id="(\d+)"/i) ||
-            _first(html, /data-id="(\d+)"/i);
-  if (pid) {
-    add('https://lk21layarkaca21film.live/wp-json/wp/v2/episode/' + pid);
-    add('https://lk21layarkaca21film.live/?p=' + pid);
-  }
+  // Player idmuvi (#muvipro_player_content_id[data-id]) diisi AJAX; REST wp-json/wp/v2/episode/<id>
+  // terbukti hanya berisi metadata JSON (bukan stream), jadi tidak ditambahkan sebagai VideoSource.
   var s = String(html || '');
   var re = /<(?:iframe|video|source|embed)\b[^>]*>/gi, m;
   while ((m = re.exec(s)) !== null) add(_embedSrc(m[0]));

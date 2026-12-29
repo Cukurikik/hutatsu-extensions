@@ -8,7 +8,7 @@
 
 var SOURCE_ID = 'rebahinlk21';
 var TYPE = 'movie';
-var VERSION = '1.0.0';
+var VERSION = '1.0.1';
 var BASE = 'https://rebahinlk21.lol';
 
 function getInfo() {
@@ -119,8 +119,9 @@ function getDetail(url, opts) {
       }
     }
     var title = titleM ? _txt(titleM[1]) : url;
+    var id = String(url).replace(/\/+$/, '');
     return {
-      id: String(url).replace(/\/+$/, ''),
+      id: id,
       title: title,
       url: url,
       cover: coverM ? coverM[1] : '',
@@ -129,7 +130,7 @@ function getDetail(url, opts) {
       genres: genres,
       type: TYPE,
       sourceId: SOURCE_ID,
-      episodes: [{ number: '1', title: title, url: url }]
+      episodes: [{ id: id, number: '1', title: title, url: url, type: TYPE, sourceId: SOURCE_ID }]
     };
   });
 }
@@ -145,6 +146,7 @@ function getVideoSources(episodeUrl) {
     var s = String(html || '');
     var out = [];
     var seen = {};
+    var headers = { 'Referer': BASE + '/', 'Origin': BASE };
     var re = /<iframe[^>]+src=["']([^"']+)["']/gi;
     var m;
     while ((m = re.exec(s)) !== null) {
@@ -153,11 +155,15 @@ function getVideoSources(episodeUrl) {
       if (src.indexOf('//') === 0) src = 'https:' + src;
       if (seen[src]) continue;
       seen[src] = true;
-      out.push({ url: src, container: 'mp4', quality: 'auto' });
-    }
-    var idM = s.match(/data-id=["'](\d+)["']/i);
-    if (!out.length && idM && idM[1]) {
-      out.push({ url: BASE + '/wp-json/wp/v2/posts/' + idM[1], container: 'mp4', quality: 'auto' });
+      out.push({
+        url: src,
+        quality: 'auto',
+        container: /\.m3u8(\?|$)/i.test(src) ? 'hls' : 'mp4',
+        headers: headers,
+        kind: 'sub',
+        audioLang: 'id',
+        subtitles: []
+      });
     }
     return out;
   });

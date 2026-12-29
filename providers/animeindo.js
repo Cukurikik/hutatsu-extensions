@@ -20,13 +20,14 @@
 
 var SOURCE_ID = 'animeindo';
 var TYPE = 'anime';
-var VERSION = '1.0.4';
+var VERSION = '1.0.6';
 var SITE = 'https://anime-indo.lol';
 var HOST = 'anime-indo.lol';
 var UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 
 var SKIP = ['/wp-content/', '/wp-json/', '/about', '/contact', '/privacy', '/terms',
-            '/login', '/register'];
+            '/login', '/register', '/dcma.php', '/privacy-police.php', '/search.php',
+            '/list-genre/', '/jadwal/'];
 
 var NAV_TITLES = ['home', 'beranda', 'about', 'tentang', 'contact', 'kontak', 'faq',
   'login', 'register', 'search', 'cari', 'anime', 'genre', 'genres', 'list', 'anime list',
@@ -44,12 +45,12 @@ function _abs(href) {
   if (/^(javascript|mailto|data|about|tel):/i.test(h)) return '';
   if (/^https?:\/\//i.test(h)) return h;
   if (h.indexOf('//') === 0) return 'https:' + h;
-  if (h.charAt(0) === '/') return SITE + h.replace(/^\/+/, '');
+  if (h.charAt(0) === '/') return SITE + '/' + h.replace(/^\/+/, '');
   return SITE + '/' + h.replace(/^\.?\//, '');
 }
 
 function _sameHost(u) {
-  var m = /^(https?:\/\/[^/]+)/i.exec(String(u || ''));
+  var m = /^https?:\/\/([^/]+)/i.exec(String(u || ''));
   return m ? m[1].toLowerCase() === HOST : false;
 }
 
@@ -158,14 +159,35 @@ function _cardFrom(attrs, inner) {
            type: TYPE, sourceId: SOURCE_ID };
 }
 
-// Tier 1 (bukti lol_s2.html): <a href="..."> <div class="list-anime"> ... </div> </a>
-// Tier 2 fallback: anchor same-host apa pun strukturnya (halaman /anime-list/ dsb).
-function _cards(html) {
+// Hasil search.php: <table class="otable"> berisi td.vithumb (img) + td.videsc (a title).
+function _otableCards(html) {
+  var out = [], seen = {};
+  var re = /<table\b[^>]*class="[^"]*otable[^"]*"[^>]*>([\s\S]*?)<\/table>/gi, m;
+  var s = String(html || '');
+  while ((m = re.exec(s)) !== null) {
+    var block = m[1];
+    var descLink = block.match(/<td\b[^>]*class="[^"]*videsc[^"]*"[^>]*>[\s\S]*?<a\b([^>]*)>([\s\S]*?)<\/a>/i);
+    if (!descLink) descLink = block.match(/<a\b([^>]*)>([\s\S]*?)<\/a>/i);
+    if (!descLink) continue;
+    var url = _abs(_attr(descLink[1], 'href'));
+    if (!url || !_sameHost(url) || _isJunk(url)) continue;
+    var title = _txt(descLink[2]) || _txt(_attr(descLink[1], 'title'));
+    if (!title || title.length < 2 || NAV_TITLES.indexOf(title.toLowerCase()) >= 0) continue;
+    var k = _key(url);
+    if (seen[k]) continue;
+    seen[k] = 1;
+    out.push({ id: k, title: title, url: url, cover: _coverOf(block),
+               type: TYPE, sourceId: SOURCE_ID });
+    if (out.length >= 40) break;
+  }
+  return out;
+}
+
+// Kartu grid beranda: <a href="..."> <div class="list-anime"> ... </div> </a>
+function _listAnimeCards(html) {
   var out = [], seen = {};
   var s = String(html || '');
-  var m;
-
-  var re1 = /<a\b([^>]*)>\s*<div\b[^>]*class="[^"]*list-anime[^"]*"[^>]*>([\s\S]*?)<\/div>/gi;
+  var re1 = /<a\b([^>]*)>\s*<div\b[^>]*class="[^"]*list-anime[^"]*"[^>]*>([\s\S]*?)<\/div>/gi, m;
   while ((m = re1.exec(s)) !== null) {
     var c = _cardFrom(m[1], m[2]);
     if (!c) continue;
@@ -175,9 +197,22 @@ function _cards(html) {
     out.push(c);
     if (out.length >= 40) return out;
   }
-  if (out.length) return out;
+  return out;
+}
 
-  var re2 = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi;
+// Tier 1a: <table class="otable"> (bukti /search.php?q=naruto).
+// Tier 1b: <a href="..."> <div class="list-anime"> (bukti beranda).
+// Tier 2 fallback: anchor same-host untuk halaman daftar (/anime-list/ dsb).
+function _cards(html, strict) {
+  var ot = _otableCards(html);
+  if (ot.length) return ot;
+  var la = _listAnimeCards(html);
+  if (la.length) return la;
+  if (strict) return [];
+
+  var out = [], seen = {};
+  var s = String(html || '');
+  var re2 = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi, m;
   while ((m = re2.exec(s)) !== null) {
     var c2 = _cardFrom(m[1], m[2]);
     if (!c2) continue;
@@ -190,21 +225,32 @@ function _cards(html) {
   return out;
 }
 
-// Episode: anchor same-host berpola episode (bukti /<slug>-episode-<n>/).
+function _isNavEpisodeLabel(label) {
+  var clean = String(label || '')
+    .replace(/&laquo;|&raquo;|&lt;|&gt;|«|»/gi, '')
+    .trim().toLowerCase();
+  return /^(prev|previous|next|sebelumnya|berikutnya|semua episode)$/.test(clean);
+}
+
+// Episode: utamakan <div class="ep"> (bukti /anime/psyren/) dan buang tautan navigasi Prev/Next.
 function _episodes(html) {
+  var s = String(html || '');
+  var epBox = _first(s, /<div\b[^>]*class="[^"]*\bep\b[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
+  var scope = epBox || s;
   var out = [], seen = {};
   var re = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi, m;
-  var s = String(html || '');
-  while ((m = re.exec(s)) !== null) {
+  while ((m = re.exec(scope)) !== null) {
     var url = _abs(_attr(m[1], 'href'));
     if (!url || !_sameHost(url) || !_isEpisode(url)) continue;
+    var t = _txt(_attr(m[1], 'title')) || _txt(_first(m[2], /<p\b[^>]*>([^<]{2,140})</i)) ||
+            _txt(_first(m[2], /<img\b[^>]*alt="([^"]{2,140})"/i)) || _txt(m[2]) || url;
+    if (_isNavEpisodeLabel(t)) continue;
     var k = _key(url);
     if (seen[k]) continue;
     seen[k] = 1;
-    var t = _txt(_attr(m[1], 'title')) || _txt(_first(m[2], /<p\b[^>]*>([^<]{2,140})</i)) ||
-            _txt(_first(m[2], /<img\b[^>]*alt="([^"]{2,140})"/i)) || _txt(m[2]) || url;
     var n = t.match(/episode\s*(\d{1,4})/i) || url.match(/episode[-_]?([0-9]{1,4})/i);
-    out.push({ id: k, title: t || url, url: url, number: n ? n[1] : out.length + 1,
+    var label = /^\d+$/.test(t.trim()) ? ('Episode ' + t.trim()) : (t || url);
+    out.push({ id: k, title: label, url: url, number: n ? n[1] : out.length + 1,
                type: TYPE, sourceId: SOURCE_ID });
   }
   return out;
@@ -219,21 +265,21 @@ function getHome() {
 function getHomePage(rowId, page, opts) {
   var n = (page && page > 1) ? page : 1;
   var path = (rowId === 'movie') ? '/movie/' : '/anime-list/';
-  return _fetch(SITE + path + (n > 1 ? n + '/' : '')).then(_cards);
+  return _fetch(SITE + path + (n > 1 ? n + '/' : '')).then(function (html) { return _cards(html, false); });
 }
 
 function popular(opts) {
-  return _fetch(SITE + '/').then(_cards);
+  return _fetch(SITE + '/').then(function (html) { return _cards(html, false); });
 }
 
-// search: /?q=<kata> terbukti mengembalikan 16x list-anime (lol_s2.html), sedangkan
-// /search.php?q= hanya mengembalikan kerangka. Tidak jatuh ke daftar populer.
+// search: /search.php?q=<kata> terbukti mengembalikan hasil nyata di <table class="otable">
+// dan halaman kosong untuk query tanpa hasil (berbeda dari /?q= yang menampilkan Update Terbaru).
 function search(query, page, opts) {
   var q = String(query || '').trim();
   if (!q) return Promise.resolve([]);
   var n = (page && page > 1) ? page : 1;
-  var url = SITE + '/?q=' + encodeURIComponent(q) + (n > 1 ? '&page=' + n : '');
-  return _fetch(url).then(_cards);
+  var url = SITE + '/search.php?q=' + encodeURIComponent(q) + (n > 1 ? '&page=' + n : '');
+  return _fetch(url).then(function (html) { return _cards(html, true); });
 }
 
 function getDetail(url, opts) {
@@ -292,7 +338,7 @@ function _videoSources(html) {
             _attr(m[0], 'src') || _attr(m[0], 'data-video');
     if (v && !/^about:/i.test(v)) add(v);
   }
-  var re2 = /data-embed\s*=\s*"([^"]{6,200})"/gi;
+  var re2 = /data-(?:embed|video)\s*=\s*"([^"]{6,400})"/gi;
   while ((m = re2.exec(s)) !== null) add(m[1]);
   var re3 = /https?:\/\/[^"'<>\s]+\.m3u8[^"'<>\s]*/gi;
   while ((m = re3.exec(s)) !== null) add(m[0]);

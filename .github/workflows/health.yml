@@ -1,0 +1,105 @@
+name: Provider Health Check
+
+on:
+  schedule:
+    - cron: '0 3 * * 1' # Mingguan setiap Senin 03:00 UTC
+  workflow_dispatch:
+
+jobs:
+  health:
+    name: Live Health Check (non-blocking)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run live health report
+        id: check
+        run: |
+          node --input-type=module << 'EOF' > health-report.md
+          import fs from 'node:fs';
+          import { loadProvider } from './js_harness/host.mjs';
+
+          const manifest = JSON.parse(fs.readFileSync('./index.json', 'utf8'));
+          const queries = {
+            archive: 'bananas',
+            'radio-browser': 'lofi',
+            jikan: 'naruto',
+            muvipro: 'avatar',
+            rebahinlk21: 'avatar',
+            animechina: 'xian',
+            animeindo: 'naruto',
+          };
+
+          const lines = [
+            '# Hutatsu Extensions Health Check',
+            '',
+            `Waktu: ${new Date().toISOString()}`,
+            '',
+            '| Provider | Versi | Status | Detail |',
+            '|---|---|---|---|',
+          ];
+
+          async function withTimeout(promise, ms) {
+            let t;
+            try {
+              return await Promise.race([
+                promise,
+                new Promise((_, reject) => { t = setTimeout(() => reject(new Error('timeout ' + ms + 'ms')), ms); }),
+              ]);
+            } finally {
+              clearTimeout(t);
+            }
+          }
+
+          for (const entry of manifest) {
+            let status = 'OK';
+            let detail = '';
+            try {
+              const p = loadProvider('./' + entry.file);
+              const q = queries[entry.id] || 'renegade';
+              const found = await withTimeout(Promise.resolve(p.search(q, 1, {})), 15000);
+              if (!Array.isArray(found)) {
+                status = 'GAGAL (kontrak)';
+                detail = 'search() tidak mengembalikan array';
+              } else if (found.length === 0) {
+                status = 'SITUS MATI / KOSONG';
+                detail = `search("${q}") -> 0 item`;
+              } else {
+                const it = found[0];
+                if (typeof it.title !== 'string' || typeof it.url !== 'string') {
+                  status = 'GAGAL (kontrak)';
+                  detail = 'item tanpa title/url string';
+                } else {
+                  detail = `search("${q}") -> ${found.length} item`;
+                }
+              }
+            } catch (err) {
+              const msg = String(err && err.message ? err.message : err);
+              if (/HTTP (403|404|429|5\d\d)|fetch failed|ENOTFOUND|ECONNRESET|timeout/i.test(msg)) {
+                status = 'SITUS MATI';
+              } else {
+                status = 'GAGAL (kontrak)';
+              }
+              detail = msg.replace(/\|/g, '/').slice(0, 140);
+            }
+            lines.push(`| \`${entry.id}\` | \`${entry.version}\` | ${status} | ${detail} |`);
+          }
+          console.log(lines.join('\n'));
+          EOF
+          cat health-report.md >> "$GITHUB_STEP_SUMMARY"
+          cat health-report.md
+
+      - name: Upload health report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: health-report
+          path: health-report.md
+          retention-days: 30

@@ -15,7 +15,7 @@
 
 var SOURCE_ID = 'drakor';
 var TYPE = 'drama';
-var VERSION = '1.0.5';
+var VERSION = '1.0.6';
 var BASE = 'https://drakorid.to';
 
 var SKIP = ['api.drakor.la', '/assets/', '/category/', '/tag/', '/author/', '/wp-content/',
@@ -47,7 +47,7 @@ function _abs(href, base) {
   if (/^https?:\/\//i.test(h)) return h;
   if (h.indexOf('//') === 0) return 'https:' + h;
   var root = _origin(base) || BASE;
-  if (h.charAt(0) === '/') return root + h.replace(/^\/+/, '');
+  if (h.charAt(0) === '/') return root + '/' + h.replace(/^\/+/, '');
   return root + '/' + h.replace(/^\.?\//, '');
 }
 
@@ -230,7 +230,7 @@ function _cards(html, base) {
 }
 
 // Episode: tombol <button ... data-episode="N" data-ep-label="Episode N"> (bukti
-// dr_ep.html). URL memakai halaman + '#ep-N' karena situs memutar episode di halaman itu.
+// dr_ep.html). URL memakai halaman + '?ep=N' (terbukti 200 di PROBE.md).
 function _episodes(html, pageUrl) {
   var out = [], seen = {};
   var base = String(pageUrl || '').replace(/[?#].*$/, '');
