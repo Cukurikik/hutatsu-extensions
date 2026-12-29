@@ -348,3 +348,17 @@ test('animechina: popular/search dari fixture ringan', async () => {
   assertValidItems(await p.popular({}), 'animechina.popular');
   assertValidItems(await p.search('renegade', 1, {}), 'animechina.search', { allowEmpty: true });
 });
+
+test('anichi: popular/search/getDetail dari fixture anichi_search & anichi_detail', async () => {
+  const searchHtml = readFix('anichi_search.html');
+  const detailHtml = readFix('anichi_detail.html');
+  const p = loadWithFixture('anichi', (url) => (url.includes('/anime/') ? detailHtml : searchHtml));
+
+  assertValidItems((await p.popular(1)).items, 'anichi.popular');
+  assertValidItems((await p.search('naruto', 1)).items, 'anichi.search');
+  const detail = await p.getDetail('https://anichi.cz/anime/road-of-naruto-ggjw8');
+  assertValidDetail(detail, 'anichi');
+  assert.ok(detail.episodes.length >= 1, 'anichi episodes >= 1');
+  const srcs = await p.getVideoSources(detail.episodes[0].url);
+  assert.ok(Array.isArray(srcs) && srcs.length === 0, 'anichi getVideoSources returns [] honestly');
+});
