@@ -178,7 +178,79 @@ function getEpisodes(url) {
   return getDetail(url).then(function (d) { return d.episodes || []; });
 }
 
-function getVideoSources() {
-  // Watch page loads player sources dynamically via JS; no static embed URL available.
-  return Promise.resolve([]);
+function _ajaxJson(url, referer) {
+  return fetch(url, {
+    headers: {
+      'User-Agent': 'Mozilla/5.0',
+      'X-Requested-With': 'XMLHttpRequest',
+      'Referer': referer
+    }
+  }).then(function (res) {
+    if (!res || !res.ok) return null;
+    return res.json();
+  }).catch(function () {
+    return null;
+  });
+}
+
+function getVideoSources(episodeUrl) {
+  var target = _abs(episodeUrl, BASE);
+  if (!target) return Promise.resolve([]);
+  var origin = _origin(target);
+  var epNumM = /\/ep-([0-9]+(?:\.[0-9]+)?)/i.exec(target);
+  var epNum = epNumM ? epNumM[1] : '1';
+
+  return fetch(target, { headers: { 'User-Agent': 'Mozilla/5.0', 'Referer': origin + '/' } })
+    .then(function (res) {
+      if (!res || !res.ok) return '';
+      return res.text();
+    })
+    .then(function (html) {
+      var idM = /data-manga-id=["']([0-9]+)["']/i.exec(html);
+      if (!idM) return [];
+      var mangaId = idM[1];
+      return _ajaxJson(origin + '/ajax/episode/list/' + mangaId, target).then(function (epJson) {
+        if (!epJson || !epJson.result) return [];
+        var epHtml = String(epJson.result);
+        var idsRe = new RegExp('data-num=["\']' + epNum.replace('.', '\\.') + '["\'][^>]*data-ids=["\']([^"\']+)["\']', 'i');
+        var idsM = idsRe.exec(epHtml) || /data-ids=["']([^"']+)["']/i.exec(epHtml);
+        if (!idsM) return [];
+        var serversToken = idsM[1];
+        return _ajaxJson(origin + '/ajax/server/list?servers=' + encodeURIComponent(serversToken), target)
+          .then(function (srvJson) {
+            if (!srvJson || !srvJson.result) return [];
+            var srvHtml = String(srvJson.result);
+            var linkIds = [];
+            var seen = {};
+            var linkRe = /data-link-id=["']([^"']+)["']/gi;
+            var lm;
+            while ((lm = linkRe.exec(srvHtml)) !== null && linkIds.length < 4) {
+              if (!seen[lm[1]]) {
+                seen[lm[1]] = true;
+                linkIds.push(lm[1]);
+              }
+            }
+            if (!linkIds.length) return [];
+            return Promise.all(linkIds.map(function (linkId, idx) {
+              return _ajaxJson(origin + '/ajax/server?get=' + encodeURIComponent(linkId), target)
+                .then(function (data) {
+                  var u = data && data.result && data.result.url ? String(data.result.url) : '';
+                  if (!u) return null;
+                  return {
+                    url: u,
+                    quality: 'auto',
+                    label: 'Anichi Server ' + (idx + 1),
+                    type: /\.m3u8(\?|$)/i.test(u) ? 'hls' : (/\.mp4(\?|$)/i.test(u) ? 'mp4' : 'embed'),
+                    headers: { 'Referer': origin + '/', 'User-Agent': 'Mozilla/5.0' }
+                  };
+                });
+            })).then(function (results) {
+              return results.filter(Boolean);
+            });
+          });
+      });
+    })
+    .catch(function () {
+      return [];
+    });
 }
