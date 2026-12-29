@@ -139,6 +139,19 @@ test('extractor xtwap: HLS m3u8 dari fixture xtwap_embed.html', async () => {
   clearExtractors();
 });
 
+test('extractor blogger: MP4 googlevideo dari fixture blogger_embed.html', async () => {
+  clearExtractors();
+  const html = readFix('blogger_embed.html');
+  const ex = loadExtractor(extractorPath('blogger'), { fetchImpl: createMockFetch(() => html) });
+  const srcs = await ex.extract('https://www.blogger.com/video.g?token=SAMPLE', {});
+  assert.ok(srcs.length === 2, 'blogger harus mengembalikan 2 MP4');
+  assert.equal(srcs[0].container, 'mp4');
+  assert.equal(srcs[0].quality, '360p');
+  assert.equal(srcs[1].quality, '720p');
+  assert.match(srcs[0].url, /googlevideo\.com\/videoplayback/i);
+  clearExtractors();
+});
+
 test('extractor morencius: unpack p,a,c,k,e,d -> HLS master.m3u8 dari fixture morencius_embed.html', async () => {
   clearExtractors();
   const html = readFix('morencius_embed.html');
