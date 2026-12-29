@@ -27,3 +27,12 @@ test('template provider/extractor memenuhi kontrak', async () => {
   assert.ok(ex.getInfo().hosts.length >= 1);
   assert.equal((await ex.extract('https://myhost.com/v/1', {})).length, 0);
 });
+
+test('negative: manifest entries have unique IDs and safe relative paths', () => {
+  const seen = new Set();
+  for (const entry of manifest) {
+    assert.ok(!seen.has(entry.id), `duplicate id: ${entry.id}`);
+    seen.add(entry.id);
+    assert.ok(typeof entry.file === 'string' && !entry.file.startsWith('/') && !entry.file.includes('..'), `unsafe path: ${entry.file}`);
+  }
+});

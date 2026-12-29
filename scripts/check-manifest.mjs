@@ -20,6 +20,14 @@ if (!Array.isArray(manifest) || manifest.length === 0) {
 const errors = [];
 const seenIds = new Set();
 
+function safeResolveInsideRoot(relPath) {
+  if (typeof relPath !== 'string' || !relPath.trim()) return null;
+  const resolved = path.resolve(rootDir, relPath);
+  const rootPrefix = rootDir.endsWith(path.sep) ? rootDir : rootDir + path.sep;
+  if (!resolved.startsWith(rootPrefix)) return null;
+  return resolved;
+}
+
 for (const entry of manifest) {
   const label = entry.id || entry.file || JSON.stringify(entry);
   for (const field of ['id', 'name', 'version', 'type', 'lang', 'file']) {
@@ -36,7 +44,11 @@ for (const entry of manifest) {
     errors.push(`${label}: unsupported type "${entry.type}" (allowed: ${[...SUPPORTED_TYPES].join(', ')})`);
   }
 
-  const filePath = path.join(rootDir, entry.file);
+  const filePath = safeResolveInsideRoot(entry.file);
+  if (!filePath) {
+    errors.push(`${label}: path escapes repository root: ${entry.file}`);
+    continue;
+  }
   if (!fs.existsSync(filePath)) {
     errors.push(`${label}: file does not exist: ${entry.file}`);
     continue;
@@ -97,8 +109,12 @@ if (fs.existsSync(extractorsPath)) {
         if (!Array.isArray(entry.hosts) || entry.hosts.length === 0 || entry.hosts.some((h) => typeof h !== 'string' || !h.trim())) {
           errors.push(`${label}: "hosts" must be a non-empty array of strings`);
         }
-        const filePath = path.join(rootDir, entry.file || '');
-        if (!entry.file || !fs.existsSync(filePath)) {
+        const filePath = safeResolveInsideRoot(entry.file);
+        if (!filePath) {
+          errors.push(`${label}: path escapes repository root: ${entry.file}`);
+          continue;
+        }
+        if (!fs.existsSync(filePath)) {
           errors.push(`${label}: file does not exist: ${entry.file}`);
           continue;
         }
