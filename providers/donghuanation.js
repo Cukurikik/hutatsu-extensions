@@ -67,7 +67,7 @@ function popular() {
 function search(query, page) {
   var q = encodeURIComponent(String(query || '').trim());
   var p = page && page > 1 ? '&page=' + page : '';
-  return _get(BASE + '/browse?q=' + q + p).then(_parseCards);
+  return _get(BASE + '/search?q=' + q + p).then(_parseCards);
 }
 
 function getDetail(url) {
