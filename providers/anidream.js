@@ -105,17 +105,20 @@ function getDetail(url, opts) {
     var og = html.match(/<meta\b[^>]*property="og:image"[^>]*content="([^"]+)"/i);
     var id = _id(fullUrl);
     var episodes = [];
-    var watchRe = /<a\b[^>]*href="(\/watch[^"?#]*)"[^>]*>/gi;
+    var watchRe = /<a\b[^>]*href="(\/watch(?:\?[^"#]+|\/[^"#]+)?)"[^>]*>/gi;
     var wm;
     var seenWatch = {};
     while ((wm = watchRe.exec(html)) !== null) {
-      if (seenWatch[wm[1]]) continue;
-      seenWatch[wm[1]] = true;
+      var rawHref = wm[1].replace(/&amp;/g, '&');
+      if (seenWatch[rawHref]) continue;
+      seenWatch[rawHref] = true;
+      var numM = rawHref.match(/[?&](?:n|ep)=([0-9]+(?:\.[0-9]+)?)/i);
+      var num = numM ? parseFloat(numM[1]) : (episodes.length + 1);
       episodes.push({
-        id: wm[1],
-        title: 'Watch ' + id,
-        url: _abs(wm[1]),
-        number: episodes.length + 1
+        id: rawHref,
+        title: numM ? ('Episode ' + numM[1]) : ('Watch ' + id),
+        url: _abs(rawHref),
+        number: isNaN(num) ? (episodes.length + 1) : num
       });
     }
     return {
