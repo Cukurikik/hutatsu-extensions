@@ -135,29 +135,73 @@ function getEpisodes(seriesUrl, opts) {
   });
 }
 
+function b64Decode(input) {
+  if (!input) return '';
+  var str = String(input).replace(/[\s\r\n]+/g, '');
+  if (!/^[A-Za-z0-9+/=]+$/.test(str) || str.length < 16) return '';
+  if (typeof atob === 'function') {
+    try { return atob(str); } catch (e) {}
+  }
+  var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=';
+  var out = '';
+  for (var i = 0; i < str.length; i += 4) {
+    var a = chars.indexOf(str.charAt(i));
+    var b = chars.indexOf(str.charAt(i + 1));
+    var c = chars.indexOf(str.charAt(i + 2));
+    var d = chars.indexOf(str.charAt(i + 3));
+    if (a < 0 || b < 0 || c < 0 || d < 0) return '';
+    out += String.fromCharCode((a << 2) | (b >> 4));
+    if (c !== 64) out += String.fromCharCode(((b & 15) << 4) | (c >> 2));
+    if (d !== 64) out += String.fromCharCode(((c & 3) << 6) | d);
+  }
+  return out;
+}
+
+function collectEmbedUrls(html) {
+  var urls = [];
+  var seen = {};
+  function add(u) {
+    var abs = absUrl(SITE, u);
+    if (!abs || seen[abs]) return;
+    seen[abs] = true;
+    urls.push(abs);
+  }
+  var re = /<iframe[^>]+src=["']([^"']+)["']/gi;
+  var m;
+  while ((m = re.exec(html)) !== null) add(m[1]);
+  var optRe = /<option[^>]+value=["']([^"']{20,})["']/gi;
+  var om;
+  while ((om = optRe.exec(html)) !== null) {
+    var val = om[1];
+    if (/^https?:\/\//i.test(val)) continue;
+    var decoded = b64Decode(val);
+    if (!decoded) continue;
+    var dm = decoded.match(/<iframe[^>]+src=["']([^"']+)["']/i);
+    if (dm) add(dm[1]);
+  }
+  return urls;
+}
+
 function getVideoSources(episodeUrl) {
   if (!episodeUrl) return Promise.resolve([]);
   var fullUrl = /^https?:\/\//i.test(episodeUrl) ? episodeUrl : absUrl(SITE, episodeUrl);
   return fetchHtml(fullUrl).then(function (html) {
     if (!html) return [];
     var sources = [];
-    var seen = {};
-    var re = /<iframe[^>]+src=["']([^"']+)["']/gi;
-    var m;
+    var embedUrls = collectEmbedUrls(html);
     var tasks = [];
-    while ((m = re.exec(html)) !== null) {
-      var embedUrl = absUrl(SITE, m[1]);
-      if (!embedUrl || seen[embedUrl]) continue;
-      seen[embedUrl] = true;
-      tasks.push(
-        Promise.resolve().then(function () {
-          return extractVideo(embedUrl, { headers: headers() });
-        }).then(function (res) {
-          if (Array.isArray(res) && res.length) {
-            for (var i = 0; i < res.length; i++) sources.push(res[i]);
-          }
-        }).catch(function () {})
-      );
+    for (var idx = 0; idx < embedUrls.length; idx++) {
+      (function (embedUrl) {
+        tasks.push(
+          Promise.resolve().then(function () {
+            return extractVideo(embedUrl, { headers: headers() });
+          }).then(function (res) {
+            if (Array.isArray(res) && res.length) {
+              for (var i = 0; i < res.length; i++) sources.push(res[i]);
+            }
+          }).catch(function () {})
+        );
+      })(embedUrls[idx]);
     }
     return Promise.all(tasks).then(function () { return sources; });
   });
