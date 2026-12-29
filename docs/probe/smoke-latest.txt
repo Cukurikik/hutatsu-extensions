@@ -1,64 +1,54 @@
+# Hutatsu Extensions Smoke Summary
+# Generated: 2026-12-29T20:31:57.360Z
+# Total providers in index.json: 17
 
-===== animestream =====
-getInfo: {"name":"AnimeStream","lang":"id","baseUrl":"https://anichin.co","mirrors":["https://anichin.co","https://anichin.my","https://animexin.dev","https://animekhor.org","https://samehadaku.li","https://anoboy.be","https://donghuaria.com","https://lmanime.com","https://misterdonghua.com","https://nontondonghua.com","https://otakudesu.me.uk"],"logo":"https://anichin.co/favicon.ico","type":"anime","version":"1.3.1"}
-search("renegade", 1): 3 item
- - {"title":"Renegade Immortal Movie: Slaying The Blood Progenitor","url":"https://anichin.co/donghua/renegade-immortal-movie-slaying-the-blood-progenitor/","cover":"https://i3.wp.com/anichin.co/wp-content/uploads/2026/09/1789567092-7398-158622.webp?resize=247,350"}
- - {"title":"Renegade Immortal Movie : Battle of The Gods","url":"https://anichin.co/donghua/renegade-immortal-movie-battle-of-the-gods/","cover":"https://i3.wp.com/anichin.co/wp-content/uploads/2025/05/Renegade-Immortal-Movie-Battle-Of-The-Gods.webp?resize=247,350"}
- - {"title":"Renegade Immortal","url":"https://anichin.co/donghua/renegade-immortal/","cover":"https://i0.wp.com/anichin.co/wp-content/uploads/2023/09/Renegade-Immortal-Subtitle-Indonesia.webp?resize=247,350"}
-coba item: {"title":"Renegade Immortal Movie: Slaying The Blood Progenitor","episodes":0}
-coba item: {"title":"Renegade Immortal Movie : Battle of The Gods","episodes":0}
-coba item: {"title":"Renegade Immortal","episodes":173}
-item uji: {"id":"https://anichin.co/donghua/renegade-immortal","title":"Renegade Immortal","url":"https://anichin.co/donghua/renegade-immortal/"}
-getDetail: {"id":"https://anichin.co/donghua/renegade-immortal","title":"Renegade Immortal - Anichin","cover":"https://i0.wp.com/anichin.co/wp-content/uploads/2023/09/Renegade-Immortal-Subtitle-Indonesia.webp","description":"Nonton Renegade Immortal Subtitle Indonesia dengan kualitas terbaik. Streaming dan download sekarang. Hanya di anichin","genres":["Action","Adventure","Drama","Fantasy","Cultivation","Martial Arts","Supernatural","Romance"],"episodes":173}
-getEpisodes: 173 item
- - {"number":173,"title":"Episode Baru Episode 173","url":"https://anichin.co/renegade-immortal-episode-173-subtitle-indonesia/"}
- - {"number":172,"title":"172 Renegade Immortal Episode 172 Subtitle Indonesia Sub December 20, 2026","url":"https://anichin.co/renegade-immortal-episode-172-subtitle-indonesia/"}
- - {"number":171,"title":"171 Renegade Immortal Episode 171 Subtitle Indonesia Sub December 13, 2026","url":"https://anichin.co/renegade-immortal-episode-171-subtitle-indonesia/"}
- - {"number":170,"title":"170 Renegade Immortal Episode 170 Subtitle Indonesia Sub December 6, 2026","url":"https://anichin.co/renegade-immortal-episode-170-subtitle-indonesia/"}
- - {"number":169,"title":"169 Renegade Immortal Episode 169 Subtitle Indonesia Sub November 29, 2026","url":"https://anichin.co/renegade-immortal-episode-169-subtitle-indonesia/"}
- - {"number":168,"title":"168 Renegade Immortal Episode 168 Subtitle Indonesia Sub November 22, 2026","url":"https://anichin.co/renegade-immortal-episode-168-subtitle-indonesia/"}
-getVideoSources(https://anichin.co/renegade-immortal-episode-173-subtitle-indonesia/): 1 source
- - {"url":"https://ok.ru/videoembed/17083591297714","container":"mp4","quality":"auto"}
+===== archive (v1.0.0, en, movie) =====
+file: providers/archive.js | baseUrl: https://archive.org | probe: HTTP_200
 
-===== tailwind =====
-getInfo: {"name":"Anichin (Tailwind)","lang":"id","baseUrl":"https://anichin.help","mirrors":["https://anichin.help"],"logo":"https://anichin.help/favicon.ico","type":"anime","version":"1.0.3"}
-search("renegade", 1): 3 item
- - {"title":"Renegade Immortal","url":"https://anichin.help/renegade-immortal","cover":"https://anichin.help/storage/posters/renegade-immortal-poster.jpg"}
- - {"title":"Renegade Immortal Movie: Battle Of The Gods","url":"https://anichin.help/renegade-immortal-movie-battle-of-the-gods","cover":"https://anichin.help/storage/posters/renegade-immortal-movie-battle-of-the-gods-poster.webp"}
- - {"title":"Renegade Immortal Movie: Slaying the Blood Progenitor","url":"https://anichin.help/renegade-immortal-movie-battle-of-immortal-slayer","cover":"https://anichin.help/storage/posters/renegade-immortal-movie-slaying-the-blood-progenitor-poster.jpg"}
-coba item: {"title":"Renegade Immortal","episodes":173}
-item uji: {"id":"tailwind:renegade-immortal","title":"Renegade Immortal","url":"https://anichin.help/renegade-immortal"}
-getDetail: {"id":"tailwind:renegade-immortal","title":"Donghua Renegade Immortal Sub Indo HD | Anichin","cover":"https://anichin.help/storage/posters/renegade-immortal-poster.jpg","description":"Nonton Donghua Renegade Immortal Sub Indo & English Sub gratis di Anichin. ONA Action/Adventure/Fantasy status ongoing, 173 episode, rating ","genres":["Action","Adventure","Chinese horror","Chinese Style","Comedy","Comic Adaptation","Cultivation","dark humor"],"episodes":173}
-getEpisodes: 173 item
- - {"number":"173","title":"Nonton Episode 173","url":"https://anichin.help/renegade-immortal-episode-173"}
- - {"number":"1","title":"EPS 1 24/05/26","url":"https://anichin.help/renegade-immortal-episode-1"}
- - {"number":"2","title":"EPS 2 24/05/26","url":"https://anichin.help/renegade-immortal-episode-2"}
- - {"number":"3","title":"EPS 3 24/05/26","url":"https://anichin.help/renegade-immortal-episode-3"}
- - {"number":"4","title":"EPS 4 24/05/26","url":"https://anichin.help/renegade-immortal-episode-4"}
- - {"number":"5","title":"EPS 5 24/05/26","url":"https://anichin.help/renegade-immortal-episode-5"}
-getVideoSources(https://anichin.help/renegade-immortal-episode-173): 12 source
- - {"url":"https://geo.dailymotion.com/player/xhojl.html?video=k1FeONeGR2ABQKO6kbQ","container":"mp4","quality":""}
- - {"url":"https://odysee.com/%24/embed/%40sgeafd%3A6%2FAX-renegade-ep-173-indo%3Ac?r=4bk2KXCyTSNacQEdis7w9wtwLyJezc1V&signature=720c1afa36e93b6d59839f3b1af11a1ee74dba7aa40bb7a9ede6b8c07fcaa23e4b78fc690c99a802922e27d10baff4c6ba9167cbb151d2d78717733ca608f4a1&signature_ts=1798372851","container":"mp4","quality":""}
- - {"url":"https://ok.ru/videoembed/17000490863156?nochat=1","container":"mp4","quality":""}
- - {"url":"https://play.d.tube?v=GKWvdr1cqkGGsGYTDsjAt6","container":"mp4","quality":""}
- - {"url":"https://geo.dailymotion.com/player/xhojl.html?video=k6BC9XQZHenMuqO6jg6","container":"mp4","quality":""}
- - {"url":"https://my3cloud.com/e/r52jospwx6gw","container":"mp4","quality":""}
- - {"url":"https://geo.dailymotion.com/player/xhojl.html?video=k4TlVio3niW2SrO6lhQ","container":"mp4","quality":""}
- - {"url":"https://odysee.com/%24/embed/%40sgeafd%3A6%2FAX-renegade-ep-173-eng%3A3?r=4bk2KXCyTSNacQEdis7w9wtwLyJezc1V&signature=58c0524589c919008f45cba1726a2c3af717a5156e07e82c3fa1696f9488417817eb2a64a190d48d7789444086f9de3d253ec891d808c77285f06aa5d568210a&signature_ts=1798373643","container":"mp4","quality":""}
+===== radio-browser (v1.0.0, id, music) =====
+file: providers/radio-browser.js | baseUrl: https://www.radio-browser.info | probe: HTTP_200
 
-===== toroflix =====
-getInfo: {"name":"Anichin (ToroFlix)","lang":"id","baseUrl":"https://anichin.co.uk","mirrors":["https://anichin.co.uk","https://v1.anichin.space"],"logo":"https://anichin.co.uk/favicon.ico","type":"anime","version":"1.0.2"}
-search("renegade", 1): 1 item
- - {"title":"Renegade Immortal","url":"https://anichin.co.uk/series/renegade-immortal/","cover":"https://anichin.co.uk/wp-content/uploads/2026/03/renegade-immortal-276-poster-160x240.jpg"}
-coba item: {"title":"Renegade Immortal","episodes":43}
-item uji: {"id":"toroflix:renegade-immortal","title":"Renegade Immortal","url":"https://anichin.co.uk/series/renegade-immortal/"}
-getDetail: {"id":"toroflix:renegade-immortal","title":"Nonton Renegade Immortal Sub Indo Terbaru - Anichin","cover":"https://anichin.co.uk/wp-content/uploads/2026/03/renegade-immortal-276-poster-scaled.jpg","description":"Nonton Renegade Immortal sub indo gratis di Anichin. Renegade Immortal (Xian Ni) adalah donghua bertema kultivasi yang diadaptasi dari novel","genres":[],"episodes":43}
-getEpisodes: 43 item
- - {"number":"174","title":"Renegade Immortal Episode 174","url":"https://anichin.co.uk/episode/renegade-immortal-episode-174-subtitle-indonesia/"}
- - {"number":"173","title":"Episode 173","url":"https://anichin.co.uk/episode/renegade-immortal-episode-173-subtitle-indonesia/"}
- - {"number":"172","title":"Episode 172","url":"https://anichin.co.uk/episode/renegade-immortal-episode-172-subtitle-indonesia/"}
- - {"number":"171","title":"Episode 171","url":"https://anichin.co.uk/episode/renegade-immortal-episode-171-subtitle-indonesia/"}
- - {"number":"170","title":"Episode 170","url":"https://anichin.co.uk/episode/renegade-immortal-episode-170-subtitle-indonesia/"}
- - {"number":"169","title":"Episode 169","url":"https://anichin.co.uk/episode/renegade-immortal-episode-169-subtitle-indonesia/"}
-getVideoSources(https://anichin.co.uk/episode/renegade-immortal-episode-174-subtitle-indonesia/): 1 source
- - {"url":"https://anichin.co.uk/?trembed=0&trid=4219&trtype=2","container":"mp4","quality":""}
+===== jikan (v1.0.0, en, anime) =====
+file: providers/jikan.js | baseUrl: https://api.jikan.moe/v4 | probe: ERR_TypeError
+
+===== animestream (v1.3.5, id, anime) =====
+file: providers/animestream.js | baseUrl: n/a | probe: NO_URL
+
+===== toroflix (v1.0.5, id, anime) =====
+file: providers/toroflix.js | baseUrl: n/a | probe: NO_URL
+
+===== tailwind (v1.0.6, id, anime) =====
+file: providers/tailwind.js | baseUrl: n/a | probe: NO_URL
+
+===== muvipro (v1.0.7, id, movie) =====
+file: providers/muvipro.js | baseUrl: n/a | probe: NO_URL
+
+===== drakor (v1.0.7, id, drama) =====
+file: providers/drakor.js | baseUrl: n/a | probe: NO_URL
+
+===== kebioskop (v1.0.4, id, movie) =====
+file: providers/kebioskop.js | baseUrl: https://bioskopkeren.top | probe: HTTP_200
+
+===== donghuazone (v1.0.8, id, anime) =====
+file: providers/donghuazone.js | baseUrl: https://www.donghuazone.com | probe: HTTP_200
+
+===== kotakanime (v1.0.3, id, anime) =====
+file: providers/kotakanime.js | baseUrl: https://otakudesu.monster | probe: HTTP_200
+
+===== animeindo (v1.0.8, id, anime) =====
+file: providers/animeindo.js | baseUrl: https://anime-indo.lol | probe: HTTP_200
+
+===== animechina (v1.0.3, id, anime) =====
+file: providers/animechina.js | baseUrl: https://www.animechina.ws | probe: HTTP_200
+
+===== rebahinlk21 (v1.0.2, id, movie) =====
+file: providers/rebahinlk21.js | baseUrl: n/a | probe: NO_URL
+
+===== anichi (v1.0.0, en, anime) =====
+file: providers/anichi.js | baseUrl: n/a | probe: NO_URL
+
+===== arnime (v1.0.0, id, anime) =====
+file: providers/arnime.js | baseUrl: https://arnime.my.id | probe: HTTP_200
+
+===== anidream (v1.0.0, en, anime) =====
+file: providers/anidream.js | baseUrl: https://anidream.to | probe: HTTP_200
