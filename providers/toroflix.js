@@ -247,7 +247,7 @@ function getPage(url, opts) {
   var site = siteOf(opts);
   return fetch(String(url), {
     headers: { 'User-Agent': UA, 'Referer': site + '/', 'Accept': 'text/html' }
-  }).then(function (res) { return (res && res.text) ? res.text : ''; });
+  }).then(function (res) { return (res && typeof res.text === 'function') ? res.text() : ((res && res.body) ? res.body : ''); });
 }
 
 function pageUrl(site, page) {

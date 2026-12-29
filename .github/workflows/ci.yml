@@ -39,5 +39,8 @@ jobs:
           console.log('Validated', data.length, 'entries in index.json');
           "
 
+      - name: Run manifest consistency check
+        run: node scripts/check-manifest.mjs
+
       - name: Run contract tests
         run: node --test js_harness/contract.test.mjs

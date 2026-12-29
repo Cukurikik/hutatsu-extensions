@@ -25,7 +25,7 @@ async function hostFetch(url, opts = {}) {
   return {
     ok: r.ok, status: r.status,
     headers: Object.fromEntries(r.headers.entries()),
-    body, text: body,
+    body, text: () => Promise.resolve(body),
     json: () => JSON.parse(body),
   };
 }
