@@ -19,9 +19,10 @@ function _get(url) {
 function _parseCards(html) {
   var items = [];
   var seen = {};
+  var clean = String(html || '').replace(/<script[\s\S]*?<\/script>/gi, '');
   var re = /<article[^>]*class="[^"]*anime-card[^"]*"[^>]*>([\s\S]*?)<\/article>/gi;
   var m;
-  while ((m = re.exec(html)) !== null) {
+  while ((m = re.exec(clean)) !== null) {
     var block = m[1];
     var hm = block.match(/<a[^>]*href="([^"]+)"/i);
     if (!hm) continue;
