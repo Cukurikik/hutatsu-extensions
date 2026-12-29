@@ -17,7 +17,7 @@
 
 var SOURCE_ID = 'kotakanime';
 var TYPE = 'anime';
-var VERSION = '1.0.2';
+var VERSION = '1.0.3';
 var SITE = 'https://otakudesu.monster';
 var UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 
@@ -324,6 +324,7 @@ function getVideoSources(episodeUrl) {
   var fallback = function () {
     return (typeof extractVideo === 'function')
       ? Promise.resolve(extractVideo(target, { headers: { 'Referer': SITE + '/' } }))
+          .catch(function () { return []; })
       : Promise.resolve([]);
   };
   return _fetch(target).then(function (html) {

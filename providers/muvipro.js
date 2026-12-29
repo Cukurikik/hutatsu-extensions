@@ -14,9 +14,9 @@
 
 var SOURCE_ID = 'muvipro';
 var TYPE = 'movie';
-var VERSION = '1.0.4';
+var VERSION = '1.0.7';
 
-var MIRRORS = ["https://filmlayarkaca21.xyz", "https://lk21layarkaca21film.live", "https://indoxxidlix.global", "https://idlix.casa", "https://klikxxi.stream", "https://klikxxi.app", "https://lk21layarkacafilm.net", "https://indoxxidlix.tech", "https://animeplay.org"];
+var MIRRORS = ["https://filmlayarkaca21.xyz", "https://lk21layarkaca21film.live", "https://indoxxidlix.global", "https://idlix.casa", "https://klikxxi.media", "https://klikxxi.app", "https://animeplay.org", "https://klikxxi.stream", "https://lk21layarkacafilm.net", "https://indoxxidlix.tech"];
 var BASE = MIRRORS[0];
 
 var SKIP = ['/quality/', '/country/', '/year/', '/director/', '/cast/', '/abjad/', '/movies/', '/category/', '/tag/', '/genre', '/author/', '/wp-content/', '/wp-json/',
@@ -275,12 +275,21 @@ function getHome() {
   });
 }
 
+function _mirrorUrls(path) {
+  var urls = [];
+  for (var i = 0; i < MIRRORS.length; i++) {
+    urls.push(MIRRORS[i] + path);
+  }
+  return urls;
+}
+
 function getHomePage(rowId, page, opts) {
-  return _try([BASE + ((page && page > 1) ? '/page/' + page + '/' : '/')]);
+  var path = (page && page > 1) ? '/page/' + page + '/' : '/';
+  return _try(_mirrorUrls(path));
 }
 
 function popular(opts) {
-  return _try([BASE + '/']);
+  return _try(_mirrorUrls('/'));
 }
 
 // search() memakai ?s=<query> (terbukti probe-family-lain.txt) dan tidak jatuh ke
@@ -387,29 +396,61 @@ function _videoSources(html, base) {
   return out;
 }
 
+function _dedupeSources(list) {
+  var out = [], seen = {};
+  for (var i = 0; i < list.length; i++) {
+    var s2 = list[i];
+    if (!s2 || !s2.url) continue;
+    var k = _key(s2.url);
+    if (seen[k]) continue;
+    seen[k] = 1;
+    out.push(s2);
+  }
+  return out;
+}
+
+function _resolveEmbeds(found, headers) {
+  if (typeof extractVideo !== 'function' || !found.length) return Promise.resolve(found);
+  var limit = Math.min(found.length, 6);
+  var jobs = [];
+  for (var i = 0; i < limit; i++) {
+    (function (src) {
+      if (/\.(m3u8|mp4|webm)(\?|$)/i.test(src.url)) {
+        jobs.push(Promise.resolve([src]));
+        return;
+      }
+      jobs.push(
+        Promise.resolve(extractVideo(src.url, { headers: headers }))
+          .then(function (res) { return (res && res.length) ? res : [src]; })
+          .catch(function () { return [src]; })
+      );
+    })(found[i]);
+  }
+  return Promise.all(jobs).then(function (lists) {
+    var merged = [];
+    for (var j = 0; j < lists.length; j++) merged = merged.concat(lists[j] || []);
+    for (var k = limit; k < found.length; k++) merged.push(found[k]);
+    return _dedupeSources(merged);
+  });
+}
+
 function getVideoSources(filmUrl) {
   var target = String(filmUrl || '');
   var base = _origin(target) || BASE;
+  var headers = { 'Referer': base + '/' };
   var fallback = function () {
     return (typeof extractVideo === 'function')
-      ? Promise.resolve(extractVideo(target, { headers: { 'Referer': base + '/' } }))
+      ? Promise.resolve(extractVideo(target, { headers: headers }))
+          .catch(function () { return []; })
       : Promise.resolve([]);
   };
   return _fetch(target).then(function (html) {
     var found = _videoSources(html, base);
-    return fallback().then(function (ex) {
-      var all = found.concat(ex && ex.length ? ex : []);
-      var out = [], seen = {};
-      for (var i = 0; i < all.length; i++) {
-        var s2 = all[i];
-        if (!s2 || !s2.url) continue;
-        var k = _key(s2.url);
-        if (seen[k]) continue;
-        seen[k] = 1;
-        out.push(s2);
-      }
-      // [] berarti player JS-rendered -> dicatat apa adanya, tidak dipalsukan.
-      return out;
+    return _resolveEmbeds(found, headers).then(function (resolved) {
+      return fallback().then(function (ex) {
+        // [] berarti player JS-rendered -> dicatat apa adanya, tidak dipalsukan.
+        return _dedupeSources(resolved.concat(ex && ex.length ? ex : []));
+      });
     });
   }).catch(function () { return fallback(); });
 }

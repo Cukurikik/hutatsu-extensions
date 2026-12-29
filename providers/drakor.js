@@ -15,7 +15,7 @@
 
 var SOURCE_ID = 'drakor';
 var TYPE = 'drama';
-var VERSION = '1.0.6';
+var VERSION = '1.0.7';
 var BASE = 'https://drakorid.to';
 
 var SKIP = ['api.drakor.la', '/assets/', '/category/', '/tag/', '/author/', '/wp-content/',
@@ -398,6 +398,7 @@ function getVideoSources(episodeUrl) {
   var fallback = function () {
     return (typeof extractVideo === 'function')
       ? Promise.resolve(extractVideo(target, { headers: { 'Referer': base + '/' } }))
+          .catch(function () { return []; })
       : Promise.resolve([]);
   };
   return _fetch(target).then(function (html) {

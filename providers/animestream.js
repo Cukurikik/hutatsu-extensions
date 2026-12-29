@@ -21,12 +21,12 @@
 
 var SOURCE_ID = 'animestream';
 var TYPE = 'anime';
-var VERSION = '1.3.2';
+var VERSION = '1.3.5';
 
-var MIRRORS = ['https://anichin.co', 'https://anichin.my', 'https://animexin.dev',
-               'https://animekhor.org', 'https://samehadaku.li', 'https://anoboy.be',
-               'https://donghuaria.com', 'https://lmanime.com', 'https://misterdonghua.com',
-               'https://nontondonghua.com', 'https://otakudesu.me.uk'];
+var MIRRORS = ['https://anichin.co', 'https://animexin.dev', 'https://animekhor.org',
+               'https://samehadaku.li', 'https://anoboy.be', 'https://donghuaria.com',
+               'https://lmanime.com', 'https://misterdonghua.com', 'https://nontondonghua.com',
+               'https://otakudesu.me.uk', 'https://anichin.my'];
 var BASE = MIRRORS[0];
 
 var SKIP = ['/category/', '/tag/', '/genre', '/author/', '/wp-content/', '/wp-json/',
@@ -312,12 +312,18 @@ function getHome() {
 
 function getHomePage(rowId, page, opts) {
   var slug = (rowId === 'series') ? 'series' : 'anime';
-  return _try([_listing(BASE, slug, page || 1)]);
+  var n = page || 1;
+  var urls = [];
+  for (var i = 0; i < MIRRORS.length; i++) urls.push(_listing(MIRRORS[i], slug, n));
+  return _try(urls);
 }
 
 function popular(opts) {
   var p = (opts && opts.page) || 1;
-  return _try([_listing(BASE, 'anime', p), _listing(BASE, 'series', p)]);
+  var urls = [];
+  for (var i = 0; i < MIRRORS.length; i++) urls.push(_listing(MIRRORS[i], 'anime', p));
+  for (var j = 0; j < MIRRORS.length; j++) urls.push(_listing(MIRRORS[j], 'series', p));
+  return _try(urls);
 }
 
 // search() memakai ?s=<query> (bukti form anichin_my.html) dan tidak jatuh ke
@@ -424,29 +430,61 @@ function _videoSources(html, base) {
   return out;
 }
 
+function _dedupeSources(list) {
+  var out = [], seen = {};
+  for (var i = 0; i < list.length; i++) {
+    var s2 = list[i];
+    if (!s2 || !s2.url) continue;
+    var k = _key(s2.url);
+    if (seen[k]) continue;
+    seen[k] = 1;
+    out.push(s2);
+  }
+  return out;
+}
+
+function _resolveEmbeds(found, headers) {
+  if (typeof extractVideo !== 'function' || !found.length) return Promise.resolve(found);
+  var limit = Math.min(found.length, 6);
+  var jobs = [];
+  for (var i = 0; i < limit; i++) {
+    (function (src) {
+      if (/\.(m3u8|mp4|webm)(\?|$)/i.test(src.url)) {
+        jobs.push(Promise.resolve([src]));
+        return;
+      }
+      jobs.push(
+        Promise.resolve(extractVideo(src.url, { headers: headers }))
+          .then(function (res) { return (res && res.length) ? res : [src]; })
+          .catch(function () { return [src]; })
+      );
+    })(found[i]);
+  }
+  return Promise.all(jobs).then(function (lists) {
+    var merged = [];
+    for (var j = 0; j < lists.length; j++) merged = merged.concat(lists[j] || []);
+    for (var k = limit; k < found.length; k++) merged.push(found[k]);
+    return _dedupeSources(merged);
+  });
+}
+
 function getVideoSources(episodeUrl) {
   var target = String(episodeUrl || '');
   var base = _origin(target) || BASE;
+  var headers = { 'Referer': base + '/' };
   var fallback = function () {
     return (typeof extractVideo === 'function')
-      ? Promise.resolve(extractVideo(target, { headers: { 'Referer': base + '/' } }))
+      ? Promise.resolve(extractVideo(target, { headers: headers }))
+          .catch(function () { return []; })
       : Promise.resolve([]);
   };
   return _fetch(target).then(function (html) {
     var found = _videoSources(html, base);
-    return fallback().then(function (ex) {
-      var all = found.concat(ex && ex.length ? ex : []);
-      var out = [], seen = {};
-      for (var i = 0; i < all.length; i++) {
-        var s2 = all[i];
-        if (!s2 || !s2.url) continue;
-        var k = _key(s2.url);
-        if (seen[k]) continue;
-        seen[k] = 1;
-        out.push(s2);
-      }
-      // [] berarti player JS-rendered -> dicatat apa adanya, tidak dipalsukan.
-      return out;
+    return _resolveEmbeds(found, headers).then(function (resolved) {
+      return fallback().then(function (ex) {
+        // [] berarti player JS-rendered -> dicatat apa adanya, tidak dipalsukan.
+        return _dedupeSources(resolved.concat(ex && ex.length ? ex : []));
+      });
     });
   }).catch(function () { return fallback(); });
 }

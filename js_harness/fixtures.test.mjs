@@ -1,11 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { createMockFetch, loadProvider } from './host.mjs';
+import { clearExtractors, createMockFetch, loadExtractor, loadProvider } from './host.mjs';
 
-const rawPath = (name) => new URL(`../docs/probe/raw/${name}`, import.meta.url).pathname;
-const readRaw = (name) => fs.readFileSync(rawPath(name), 'utf8');
+const fixPath = (name) => new URL(`./fixtures/${name}`, import.meta.url).pathname;
+const readFix = (name) => fs.readFileSync(fixPath(name), 'utf8');
 const providerPath = (id) => new URL(`../providers/${id}.js`, import.meta.url).pathname;
+const extractorPath = (id) => new URL(`../extractors/${id}.js`, import.meta.url).pathname;
 
 function assertStringField(val, label) {
   assert.equal(typeof val, 'string', `${label} harus string, dapat ${typeof val}`);
@@ -53,18 +54,177 @@ test('host mock fetch mengikuti kontrak APP (body string, text() & json() Promis
   await assert.rejects(() => res.json(), /Invalid JSON:/);
 });
 
-// --- Provider tanpa fixture di docs/probe/raw/ (skip jujur) ---
+test('host extractVideo menolak dengan "No extractor for host: <host>" saat host tidak terdaftar', async () => {
+  clearExtractors();
+  const p = loadWithFixture('archive', () => '{}');
+  await assert.rejects(
+    () => p.extractVideo('https://unregistered.example/v/1', {}),
+    /No extractor for host: unregistered\.example/,
+  );
+});
 
-test('archive: perilaku offline', { skip: 'Tidak ada fixture JSON archive.org di docs/probe/raw/' }, () => {});
-test('radio-browser: perilaku offline', { skip: 'Tidak ada fixture JSON radio-browser di docs/probe/raw/' }, () => {});
-test('jikan: perilaku offline', { skip: 'Tidak ada fixture JSON api.jikan.moe di docs/probe/raw/ (timeout saat probe)' }, () => {});
-test('rebahinlk21: perilaku offline', { skip: 'Tidak ada fixture HTML/JSON rebahinlk21.lol di docs/probe/raw/' }, () => {});
+test('extractor idmuvi: AJAX muvipro_player_content dari fixture muvipro_detail & idmuvi_ajax_p1', async () => {
+  clearExtractors();
+  const detailHtml = readFix('muvipro_detail.html');
+  const ajaxHtml = readFix('idmuvi_ajax_p1.html');
+  const calls = [];
+  const ex = loadExtractor(extractorPath('idmuvi'), {
+    fetchImpl: createMockFetch((url, opts) => {
+      calls.push({ url, method: opts.method || 'GET', body: opts.body || '' });
+      if (url.includes('admin-ajax.php')) return ajaxHtml;
+      return detailHtml;
+    }),
+  });
+  const srcs = await ex.extract('https://lk21layarkaca21film.live/eps/renegade-nell-season-1-episode-1/', {});
+  assert.ok(Array.isArray(srcs) && srcs.length === 1, 'idmuvi harus mengembalikan 1 URL embed unik');
+  assert.equal(srcs[0].url, 'https://playerekusu.stream/v/2VcG0paaJtBU/');
+  assert.ok(calls.some((c) => c.method === 'POST' && c.body.includes('action=muvipro_player_content') && c.body.includes('post_id=64408')));
+  clearExtractors();
+});
 
-// --- Provider dengan fixture nyata di docs/probe/raw/ ---
+test('extractor okru: HLS + MP4 multi-kualitas dari fixture okru_embed.html', async () => {
+  clearExtractors();
+  const html = readFix('okru_embed.html');
+  const ex = loadExtractor(extractorPath('okru'), { fetchImpl: createMockFetch(() => html) });
+  const srcs = await ex.extract('https://ok.ru/videoembed/17000490863156?nochat=1', {});
+  assert.ok(srcs.length >= 2, 'okru harus mengembalikan HLS + minimal 1 MP4');
+  assert.equal(srcs[0].container, 'hls');
+  assert.ok(srcs.every((s) => s.quality && s.quality.length > 0), 'okru quality tidak boleh kosong');
+  clearExtractors();
+});
 
-test('animestream: popular/search/getDetail dari fixture anichin_co & sh_series_as', async () => {
-  const listHtml = readRaw('anichin_co.html');
-  const detailHtml = readRaw('sh_series_as.html');
+test('extractor dailymotion: HLS dari fixture dailymotion_meta.json', async () => {
+  clearExtractors();
+  const json = readFix('dailymotion_meta.json');
+  const ex = loadExtractor(extractorPath('dailymotion'), {
+    fetchImpl: createMockFetch(() => ({ status: 200, body: json, headers: { 'content-type': 'application/json' } })),
+  });
+  const srcs = await ex.extract('https://geo.dailymotion.com/player/xhojl.html?video=k1FeONeGR2ABQKO6kbQ', {});
+  assert.ok(srcs.length >= 1, 'dailymotion harus mengembalikan minimal 1 HLS');
+  assert.equal(srcs[0].container, 'hls');
+  assert.match(srcs[0].url, /\.m3u8/i);
+  clearExtractors();
+});
+
+test('extractor odysee: MP4 langsung dari fixture odysee_embed.html', async () => {
+  clearExtractors();
+  const html = readFix('odysee_embed.html');
+  const ex = loadExtractor(extractorPath('odysee'), { fetchImpl: createMockFetch(() => html) });
+  const srcs = await ex.extract('https://odysee.com/%24/embed/sample', {});
+  assert.ok(srcs.length >= 1, 'odysee harus mengembalikan minimal 1 MP4');
+  assert.equal(srcs[0].container, 'mp4');
+  assert.match(srcs[0].url, /player\.odycdn\.com/);
+  clearExtractors();
+});
+
+test('extractor mp4upload: MP4 langsung dari fixture mp4upload_embed.html', async () => {
+  clearExtractors();
+  const html = readFix('mp4upload_embed.html');
+  const ex = loadExtractor(extractorPath('mp4upload'), { fetchImpl: createMockFetch(() => html) });
+  const srcs = await ex.extract('https://www.mp4upload.com/n12auwjpe0st.html', {});
+  assert.ok(srcs.length === 1, 'mp4upload harus mengembalikan 1 MP4');
+  assert.equal(srcs[0].container, 'mp4');
+  assert.match(srcs[0].url, /video\.mp4/i);
+  clearExtractors();
+});
+
+test('extractor xtwap: HLS m3u8 dari fixture xtwap_embed.html', async () => {
+  clearExtractors();
+  const html = readFix('xtwap_embed.html');
+  const ex = loadExtractor(extractorPath('xtwap'), { fetchImpl: createMockFetch(() => html) });
+  const srcs = await ex.extract('https://play.xtwap.top/hls.php?link=sample', {});
+  assert.ok(srcs.length >= 1, 'xtwap harus mengembalikan minimal 1 HLS');
+  assert.equal(srcs[0].container, 'hls');
+  assert.match(srcs[0].url, /\.m3u8/i);
+  clearExtractors();
+});
+
+test('extractor morencius: unpack p,a,c,k,e,d -> HLS master.m3u8 dari fixture morencius_embed.html', async () => {
+  clearExtractors();
+  const html = readFix('morencius_embed.html');
+  const ex = loadExtractor(extractorPath('morencius'), { fetchImpl: createMockFetch(() => html) });
+  const srcs = await ex.extract('https://morencius.com/embed/sample', {});
+  assert.ok(srcs.length >= 1, 'morencius harus mengembalikan minimal 1 HLS');
+  assert.equal(srcs[0].container, 'hls');
+  assert.match(srcs[0].url, /master\.m3u8/i);
+  clearExtractors();
+});
+
+test('extractor idmuvi: resolusi rekursif embed downstream ke morencius HLS', async () => {
+  clearExtractors();
+  const detailHtml = readFix('muvipro_detail.html');
+  const packedHtml = readFix('morencius_embed.html');
+  loadExtractor(extractorPath('morencius'), { fetchImpl: createMockFetch(() => packedHtml) });
+  const ex = loadExtractor(extractorPath('idmuvi'), {
+    fetchImpl: createMockFetch((url) => {
+      if (url.includes('admin-ajax.php')) {
+        return '<div class="gmr-embed-responsive"><iframe src="https://morencius.com/embed/sample"></iframe></div>';
+      }
+      return detailHtml;
+    }),
+  });
+  const srcs = await ex.extract('https://lk21layarkaca21film.live/eps/renegade-nell-season-1-episode-1/', {});
+  assert.ok(srcs.length >= 1, 'idmuvi harus mengembalikan HLS hasil resolusi downstream');
+  assert.equal(srcs[0].container, 'hls');
+  assert.match(srcs[0].url, /master\.m3u8/i);
+  clearExtractors();
+});
+
+test('rebahinlk21: getVideoSources meresolve iframe morencius ke HLS', async () => {
+  clearExtractors();
+  const packedHtml = readFix('morencius_embed.html');
+  loadExtractor(extractorPath('morencius'), { fetchImpl: createMockFetch(() => packedHtml) });
+  const p = loadWithFixture('rebahinlk21', () => '<iframe src="https://morencius.com/embed/sample"></iframe>');
+  const srcs = await p.getVideoSources('https://rebahinlk21.lol/sample-movie/');
+  assert.ok(srcs.length >= 1, 'rebahinlk21 harus mengembalikan HLS dari morencius');
+  assert.equal(srcs[0].container, 'hls');
+  assert.match(srcs[0].url, /master\.m3u8/i);
+  clearExtractors();
+});
+
+test('donghuazone: changeServer() meresolve Dailymotion ke HLS', async () => {
+  clearExtractors();
+  const epHtml = readFix('donghuazone_ep.html');
+  const dmJson = readFix('dailymotion_meta.json');
+  loadExtractor(extractorPath('dailymotion'), {
+    fetchImpl: createMockFetch(() => ({ status: 200, body: dmJson, headers: { 'content-type': 'application/json' } })),
+  });
+  const p = loadWithFixture('donghuazone', () => epHtml);
+  const srcs = await p.getVideoSources('https://www.donghuazone.com/2026/12/sample.html');
+  assert.ok(srcs.length >= 1, 'donghuazone harus mengembalikan HLS dari changeServer Dailymotion');
+  assert.equal(srcs[0].container, 'hls');
+  assert.match(srcs[0].url, /\.m3u8/i);
+  clearExtractors();
+});
+
+// --- Provider JSON/HTML yang baru ditambahkan fixture nyatanya ---
+
+test('archive: search dari fixture archive_search.json', async () => {
+  const json = readFix('archive_search.json');
+  const p = loadWithFixture('archive', () => ({ status: 200, body: json, headers: { 'content-type': 'application/json' } }));
+  assertValidItems(await p.search('bananas', 1, {}), 'archive.search');
+});
+
+test('radio-browser: search dari fixture radio_browser_search.json', async () => {
+  const json = readFix('radio_browser_search.json');
+  const p = loadWithFixture('radio-browser', () => ({ status: 200, body: json, headers: { 'content-type': 'application/json' } }));
+  assertValidItems(await p.search('lofi', 1, {}), 'radio-browser.search');
+});
+
+test('rebahinlk21: search dari fixture rebahinlk21_search.json', async () => {
+  const json = readFix('rebahinlk21_search.json');
+  const p = loadWithFixture('rebahinlk21', () => ({ status: 200, body: json, headers: { 'content-type': 'application/json' } }));
+  assertValidItems(await p.search('avatar', 1, {}), 'rebahinlk21.search');
+});
+
+// Satu-satunya provider tanpa fixture nyata (api.jikan.moe timeout dari cloud VM)
+test('jikan: perilaku offline', { skip: 'api.jikan.moe timeout dari VM pusat; belum ada respons JSON asli' }, () => {});
+
+// --- 10 Provider HTML dengan fixture ringan di js_harness/fixtures/ ---
+
+test('animestream: popular/search/getDetail dari fixture ringan', async () => {
+  const listHtml = readFix('animestream_list.html');
+  const detailHtml = readFix('animestream_detail.html');
   const p = loadWithFixture('animestream', (url) => (url.includes('/donghua/') ? detailHtml : listHtml));
 
   assertValidItems(await p.popular({}), 'animestream.popular');
@@ -74,9 +234,9 @@ test('animestream: popular/search/getDetail dari fixture anichin_co & sh_series_
   assert.ok(detail.episodes.length > 0, 'animestream episodes > 0');
 });
 
-test('toroflix: popular/search/getDetail dari fixture anichin_co_uk & d_anichin_co_uk', async () => {
-  const listHtml = readRaw('anichin_co_uk.html');
-  const detailHtml = readRaw('d_anichin_co_uk.html');
+test('toroflix: popular/search/getDetail dari fixture ringan', async () => {
+  const listHtml = readFix('toroflix_list.html');
+  const detailHtml = readFix('toroflix_detail.html');
   const p = loadWithFixture('toroflix', (url) => (url.includes('/series/') ? detailHtml : listHtml));
 
   assertValidItems(await p.popular({}), 'toroflix.popular');
@@ -86,9 +246,9 @@ test('toroflix: popular/search/getDetail dari fixture anichin_co_uk & d_anichin_
   assert.ok(detail.episodes.length > 0, 'toroflix episodes > 0');
 });
 
-test('tailwind: popular/search/getDetail dari fixture f_help_q & d_help_ri', async () => {
-  const listHtml = readRaw('f_help_q.html');
-  const detailHtml = readRaw('d_help_ri.html');
+test('tailwind: popular/search/getDetail dari fixture ringan', async () => {
+  const listHtml = readFix('tailwind_list.html');
+  const detailHtml = readFix('tailwind_detail.html');
   const p = loadWithFixture('tailwind', (url) => (url.includes('renegade-immortal') ? detailHtml : listHtml));
 
   assertValidItems(await p.popular({}), 'tailwind.popular');
@@ -98,9 +258,10 @@ test('tailwind: popular/search/getDetail dari fixture f_help_q & d_help_ri', asy
   assert.ok(detail.episodes.length > 0, 'tailwind episodes > 0');
 });
 
-test('muvipro: popular/search/getDetail dari fixture klikxxi_cc & pl_lk21', async () => {
-  const listHtml = readRaw('klikxxi_cc.html');
-  const detailHtml = readRaw('pl_lk21.html');
+test('muvipro: popular/search/getDetail dari fixture ringan (+ guard extractVideo)', async () => {
+  clearExtractors();
+  const listHtml = readFix('muvipro_list.html');
+  const detailHtml = readFix('muvipro_detail.html');
   const p = loadWithFixture('muvipro', (url) => (url.includes('/eps/') ? detailHtml : listHtml));
 
   assertValidItems(await p.popular({}), 'muvipro.popular');
@@ -108,11 +269,14 @@ test('muvipro: popular/search/getDetail dari fixture klikxxi_cc & pl_lk21', asyn
   const detail = await p.getDetail('https://lk21layarkaca21film.live/eps/renegade-nell-season-1-episode-1/', {});
   assertValidDetail(detail, 'muvipro');
   assert.ok(detail.episodes.length > 0, 'muvipro episodes > 0');
+  // Tidak boleh melempar error meski tidak ada extractor terdaftar untuk host ini
+  const srcs = await p.getVideoSources('https://lk21layarkaca21film.live/eps/renegade-nell-season-1-episode-1/');
+  assert.ok(Array.isArray(srcs), 'muvipro getVideoSources harus array');
 });
 
-test('drakor: popular/search/getDetail dari fixture s_drakorid_cari & dr_ep', async () => {
-  const listHtml = readRaw('s_drakorid_cari.html');
-  const detailHtml = readRaw('dr_ep.html');
+test('drakor: popular/search/getDetail dari fixture ringan', async () => {
+  const listHtml = readFix('drakor_list.html');
+  const detailHtml = readFix('drakor_detail.html');
   const p = loadWithFixture('drakor', (url) => (url.includes('/nonton/') ? detailHtml : listHtml));
 
   assertValidItems(await p.popular({}), 'drakor.popular');
@@ -122,9 +286,9 @@ test('drakor: popular/search/getDetail dari fixture s_drakorid_cari & dr_ep', as
   assert.ok(detail.episodes.length > 0, 'drakor episodes > 0');
 });
 
-test('kebioskop: popular/search/getDetail dari fixture kj_biosk2 & kb_det', async () => {
-  const listHtml = readRaw('kj_biosk2.html');
-  const detailHtml = readRaw('kb_det.html');
+test('kebioskop: popular/search/getDetail dari fixture ringan', async () => {
+  const listHtml = readFix('kebioskop_list.html');
+  const detailHtml = readFix('kebioskop_detail.html');
   const p = loadWithFixture('kebioskop', (url) => (url.includes('renegade-nell') ? detailHtml : listHtml));
 
   assertValidItems(await p.popular({}), 'kebioskop.popular');
@@ -134,9 +298,9 @@ test('kebioskop: popular/search/getDetail dari fixture kj_biosk2 & kb_det', asyn
   assert.ok(detail.episodes.length > 0, 'kebioskop episodes > 0');
 });
 
-test('donghuazone: popular/search/getDetail dari fixture dz_cari & pl_dz', async () => {
-  const listHtml = readRaw('dz_cari.html');
-  const detailHtml = readRaw('pl_dz.html');
+test('donghuazone: popular/search/getDetail dari fixture ringan', async () => {
+  const listHtml = readFix('donghuazone_list.html');
+  const detailHtml = readFix('donghuazone_detail.html');
   const p = loadWithFixture('donghuazone', (url) => (url.includes('/2026/') ? detailHtml : listHtml));
 
   assertValidItems(await p.popular({}), 'donghuazone.popular');
@@ -146,9 +310,9 @@ test('donghuazone: popular/search/getDetail dari fixture dz_cari & pl_dz', async
   assert.ok(detail.episodes.length > 0, 'donghuazone episodes > 0');
 });
 
-test('kotakanime: popular/search/getDetail dari fixture ot_list & d_otakudesu_monster', async () => {
-  const listHtml = readRaw('ot_list.html');
-  const detailHtml = readRaw('d_otakudesu_monster.html');
+test('kotakanime: popular/search/getDetail dari fixture ringan', async () => {
+  const listHtml = readFix('kotakanime_list.html');
+  const detailHtml = readFix('kotakanime_detail.html');
   const p = loadWithFixture('kotakanime', (url) => (url.includes('/anime/') && !url.includes('?s=') ? detailHtml : listHtml));
 
   assertValidItems(await p.popular({}), 'kotakanime.popular');
@@ -158,9 +322,10 @@ test('kotakanime: popular/search/getDetail dari fixture ot_list & d_otakudesu_mo
   assert.ok(detail.episodes.length > 0, 'kotakanime episodes > 0');
 });
 
-test('animeindo: popular/getDetail/getVideoSources dari fixture lol_s2 & lol_ep (search strict otable)', async () => {
-  const listHtml = readRaw('lol_s2.html');
-  const epHtml = readRaw('lol_ep.html');
+test('animeindo: popular/getDetail/getVideoSources tahan penolakan extractVideo', async () => {
+  clearExtractors();
+  const listHtml = readFix('animeindo_list.html');
+  const epHtml = readFix('animeindo_ep.html');
   const p = loadWithFixture('animeindo', (url) => {
     if (url.includes('episode')) return epHtml;
     if (url.includes('search.php')) return '<div class="menu"></div>';
@@ -168,17 +333,16 @@ test('animeindo: popular/getDetail/getVideoSources dari fixture lol_s2 & lol_ep 
   });
 
   assertValidItems(await p.popular({}), 'animeindo.popular');
-  // Fixture lol_s2.html bukan halaman search.php?q= berformat otable -> mode strict harus mengembalikan []
   assertValidItems(await p.search('renegade', 1, {}), 'animeindo.search', { allowEmpty: true });
   const detail = await p.getDetail('https://anime-indo.lol/black-clover-2nd-season-episode-13/', {});
   assertValidDetail(detail, 'animeindo');
   const srcs = await p.getVideoSources('https://anime-indo.lol/black-clover-2nd-season-episode-13/');
-  assert.ok(Array.isArray(srcs) && srcs.length >= 2, 'animeindo sources >= 2');
+  assert.ok(Array.isArray(srcs) && srcs.length >= 2, 'animeindo sources >= 2 meski extractVideo menolak');
 });
 
-test('animechina: popular/search dari fixture ac_list & ac_cari', async () => {
-  const listHtml = readRaw('ac_list.html');
-  const cariHtml = readRaw('ac_cari.html');
+test('animechina: popular/search dari fixture ringan', async () => {
+  const listHtml = readFix('animechina_list.html');
+  const cariHtml = readFix('animechina_cari.html');
   const p = loadWithFixture('animechina', (url) => (url.includes('/cari/') ? cariHtml : listHtml));
 
   assertValidItems(await p.popular({}), 'animechina.popular');

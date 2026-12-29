@@ -8,7 +8,7 @@
 
 var SOURCE_ID = 'rebahinlk21';
 var TYPE = 'movie';
-var VERSION = '1.0.1';
+var VERSION = '1.0.2';
 var BASE = 'https://rebahinlk21.lol';
 
 function getInfo() {
@@ -141,21 +141,97 @@ function getEpisodes(seriesUrl, opts) {
   });
 }
 
+function _decodeEntities(u) {
+  return String(u || '')
+    .replace(/&amp;/g, '&')
+    .replace(/&#0?38;/g, '&')
+    .replace(/&#0?39;/g, "'")
+    .replace(/&quot;/g, '"');
+}
+
+function _attr(tag, name) {
+  var s = String(tag || '');
+  var n = String(name).toLowerCase() + '=';
+  var i = s.toLowerCase().indexOf(n);
+  if (i < 0) return '';
+  var t = s.substring(i + n.length);
+  var q = t.charAt(0);
+  if (q === '"' || q === "'") {
+    var e = t.indexOf(q, 1);
+    return e < 0 ? '' : t.substring(1, e);
+  }
+  var m = /[^ >]+/.exec(t);
+  return m ? m[0] : '';
+}
+
+function _dedupeSources(list) {
+  var out = [];
+  var seen = {};
+  for (var i = 0; i < list.length; i++) {
+    var s = list[i];
+    if (!s || !s.url) continue;
+    var k = String(s.url).toLowerCase().replace(/\/+$/, '');
+    if (seen[k]) continue;
+    seen[k] = true;
+    out.push(s);
+  }
+  return out;
+}
+
+function _resolveEmbeds(found, headers) {
+  if (typeof extractVideo !== 'function' || !found.length) return Promise.resolve(found);
+  var limit = Math.min(found.length, 6);
+  var jobs = [];
+  for (var i = 0; i < limit; i++) {
+    (function (src) {
+      if (/\.(m3u8|mp4|webm)(\?|$)/i.test(src.url)) {
+        jobs.push(Promise.resolve([src]));
+        return;
+      }
+      jobs.push(
+        Promise.resolve(extractVideo(src.url, { headers: headers }))
+          .then(function (res) { return (res && res.length) ? res : [src]; })
+          .catch(function () { return [src]; })
+      );
+    })(found[i]);
+  }
+  return Promise.all(jobs).then(function (lists) {
+    var merged = [];
+    for (var j = 0; j < lists.length; j++) merged = merged.concat(lists[j] || []);
+    for (var k = limit; k < found.length; k++) merged.push(found[k]);
+    return _dedupeSources(merged);
+  });
+}
+
 function getVideoSources(episodeUrl) {
-  return _fetchHtml(episodeUrl).then(function (html) {
+  var target = String(episodeUrl || '');
+  var headers = { 'Referer': BASE + '/', 'Origin': BASE };
+  var fallback = function () {
+    return (typeof extractVideo === 'function')
+      ? Promise.resolve(extractVideo(target, { headers: headers }))
+          .catch(function () { return []; })
+      : Promise.resolve([]);
+  };
+  return _fetchHtml(target).then(function (html) {
     var s = String(html || '');
-    var out = [];
+    var found = [];
     var seen = {};
-    var headers = { 'Referer': BASE + '/', 'Origin': BASE };
-    var re = /<iframe[^>]+src=["']([^"']+)["']/gi;
+    var names = ['data-litespeed-src', 'data-lazy-src', 'data-src', 'src'];
+    var re = /<iframe\b[^>]*>/gi;
     var m;
     while ((m = re.exec(s)) !== null) {
-      var src = m[1];
-      if (!src || /^about:/i.test(src) || /facebook|google|ads|disqus/i.test(src)) continue;
+      var src = '';
+      for (var i = 0; i < names.length; i++) {
+        var v = _attr(m[0], names[i]);
+        if (v && !/^about:/i.test(v)) { src = v; break; }
+      }
+      src = _decodeEntities(src).trim();
+      if (!src || /^about:/i.test(src) || /facebook|google|ads|disqus|cbox\.ws/i.test(src)) continue;
       if (src.indexOf('//') === 0) src = 'https:' + src;
+      if (!/^https?:\/\//i.test(src)) continue;
       if (seen[src]) continue;
       seen[src] = true;
-      out.push({
+      found.push({
         url: src,
         quality: 'auto',
         container: /\.m3u8(\?|$)/i.test(src) ? 'hls' : 'mp4',
@@ -165,6 +241,7 @@ function getVideoSources(episodeUrl) {
         subtitles: []
       });
     }
-    return out;
-  });
+    if (!found.length) return fallback();
+    return _resolveEmbeds(found, headers);
+  }).catch(function () { return fallback(); });
 }

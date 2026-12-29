@@ -12,7 +12,7 @@
 // URL kanonik (query disortir), sehingga sumber trembed tidak dobel; about:blank dibuang.
 
 var SOURCE_ID = 'toroflix';
-var VERSION = '1.0.3';
+var VERSION = '1.0.5';
 var MIRRORS = ['https://anichin.co.uk', 'https://v1.anichin.space'];
 var UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 
@@ -294,6 +294,11 @@ function getEpisodes(seriesUrl, opts) {
   return getPage(seriesUrl, opts).then(function (html) { return episodesOf(html, site); });
 }
 
+function qualityOf(u) {
+  var m = /[^0-9](240|360|480|720|1080|1440|2160)p/i.exec(String(u || ''));
+  return m ? m[1] + 'p' : 'auto';
+}
+
 // Sumber video: iframe/video/source/embed (data-lazy-src didahulukan, bukti toroflix3)
 // + URL media langsung. about:blank dan data: sudah dibuang oleh absolute().
 function videoSources(html, site) {
@@ -305,7 +310,7 @@ function videoSources(html, site) {
     var k = canonicalKey(u);
     if (seen[k]) return;                     // dedupe: &#038; vs & jadi satu
     seen[k] = 1;
-    out.push({ url: u, quality: '',
+    out.push({ url: u, quality: qualityOf(u),
                container: /\.m3u8(\?|$)/i.test(u) ? 'hls' : 'mp4',
                headers: headers, kind: 'sub', audioLang: 'id', subtitles: [] });
   }
@@ -321,28 +326,83 @@ function videoSources(html, site) {
   return out;
 }
 
+function dedupeSources(list) {
+  var out = [], seen = {};
+  for (var i = 0; i < list.length; i++) {
+    var s2 = list[i];
+    if (!s2 || !s2.url) continue;
+    var k = canonicalKey(s2.url);
+    if (seen[k]) continue;
+    seen[k] = 1;
+    out.push(s2);
+  }
+  return out;
+}
+
+function unwrapTrembed(src, site, opts, headers) {
+  if (!/[?&]trembed=/i.test(src.url)) return Promise.resolve([src]);
+  return getPage(src.url, opts).then(function (html) {
+    var inner = videoSources(html, site);
+    return inner.length ? inner : [src];
+  }).catch(function () { return [src]; });
+}
+
+function resolveEmbeds(found, site, opts, headers) {
+  if (!found.length) return Promise.resolve(found);
+  var limit = Math.min(found.length, 6);
+  var jobs = [];
+  for (var i = 0; i < limit; i++) {
+    (function (src) {
+      jobs.push(
+        unwrapTrembed(src, site, opts, headers).then(function (targets) {
+          if (typeof extractVideo !== 'function') return targets;
+          var sub = [];
+          for (var t = 0; t < targets.length; t++) {
+            (function (it) {
+              if (/\.(m3u8|mp4|webm)(\?|$)/i.test(it.url)) {
+                sub.push(Promise.resolve([it]));
+                return;
+              }
+              sub.push(
+                Promise.resolve(extractVideo(it.url, { headers: headers }))
+                  .then(function (res) { return (res && res.length) ? res : [it]; })
+                  .catch(function () { return [it]; })
+              );
+            })(targets[t]);
+          }
+          return Promise.all(sub).then(function (parts) {
+            var acc = [];
+            for (var p = 0; p < parts.length; p++) acc = acc.concat(parts[p] || []);
+            return acc;
+          });
+        })
+      );
+    })(found[i]);
+  }
+  return Promise.all(jobs).then(function (lists) {
+    var merged = [];
+    for (var j = 0; j < lists.length; j++) merged = merged.concat(lists[j] || []);
+    for (var k = limit; k < found.length; k++) merged.push(found[k]);
+    return dedupeSources(merged);
+  });
+}
+
 function getVideoSources(episodeUrl, opts) {
   var url = clean(episodeUrl);
   var site = siteOf(opts);
   var headers = { 'User-Agent': UA, 'Referer': site + '/', 'Accept': 'text/html' };
   var fallback = function () {
     return (typeof extractVideo === 'function')
-      ? Promise.resolve(extractVideo(url, { headers: headers })) : Promise.resolve([]);
+      ? Promise.resolve(extractVideo(url, { headers: headers }))
+          .catch(function () { return []; })
+      : Promise.resolve([]);
   };
   return getPage(url, opts).then(function (html) {
     var found = videoSources(html, site);
-    return fallback().then(function (ex) {
-      var all = found.concat(ex && ex.length ? ex : []);
-      var out = [], seen = {};
-      for (var i = 0; i < all.length; i++) {
-        var s2 = all[i];
-        if (!s2 || !s2.url) continue;
-        var k = canonicalKey(s2.url);
-        if (seen[k]) continue;
-        seen[k] = 1;
-        out.push(s2);
-      }
-      return out;
+    return resolveEmbeds(found, site, opts, headers).then(function (resolved) {
+      return fallback().then(function (ex) {
+        return dedupeSources(resolved.concat(ex && ex.length ? ex : []));
+      });
     });
   }).catch(function () { return fallback(); });
 }

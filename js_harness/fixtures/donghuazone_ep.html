@@ -1,0 +1,19 @@
+<div id="box-movie">
+  <div class="bixbox streaming">
+    <div class="tvideo" id="plv">
+      <div id="content">
+        <iframe allowfullscreen="yes" frameborder="0" height="100%" id="videoFrame" src="" width="100%"></iframe>
+      </div>
+    </div>
+    <div style="margin-top: 15px; text-align: center;">
+      <button class="serverBtn" id="btn1" onclick="changeServer(this,'https://geo.dailymotion.com/player/xbj0x.html?video=k5TnTXYakI1znTOaRgC')">Multi Sub</button>
+      <button class="serverBtn" id="btn2" onclick="changeServer(this, '')">Indonesia Sub</button>
+    </div>
+    <script>
+      window.onload = function () {
+        var defaultBtn = document.getElementById("btn1");
+        changeServer(defaultBtn, 'https://geo.dailymotion.com/player/xbj0x.html?video=k5TnTXYakI1znTOaRgC');
+      };
+    </script>
+  </div>
+</div>

@@ -6,8 +6,12 @@ import vm from 'node:vm';
 
 const extractors = new Map(); // host -> sandbox
 
-export function loadExtractor(path) {
-  const sandbox = makeSandbox();
+export function clearExtractors() {
+  extractors.clear();
+}
+
+export function loadExtractor(path, opts = {}) {
+  const sandbox = makeSandbox(opts.fetchImpl);
   vm.runInContext(fs.readFileSync(path, 'utf8'), sandbox, { filename: path });
   const info = sandbox.getInfo();
   for (const host of info.hosts || []) extractors.set(host, sandbox);
@@ -66,9 +70,14 @@ export function createMockFetch(handler) {
 }
 
 function extractVideo(url, opts) {
-  const host = new URL(url).hostname;
+  let host = '';
+  try {
+    host = new URL(url).hostname;
+  } catch (err) {
+    return Promise.reject(new Error('No extractor for host: '));
+  }
   const ex = extractors.get(host);
-  if (!ex) return Promise.resolve([]);
+  if (!ex) return Promise.reject(new Error('No extractor for host: ' + host));
   return Promise.resolve(ex.extract(url, opts));
 }
 

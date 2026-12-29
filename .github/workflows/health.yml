@@ -92,6 +92,49 @@ jobs:
             }
             lines.push(`| \`${entry.id}\` | \`${entry.version}\` | ${status} | ${detail} |`);
           }
+
+          lines.push('', '## Status Per Mirror (Multi-Mirror Providers)', '', '| Provider | Mirror | Status | Detail |', '|---|---|---|---|');
+          for (const entry of manifest) {
+            let mirrors = [];
+            try {
+              const p = loadProvider('./' + entry.file);
+              const info = p.getInfo();
+              if (Array.isArray(info.mirrors) && info.mirrors.length > 1) mirrors = info.mirrors;
+            } catch (_) {
+              continue;
+            }
+            for (const mUrl of mirrors) {
+              let mStatus = 'OK';
+              let mDetail = '';
+              try {
+                const ctrl = new AbortController();
+                const timer = setTimeout(() => ctrl.abort(), 8000);
+                try {
+                  const r = await fetch(mUrl + '/', {
+                    method: 'GET',
+                    headers: { 'User-Agent': 'Mozilla/5.0' },
+                    redirect: 'follow',
+                    signal: ctrl.signal,
+                  });
+                  if (r.ok) {
+                    mDetail = `HTTP ${r.status} (${r.url})`;
+                  } else if (r.status === 403 || r.status === 404 || r.status === 429 || r.status >= 500) {
+                    mStatus = 'SITUS MATI';
+                    mDetail = `HTTP ${r.status} (${r.url})`;
+                  } else {
+                    mStatus = 'PERINGATAN';
+                    mDetail = `HTTP ${r.status} (${r.url})`;
+                  }
+                } finally {
+                  clearTimeout(timer);
+                }
+              } catch (err) {
+                mStatus = 'SITUS MATI';
+                mDetail = String(err && err.message ? err.message : err).replace(/\|/g, '/').slice(0, 120);
+              }
+              lines.push(`| \`${entry.id}\` | ${mUrl} | ${mStatus} | ${mDetail} |`);
+            }
+          }
           console.log(lines.join('\n'));
           EOF
           cat health-report.md >> "$GITHUB_STEP_SUMMARY"

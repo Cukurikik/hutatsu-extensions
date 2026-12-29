@@ -20,7 +20,7 @@
 
 var SOURCE_ID = 'animeindo';
 var TYPE = 'anime';
-var VERSION = '1.0.6';
+var VERSION = '1.0.8';
 var SITE = 'https://anime-indo.lol';
 var HOST = 'anime-indo.lol';
 var UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
@@ -347,27 +347,59 @@ function _videoSources(html) {
   return out;
 }
 
+function _dedupeSources(list) {
+  var out = [], seen = {};
+  for (var i = 0; i < list.length; i++) {
+    var s2 = list[i];
+    if (!s2 || !s2.url) continue;
+    var k = _key(s2.url);
+    if (seen[k]) continue;
+    seen[k] = 1;
+    out.push(s2);
+  }
+  return out;
+}
+
+function _resolveEmbeds(found, headers) {
+  if (typeof extractVideo !== 'function' || !found.length) return Promise.resolve(found);
+  var limit = Math.min(found.length, 6);
+  var jobs = [];
+  for (var i = 0; i < limit; i++) {
+    (function (src) {
+      if (/\.(m3u8|mp4|webm)(\?|$)/i.test(src.url)) {
+        jobs.push(Promise.resolve([src]));
+        return;
+      }
+      jobs.push(
+        Promise.resolve(extractVideo(src.url, { headers: headers }))
+          .then(function (res) { return (res && res.length) ? res : [src]; })
+          .catch(function () { return [src]; })
+      );
+    })(found[i]);
+  }
+  return Promise.all(jobs).then(function (lists) {
+    var merged = [];
+    for (var j = 0; j < lists.length; j++) merged = merged.concat(lists[j] || []);
+    for (var k = limit; k < found.length; k++) merged.push(found[k]);
+    return _dedupeSources(merged);
+  });
+}
+
 function getVideoSources(episodeUrl) {
   var target = String(episodeUrl || '').replace(/#.*$/, '');
+  var headers = { 'User-Agent': UA, 'Referer': SITE + '/' };
   var fallback = function () {
     return (typeof extractVideo === 'function')
-      ? Promise.resolve(extractVideo(target, { headers: { 'Referer': SITE + '/' } }))
+      ? Promise.resolve(extractVideo(target, { headers: headers }))
+          .catch(function () { return []; })
       : Promise.resolve([]);
   };
   return _fetch(target).then(function (html) {
     var found = _videoSources(html);
-    return fallback().then(function (ex) {
-      var all = found.concat(ex && ex.length ? ex : []);
-      var out = [], seen = {};
-      for (var i = 0; i < all.length; i++) {
-        var s2 = all[i];
-        if (!s2 || !s2.url) continue;
-        var k = _key(s2.url);
-        if (seen[k]) continue;
-        seen[k] = 1;
-        out.push(s2);
-      }
-      return out;
+    return _resolveEmbeds(found, headers).then(function (resolved) {
+      return fallback().then(function (ex) {
+        return _dedupeSources(resolved.concat(ex && ex.length ? ex : []));
+      });
     });
   }).catch(function () { return fallback(); });
 }
