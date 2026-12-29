@@ -400,3 +400,45 @@ test('anidream: popular/search/getDetail dari fixture anidream_search & anidream
   const srcs = await p.getVideoSources(detail.episodes[0].url);
   assert.ok(Array.isArray(srcs) && srcs.length === 0, 'anidream getVideoSources returns [] honestly');
 });
+
+test('tutturunime: popular/getDetail dari fixture tutturunime_home & tutturunime_detail', async () => {
+  const homeHtml = readFix('tutturunime_home.html');
+  const detailHtml = readFix('tutturunime_detail.html');
+  const p = loadWithFixture('tutturunime', (url) => (url.includes('/anime/') ? detailHtml : homeHtml));
+
+  assertValidItems(await p.popular({}), 'tutturunime.popular');
+  const detail = await p.getDetail('https://tutturunime.my.id/anime/bleach', {});
+  assertValidDetail(detail, 'tutturunime');
+  assert.ok(detail.episodes.length >= 1, 'tutturunime episodes >= 1');
+  const srcs = await p.getVideoSources(detail.episodes[0].url);
+  assert.ok(Array.isArray(srcs) && srcs.length === 0, 'tutturunime getVideoSources returns [] when no extractor matches');
+});
+
+test('wibustream: popular/search/getDetail dari fixture wibustream_search & wibustream_detail', async () => {
+  const searchHtml = readFix('wibustream_search.html');
+  const detailHtml = readFix('wibustream_detail.html');
+  const p = loadWithFixture('wibustream', (url) => (url.includes('/anime/') ? detailHtml : searchHtml));
+
+  assertValidItems(await p.popular({}), 'wibustream.popular');
+  assertValidItems(await p.search('one piece', 1, {}), 'wibustream.search');
+  const detail = await p.getDetail('https://wibustream.com/anime/one-piece/', {});
+  assertValidDetail(detail, 'wibustream');
+  assert.ok(detail.episodes.length >= 1, 'wibustream episodes >= 1');
+  const srcs = await p.getVideoSources(detail.episodes[0].url);
+  assert.ok(Array.isArray(srcs) && srcs.length === 0, 'wibustream getVideoSources returns [] when no extractor matches');
+});
+
+test('anoboytv: popular/search/getDetail dari fixture anoboytv_search & anoboytv_detail', async () => {
+  const searchHtml = readFix('anoboytv_search.html');
+  const detailHtml = readFix('anoboytv_detail.html');
+  const p = loadWithFixture('anoboytv', (url) => (url.includes('/series/') ? detailHtml : searchHtml));
+
+  assertValidItems(await p.popular({}), 'anoboytv.popular');
+  assertValidItems(await p.search('one piece', 1, {}), 'anoboytv.search');
+  const detail = await p.getDetail('https://anoboytv.id/series/one-piece/', {});
+  assertValidDetail(detail, 'anoboytv');
+  assert.ok(detail.episodes.length >= 1, 'anoboytv episodes >= 1');
+  const srcs = await p.getVideoSources(detail.episodes[0].url);
+  assert.ok(Array.isArray(srcs) && srcs.length === 0, 'anoboytv getVideoSources returns [] when no extractor matches');
+});
+
