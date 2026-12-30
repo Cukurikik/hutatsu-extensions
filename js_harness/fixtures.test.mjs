@@ -531,3 +531,13 @@ test('animesalt: search/getDetail/getVideoSources dari fixture offline (jujur []
   const srcs = await p.getVideoSources(detail.episodes[0].url);
   assert.ok(Array.isArray(srcs) && srcs.length === 0, 'animesalt getVideoSources returns [] honestly');
 });
+
+test('animechina: getDetail/getEpisodes dari fixture offline animechina_detail.html', async () => {
+  const detailHtml = readFix('animechina_detail.html');
+  const p = loadWithFixture('animechina', () => detailHtml);
+  const detail = await p.getDetail('https://www.animechina.ws/anime/renegade-immortal/');
+  assert.ok(detail && detail.title === 'Renegade Immortal', 'animechina detail title');
+  assert.ok(Array.isArray(detail.episodes) && detail.episodes.length >= 1, 'animechina episodes >= 1');
+  const eps = await p.getEpisodes('https://www.animechina.ws/anime/renegade-immortal/');
+  assert.ok(Array.isArray(eps) && eps.length >= 1, 'animechina getEpisodes >= 1');
+});
