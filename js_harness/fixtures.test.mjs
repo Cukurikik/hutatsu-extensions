@@ -494,3 +494,40 @@ test('anoboytv: getVideoSources men-decode mirror base64 <option> ke blogger MP4
 });
 
 
+
+test('aniwave: popular/getDetail/getVideoSources dari fixture offline (+ blogger MP4)', async () => {
+  clearExtractors();
+  const homeHtml = readFix('aniwave_home.html');
+  const detailHtml = readFix('aniwave_detail.html');
+  const epHtml = readFix('aniwave_ep.html');
+  const bloggerHtml = readFix('blogger_embed.html');
+  loadExtractor(extractorPath('blogger'), { fetchImpl: createMockFetch(() => bloggerHtml) });
+  const p = loadWithFixture('aniwave', (url) => {
+    if (String(url).includes('episode-')) return epHtml;
+    if (String(url).includes('/series/')) return detailHtml;
+    return homeHtml;
+  });
+  const pop = await p.popular({});
+  assert.ok(pop.length >= 2, 'aniwave popular >= 2');
+  const detail = await p.getDetail(pop[0].url);
+  assert.ok(detail && detail.episodes.length >= 2, 'aniwave episodes >= 2');
+  const srcs = await p.getVideoSources(detail.episodes[0].url);
+  assert.ok(Array.isArray(srcs) && srcs.length >= 1, 'aniwave getVideoSources >= 1');
+  assert.ok(srcs.some((s) => s.url && s.url.includes('googlevideo.com')), 'aniwave resolves to googlevideo MP4');
+  clearExtractors();
+});
+
+test('animesalt: search/getDetail/getVideoSources dari fixture offline (jujur [])', async () => {
+  const searchHtml = readFix('animesalt_search.html');
+  const detailHtml = readFix('animesalt_detail.html');
+  const p = loadWithFixture('animesalt', (url) => {
+    if (String(url).includes('/series/')) return detailHtml;
+    return searchHtml;
+  });
+  const res = await p.search('naruto', 1);
+  assert.ok(res.length >= 2, 'animesalt search >= 2');
+  const detail = await p.getDetail(res[0].url);
+  assert.ok(detail && detail.episodes.length >= 2, 'animesalt episodes >= 2');
+  const srcs = await p.getVideoSources(detail.episodes[0].url);
+  assert.ok(Array.isArray(srcs) && srcs.length === 0, 'animesalt getVideoSources returns [] honestly');
+});
