@@ -607,3 +607,18 @@ test('animepahehk: search/getDetail/getVideoSources dari fixture offline (jujur 
   const srcs = await p.getVideoSources(detail.episodes[0].url);
   assert.ok(Array.isArray(srcs) && srcs.length === 0, 'animepahehk getVideoSources returns [] honestly');
 });
+
+test("aniwavecx: search JSON /api/search, getDetail, getVideoSources (jujur [])", async () => {
+  const searchJson = readFix("aniwavecx_search.json");
+  const detailHtml = readFix("aniwavecx_detail.html");
+  const p = loadWithFixture("aniwavecx", (url) => {
+    if (String(url).includes("/api/search")) return searchJson;
+    return detailHtml;
+  });
+  const res = await p.search("naruto", 1);
+  assert.ok(res.length >= 2, "aniwavecx search >= 2");
+  const detail = await p.getDetail(res[0].url);
+  assert.ok(detail && detail.episodes.length >= 3, "aniwavecx episodes >= 3");
+  const srcs = await p.getVideoSources(detail.episodes[0].url);
+  assert.ok(Array.isArray(srcs) && srcs.length === 0, "aniwavecx getVideoSources returns [] honestly");
+});
