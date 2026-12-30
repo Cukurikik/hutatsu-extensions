@@ -121,7 +121,7 @@ function getDetail(url, opts) {
     var og = html.match(/<meta\b[^>]*property="og:image"[^>]*content="([^"]+)"/i);
     var slug = _slug(fullUrl);
     var episodes = [];
-    var watchRe = /<a\b[^>]*href="(\/watch\/[^"?#]+)"[^>]*>/gi;
+    var watchRe = /<a\b[^>]*href="(\/watch\/[^"#]+)"[^>]*>/gi;
     var wm;
     var seenWatch = {};
     while ((wm = watchRe.exec(html)) !== null) {
@@ -154,5 +154,53 @@ function getEpisodes(seriesUrl, opts) {
 }
 
 function getVideoSources(episodeUrl) {
-  return Promise.resolve([]);
+  var fullUrl = _abs(episodeUrl);
+  return _get(fullUrl).then(function (html) {
+    var text = String(html || '')
+      .replace(/\\"/g, '"')
+      .replace(/\\u0026/gi, '&')
+      .replace(/&amp;/g, '&');
+    var out = [];
+    var seen = {};
+    var blockRe = /"([A-Za-z0-9 _-]+)","type":"direct_video","sources":\[([^\]]+)\]/g;
+    var bm;
+    while ((bm = blockRe.exec(text)) !== null) {
+      var serverLabel = _clean(bm[1]);
+      var srcBlock = bm[2];
+      var srcRe = /"quality":"([^"]+)","url":"(https?:\/\/[^"]+)"/g;
+      var sm;
+      while ((sm = srcRe.exec(srcBlock)) !== null) {
+        var quality = sm[1];
+        var streamUrl = sm[2];
+        if (!streamUrl || seen[streamUrl]) continue;
+        seen[streamUrl] = true;
+        out.push({
+          url: streamUrl,
+          quality: quality,
+          label: serverLabel + ' ' + quality,
+          type: 'mp4',
+          headers: { 'Referer': SITE + '/', 'User-Agent': UA }
+        });
+      }
+    }
+    if (!out.length) {
+      var fallbackRe = /(https?:\/\/cdn[^"'\s<>]+\/storage\/stream\/[^"'\s<>]+)/g;
+      var fm;
+      while ((fm = fallbackRe.exec(text)) !== null) {
+        var u = fm[1];
+        if (seen[u]) continue;
+        seen[u] = true;
+        var qm = u.match(/[?&]q=([^&]+)/);
+        var q = qm ? qm[1] : 'auto';
+        out.push({
+          url: u,
+          quality: q,
+          label: 'ARNIME ' + q,
+          type: 'mp4',
+          headers: { 'Referer': SITE + '/', 'User-Agent': UA }
+        });
+      }
+    }
+    return out;
+  });
 }
