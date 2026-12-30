@@ -62,6 +62,29 @@ function parseList(html) {
       sourceId: SOURCE_ID
     });
   }
+  if (!out.length) {
+    var aRe = /<a[^>]+href=["'](https?:\/\/gogoanimes\.dk\/anime\/([^"'/?#]+)\/?)["'][^>]*>([\s\S]*?)<\/a>/gi;
+    var am;
+    while ((am = aRe.exec(html)) !== null) {
+      var aUrl = am[1];
+      var aSlug = am[2].replace(/\/+$/, '');
+      if (seen[aSlug]) continue;
+      var inner = am[3];
+      var aImgM = inner.match(/<img[^>]+src=["']([^"']+)["']/i);
+      var aCover = aImgM ? absUrl(SITE, aImgM[1]) : '';
+      var aTitle = htmlText(inner).replace(/^[+\s]+/, '') || aSlug.replace(/-/g, ' ');
+      if (!aTitle || aTitle.length < 2) continue;
+      seen[aSlug] = true;
+      out.push({
+        id: aSlug,
+        title: aTitle,
+        url: aUrl,
+        cover: aCover,
+        type: 'anime',
+        sourceId: SOURCE_ID
+      });
+    }
+  }
   return out;
 }
 
