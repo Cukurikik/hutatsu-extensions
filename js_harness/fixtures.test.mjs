@@ -711,3 +711,18 @@ test('aniwatchws: search/getDetail/getVideoSources dari fixture offline (jujur [
   const srcs = await p.getVideoSources(res[0].url);
   assert.ok(Array.isArray(srcs) && srcs.length === 0, 'aniwatchws getVideoSources returns [] honestly');
 });
+
+test('animetsusite: popular/search JSON api.animetsu.site, getVideoSources (jujur [])', async () => {
+  const homeJson = readFix('animetsusite_home.json');
+  const searchJson = readFix('animetsusite_search.json');
+  const p = loadWithFixture('animetsusite', (url) => {
+    if (String(url).includes('/search')) return searchJson;
+    return homeJson;
+  });
+  const pop = await p.popular({});
+  assert.ok(pop.length >= 1, 'animetsusite popular >= 1');
+  const res = await p.search('naruto', 1);
+  assert.ok(res.length >= 2, 'animetsusite search >= 2');
+  const srcs = await p.getVideoSources(res[0].url);
+  assert.ok(Array.isArray(srcs) && srcs.length === 0, 'animetsusite getVideoSources returns [] honestly');
+});
