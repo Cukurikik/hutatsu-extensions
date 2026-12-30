@@ -153,8 +153,9 @@ function getVideoSources(episodeUrl, opts) {
         var u = directM[0];
         return [{ url: u, quality: 'auto', server: 'Miruro', isHls: /\.m3u8/i.test(u), headers: { Referer: playerUrl } }];
       }
-      // Player wrapper mengarah ke play.anihoshi.tv/embed/... (belum ada extractor).
-      return [];
+      var embedM = pHtml.match(/<iframe[^>]+src=["'](https?:\/\/play\.anihoshi\.tv\/[^"']+)["']/i);
+      if (!embedM || typeof extractVideo !== 'function') return [];
+      return extractVideo(embedM[1], { referer: playerUrl }).catch(function () { return []; });
     });
   });
 }

@@ -636,3 +636,13 @@ test("aniwavecx: search JSON /api/search, getDetail, getVideoSources (jujur [])"
   const srcs = await p.getVideoSources(detail.episodes[0].url);
   assert.ok(Array.isArray(srcs) && srcs.length === 0, "aniwavecx getVideoSources returns [] honestly");
 });
+
+test("extractor anihoshi: MP4 dari payload inline cfg dari fixture anihoshi_embed.html", async () => {
+  const embedHtml = readFix("anihoshi_embed.html");
+  clearExtractors();
+  const ext = loadExtractor("extractors/anihoshi.js", { fetchImpl: async () => ({ ok: true, status: 200, body: embedHtml }) });
+  const srcs = await ext.extract("https://play.anihoshi.tv/embed/hv/103/1/dub");
+  assert.ok(Array.isArray(srcs) && srcs.length >= 2, "anihoshi extract >= 2");
+  assert.ok(srcs.some((s) => s.url.includes("cdn.anihoshi.tv")), "anihoshi resolves cdn.anihoshi.tv MP4");
+  clearExtractors();
+});
