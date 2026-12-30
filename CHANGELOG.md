@@ -26,6 +26,8 @@ Catatan perubahan repo `hutatsu-extensions`.
 - Menambahkan provider `aniwave@1.0.0` (`aniwave.si`, WordPress `dramastream`, mendukung `getHome`/`popular`/`search`/`getDetail`/`getEpisodes` dan `getVideoSources()` via `extractVideo()` → `blogger.com` MP4) dan `animesalt@1.0.0` (`animesalt.pw`, WordPress `torofilm`, `getVideoSources()` mengembalikan `[]` secara jujur untuk embed `megaplay.buzz` yang obfuscated) di `index.json` (PR #15).
 - Menambahkan 5 fixture offline & 2 unit test di `js_harness/fixtures/` dan `js_harness/fixtures.test.mjs` untuk `aniwave` (`aniwave_home.html`, `aniwave_detail.html`, `aniwave_ep.html`) dan `animesalt` (`animesalt_search.html`, `animesalt_detail.html`) (PR #16).
 - Melengkapi cakupan uji `animechina` dengan fixture `animechina_detail.html` dan unit test `getDetail()`/`getEpisodes()` di `js_harness/fixtures.test.mjs` (total 39/39 fixture test pass) (PR #17).
+- Menambahkan 4 provider WordPress baru di `index.json` (PR #19): `gogoanimes@1.0.0` (`gogoanimes.dk`), `aniwaveby@1.0.0` (`aniwave.by`), `miruroro@1.0.0` (`miruro.ro`), dan `animepahehk@1.0.0` (`animepahe.hk`). Semua mengembalikan `[]` secara jujur di `getVideoSources()` untuk player obfuscated (`megaplay.buzz`) / belum didukung (`play.anihoshi.tv`) / JS-loaded (`about:blank`).
+- Menambahkan 8 fixture offline & 4 unit test di `js_harness/fixtures/` dan `js_harness/fixtures.test.mjs` untuk `gogoanimes`, `aniwaveby`, `miruroro`, dan `animepahehk` (total 43/43 fixture test pass).
 
 ## Perbaikan Provider & Extractor (Versi Sinkron dengan `index.json` / `extractors.json`)
 

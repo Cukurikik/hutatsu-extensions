@@ -541,3 +541,69 @@ test('animechina: getDetail/getEpisodes dari fixture offline animechina_detail.h
   const eps = await p.getEpisodes('https://www.animechina.ws/anime/renegade-immortal/');
   assert.ok(Array.isArray(eps) && eps.length >= 1, 'animechina getEpisodes >= 1');
 });
+
+test('gogoanimes: search/getDetail/getVideoSources dari fixture offline (jujur [])', async () => {
+  const searchHtml = readFix('gogoanimes_search.html');
+  const detailHtml = readFix('gogoanimes_detail.html');
+  const p = loadWithFixture('gogoanimes', (url) => {
+    const u = String(url);
+    if (u.includes('newplayer.php')) return '<iframe src="https://megaplay.buzz/stream/mal/1735/1/sub"></iframe>';
+    if (u.includes('?s=')) return searchHtml;
+    return detailHtml;
+  });
+  const res = await p.search('naruto', 1);
+  assert.ok(res.length >= 2, 'gogoanimes search >= 2');
+  const detail = await p.getDetail(res[0].url);
+  assert.ok(detail && detail.episodes.length >= 2, 'gogoanimes episodes >= 2');
+  const srcs = await p.getVideoSources(detail.episodes[0].url);
+  assert.ok(Array.isArray(srcs) && srcs.length === 0, 'gogoanimes getVideoSources returns [] honestly');
+});
+
+test('aniwaveby: search/getDetail/getVideoSources dari fixture offline (filter ${src}, jujur [])', async () => {
+  const searchHtml = readFix('aniwaveby_search.html');
+  const detailHtml = readFix('aniwaveby_detail.html');
+  const p = loadWithFixture('aniwaveby', (url) => {
+    const u = String(url);
+    if (u.includes('/player/')) return '<iframe src="https://megaplay.buzz/stream/s-2/123/sub"></iframe>';
+    if (u.includes('?s=')) return searchHtml;
+    return detailHtml;
+  });
+  const res = await p.search('spirit', 1);
+  assert.ok(res.length >= 2, 'aniwaveby search >= 2');
+  const detail = await p.getDetail(res[0].url);
+  assert.ok(detail && detail.episodes.length >= 2, 'aniwaveby episodes >= 2');
+  const srcs = await p.getVideoSources(detail.episodes[0].url);
+  assert.ok(Array.isArray(srcs) && srcs.length === 0, 'aniwaveby getVideoSources returns [] honestly');
+});
+
+test('miruroro: search/getDetail/getVideoSources dari fixture offline (jujur [])', async () => {
+  const searchHtml = readFix('miruroro_search.html');
+  const detailHtml = readFix('miruroro_detail.html');
+  const p = loadWithFixture('miruroro', (url) => {
+    const u = String(url);
+    if (u.includes('/player/')) return '<iframe src="https://play.anihoshi.tv/embed/hv/103/1/dub"></iframe>';
+    if (u.includes('?s=')) return searchHtml;
+    return detailHtml;
+  });
+  const res = await p.search('naruto', 1);
+  assert.ok(res.length >= 2, 'miruroro search >= 2');
+  const detail = await p.getDetail(res[0].url);
+  assert.ok(detail && detail.episodes.length >= 2, 'miruroro episodes >= 2');
+  const srcs = await p.getVideoSources(detail.episodes[0].url);
+  assert.ok(Array.isArray(srcs) && srcs.length === 0, 'miruroro getVideoSources returns [] honestly');
+});
+
+test('animepahehk: search/getDetail/getVideoSources dari fixture offline (jujur [])', async () => {
+  const searchHtml = readFix('animepahehk_search.html');
+  const detailHtml = readFix('animepahehk_detail.html');
+  const p = loadWithFixture('animepahehk', (url) => {
+    if (String(url).includes('?s=')) return searchHtml;
+    return detailHtml;
+  });
+  const res = await p.search('naruto', 1);
+  assert.ok(res.length >= 2, 'animepahehk search >= 2');
+  const detail = await p.getDetail(res[0].url);
+  assert.ok(detail && detail.episodes.length >= 2, 'animepahehk episodes >= 2');
+  const srcs = await p.getVideoSources(detail.episodes[0].url);
+  assert.ok(Array.isArray(srcs) && srcs.length === 0, 'animepahehk getVideoSources returns [] honestly');
+});
