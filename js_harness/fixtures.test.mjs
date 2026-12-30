@@ -636,3 +636,78 @@ test("aniwavecx: search JSON /api/search, getDetail, getVideoSources (jujur [])"
   const srcs = await p.getVideoSources(detail.episodes[0].url);
   assert.ok(Array.isArray(srcs) && srcs.length === 0, "aniwavecx getVideoSources returns [] honestly");
 });
+
+test('aniwatchtvby: search/getDetail/getVideoSources dari fixture offline (filter ${src}, jujur [])', async () => {
+  const searchHtml = readFix('aniwatchtvby_search.html');
+  const detailHtml = readFix('aniwatchtvby_detail.html');
+  const p = loadWithFixture('aniwatchtvby', (url) => {
+    if (String(url).includes('?s=')) return searchHtml;
+    return detailHtml;
+  });
+  const res = await p.search('naruto', 1);
+  assert.ok(res.length >= 2, 'aniwatchtvby search >= 2');
+  const detail = await p.getDetail(res[0].url);
+  assert.ok(detail && detail.episodes.length >= 2, 'aniwatchtvby episodes >= 2');
+  const srcs = await p.getVideoSources(detail.episodes[0].url);
+  assert.ok(Array.isArray(srcs) && srcs.length === 0, 'aniwatchtvby getVideoSources returns [] honestly');
+});
+
+test('aniworldto: search/getDetail/getVideoSources dari fixture offline (jujur [])', async () => {
+  const homeHtml = readFix('aniworldto_home.html');
+  const detailHtml = readFix('aniworldto_detail.html');
+  const p = loadWithFixture('aniworldto', (url) => {
+    if (String(url).endsWith('/')) return homeHtml;
+    return detailHtml;
+  });
+  const res = await p.search('overgeared', 1);
+  assert.ok(res.length >= 1, 'aniworldto search >= 1');
+  const detail = await p.getDetail(res[0].url);
+  assert.ok(detail && detail.episodes.length >= 2, 'aniworldto episodes >= 2');
+  const srcs = await p.getVideoSources(detail.episodes[0].url);
+  assert.ok(Array.isArray(srcs) && srcs.length === 0, 'aniworldto getVideoSources returns [] honestly');
+});
+
+test('anichanto: search JSON /api/search, getVideoSources (jujur [])', async () => {
+  const searchJson = readFix('anichanto_search.json');
+  const p = loadWithFixture('anichanto', () => searchJson);
+  const res = await p.search('naruto', 1);
+  assert.ok(res.length >= 2, 'anichanto search >= 2');
+  const srcs = await p.getVideoSources(res[0].url);
+  assert.ok(Array.isArray(srcs) && srcs.length === 0, 'anichanto getVideoSources returns [] honestly');
+});
+
+test('animedubhindi: search/getDetail/getVideoSources dari fixture offline (jujur [])', async () => {
+  const searchHtml = readFix('animedubhindi_search.html');
+  const p = loadWithFixture('animedubhindi', () => searchHtml);
+  const res = await p.search('naruto', 1);
+  assert.ok(res.length >= 2, 'animedubhindi search >= 2');
+  const srcs = await p.getVideoSources(res[0].url);
+  assert.ok(Array.isArray(srcs) && srcs.length === 0, 'animedubhindi getVideoSources returns [] honestly');
+});
+
+test('kaaal: search JSON /api/fsearch, getDetail/episodes JSON, getVideoSources (jujur [])', async () => {
+  const searchJson = readFix('kaaal_search.json');
+  const showJson = readFix('kaaal_show.json');
+  const epsJson = readFix('kaaal_episodes.json');
+  const p = loadWithFixture('kaaal', (url) => {
+    const u = String(url);
+    if (u.includes('/api/fsearch')) return searchJson;
+    if (u.includes('/episodes')) return epsJson;
+    return showJson;
+  });
+  const res = await p.search('naruto', 1);
+  assert.ok(res.length >= 2, 'kaaal search >= 2');
+  const detail = await p.getDetail(res[0].url);
+  assert.ok(detail && detail.episodes.length >= 3, 'kaaal episodes >= 3');
+  const srcs = await p.getVideoSources(detail.episodes[0].url);
+  assert.ok(Array.isArray(srcs) && srcs.length === 0, 'kaaal getVideoSources returns [] honestly');
+});
+
+test('aniwatchws: search/getDetail/getVideoSources dari fixture offline (jujur [])', async () => {
+  const searchHtml = readFix('aniwatchws_search.html');
+  const p = loadWithFixture('aniwatchws', () => searchHtml);
+  const res = await p.search('naruto', 1);
+  assert.ok(res.length >= 2, 'aniwatchws search >= 2');
+  const srcs = await p.getVideoSources(res[0].url);
+  assert.ok(Array.isArray(srcs) && srcs.length === 0, 'aniwatchws getVideoSources returns [] honestly');
+});
