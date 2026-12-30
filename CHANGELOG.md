@@ -23,6 +23,9 @@ Catatan perubahan repo `hutatsu-extensions`.
 - Memperbarui `rebahinlk21@1.0.2` dan `kebioskop@1.0.4` dengan atribut iframe lazy (`data-litespeed-src`/`data-lazy-src`), dekode entitas HTML, serta resolusi embed otomatis via `extractVideo()`.
 - Memperbarui `donghuazone@1.0.8` agar mem-parse tombol `changeServer(this, '...')` (terverifikasi 5/5 episode live mengembalikan `geo.dailymotion.com`), menambah header `Referer`/`Accept-Language`, dan meresolve embed via `extractVideo()`, beserta fixture `donghuazone_ep.html`.
 - Memperbarui `muvipro@1.0.7` dan `animestream@1.3.5` dengan failover lintas `MIRRORS` pada `popular()`/`getHomePage()`, mengurutkan ulang mirror redirect/403 (`anichin.my` dipindah ke akhir `MIRRORS`), serta resolusi embed statis di `muvipro.js`.
+- Menambahkan provider `aniwave@1.0.0` (`aniwave.si`, WordPress `dramastream`, mendukung `getHome`/`popular`/`search`/`getDetail`/`getEpisodes` dan `getVideoSources()` via `extractVideo()` → `blogger.com` MP4) dan `animesalt@1.0.0` (`animesalt.pw`, WordPress `torofilm`, `getVideoSources()` mengembalikan `[]` secara jujur untuk embed `megaplay.buzz` yang obfuscated) di `index.json` (PR #15).
+- Menambahkan 5 fixture offline & 2 unit test di `js_harness/fixtures/` dan `js_harness/fixtures.test.mjs` untuk `aniwave` (`aniwave_home.html`, `aniwave_detail.html`, `aniwave_ep.html`) dan `animesalt` (`animesalt_search.html`, `animesalt_detail.html`) (PR #16).
+- Melengkapi cakupan uji `animechina` dengan fixture `animechina_detail.html` dan unit test `getDetail()`/`getEpisodes()` di `js_harness/fixtures.test.mjs` (total 39/39 fixture test pass) (PR #17).
 
 ## Perbaikan Provider & Extractor (Versi Sinkron dengan `index.json` / `extractors.json`)
 
